@@ -252,6 +252,11 @@ class S3Timed(S3):
 class Lta(S3Timed):
     renew_party = "tsa"
 
+    def step(self, year):
+        if self.sc.tsa_down(year):
+            return                           # renewals are TSA tokens: nothing can be issued during an outage
+        super().step(year)
+
 
 # ------------------------------------------------------------------ ERS (RFC 4998 reading)
 def tsmsg(root, hid, time_):
@@ -300,6 +305,8 @@ class Ers(Scheme):
 
     def step(self, y):
         sc = self.sc
+        if sc.tsa_down(y):
+            return                           # no tokens, no renewals during a TSA outage
         last = list({id(h[-1]): h[-1] for h in self.hist.values()}.values())
         if any(sc.hlearned(c["hid"], y) for c in last):
             nh = sc.best_hash(y)
