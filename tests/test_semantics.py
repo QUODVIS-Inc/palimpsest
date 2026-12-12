@@ -2,40 +2,45 @@ import random
 
 import pytest
 
-from palimpsest import merkle
-from palimpsest.model import Scenario
+from palimpsest import ers
+from palimpsest.api import check_scheme
+from palimpsest.model import H1, Scenario
 from palimpsest.runner import make_records, run_one
-from palimpsest.schemes import SCHEMES, Ctx
+from palimpsest.scenarios import commit, generate
+from palimpsest.schemes import S0, SCHEMES, Ctx
 
 N, K = 60, 5
+E = "ecdsa-p256"
 
 
-def cell(breaks, lead, scheme, attack_year):
-    sc = Scenario("t", breaks, advisory_lead=lead)
-    return {r["year"]: r for r in run_one(sc, scheme, attack_year, n=N, k=K)["rows"]}
+def cell(scheme, lead, attack_year, **kw):
+    sc = Scenario("t", advisory_lead=lead, **kw)
+    r = run_one(sc, scheme, attack_year, n=N, k=K)
+    return {x["year"]: x for x in r["rows"]}, r["metrics"]
 
 
-def test_merkle_paths():
+def test_reduced_hash_trees():
     rng = random.Random(0)
     for n in (1, 2, 3, 7, 8, 33):
-        leaves = [bytes([rng.randrange(256)]) * 5 + bytes([i]) for i in range(n)]
-        rt = merkle.root(leaves)
+        leaves = [ers.hh("sha256", bytes([rng.randrange(256), i])) for i in range(n)]
+        lv = ers.build(leaves, "sha256")
         for i in range(n):
-            assert merkle.verify_path(leaves[i], i, merkle.path(leaves, i), rt)
-            assert not merkle.verify_path(leaves[i] + b"x", i, merkle.path(leaves, i), rt)
+            assert ers.check(leaves[i], ers.reduce(lv, i), ers.root(lv), "sha256")
+            assert not ers.check(b"x" * 32, ers.reduce(lv, i), ers.root(lv), "sha256")
 
 
 @pytest.mark.parametrize("scheme", list(SCHEMES))
-def test_honest_claims_accepted_and_no_forgery_before_any_break(scheme):
-    rows = cell({"ecdsa-p256": 30}, 5, scheme, 30)
+@pytest.mark.parametrize("kw", [dict(break_years={E: 30}), dict(break_years={}, hash_breaks={H1: 30})])
+def test_honest_claims_accepted_and_nothing_fails_before_any_break(scheme, kw):
+    rows, m = cell(scheme, 5, 30, **kw)
     for y in range(3, 25):
-        assert rows[y]["frr"] == 0, (scheme, y)
-        assert rows[y]["far_rewrite"] == 0 and rows[y]["far_present"] == 0, (scheme, y)
+        assert rows[y]["frr"] == 0 and rows[y]["far_rewrite"] == 0 and rows[y]["far_present"] == 0, (scheme, y)
+    assert m["pre_far"] == 0 and m["pre_frr"] == 0
 
 
 @pytest.mark.parametrize("scheme", list(SCHEMES))
 def test_modified_content_with_genuine_evidence_is_rejected(scheme):
-    sc = Scenario("t", {"ecdsa-p256": 15}, advisory_lead=5)
+    sc = Scenario("t", {E: 15}, advisory_lead=5)
     ctx = Ctx(sc)
     s = SCHEMES[scheme](ctx)
     recs = make_records(30, sc.create_years, 1)
@@ -50,28 +55,85 @@ def test_modified_content_with_genuine_evidence_is_rejected(scheme):
         assert s.verify(c + b"!", yr, ev, 5) is False
 
 
-def test_s0_lenient_accepts_forgery_after_break_and_strict_loses_availability():
-    r = cell({"ecdsa-p256": 15}, 5, "s0_lenient", 15)
+def test_s0_lenient_unsafe_and_strict_unavailable_after_break():
+    r, _ = cell("s0_lenient", 5, 15, break_years={E: 15})
     assert r[14]["far_present"] == 0 and r[15]["far_present"] == 1
-    r = cell({"ecdsa-p256": 15}, 5, "s0_strict", 15)
+    r, _ = cell("s0_strict", 5, 15, break_years={E: 15})
     assert r[14]["frr"] == 0 and r[15]["frr"] == 1 and r[15]["far_present"] == 0
 
 
-def test_naive_resign_is_defeated_by_storage_rewrite_but_timed_variants_hold():
+def test_naive_resign_defeated_by_rewrite_but_time_bound_schemes_hold():
     for lead in (2, 10):
-        assert cell({"ecdsa-p256": 15}, lead, "s3_naive_resign", 15)[20]["far_rewrite"] == 1
-        assert cell({"ecdsa-p256": 15}, lead, "s3t_resign_timed", 15)[20]["far_rewrite"] == 0
-        assert cell({"ecdsa-p256": 15}, lead, "s1_ers_agg", 15)[20]["far_rewrite"] == 0
+        assert cell("s3_naive_resign", lead, 15, break_years={E: 15})[0][20]["far_rewrite"] == 1
+        for s in ("s3t_resign_timed", "lta_per_record", "ers_rfc4998"):
+            assert cell(s, lead, 15, break_years={E: 15})[0][20]["far_rewrite"] == 0, s
 
 
 def test_late_renewal_costs_availability_not_safety():
-    r = cell({"ecdsa-p256": 15}, 0, "s1_ers_agg", 15)
-    assert all(r[y]["far_rewrite"] == 0 and r[y]["far_present"] == 0 for y in r)
-    assert r[20]["frr"] == 1
+    for s in ("s3t_resign_timed", "lta_per_record", "ers_rfc4998"):
+        r, _ = cell(s, 0, 15, break_years={E: 15})
+        assert all(r[y]["far_rewrite"] == 0 and r[y]["far_present"] == 0 for y in r), s
+        assert r[20]["frr"] == 1, s
+
+
+def test_hash_break_swaps_content_under_old_evidence_unless_hash_was_renewed():
+    kw = dict(break_years={}, hash_breaks={H1: 10})
+    assert cell("s0_lenient", 5, 10, **kw)[0][20]["far_rewrite"] == 1
+    # renewed before the collision becomes possible: swapped content no longer matches the new layer
+    for s in ("s3_naive_resign", "s3t_resign_timed", "lta_per_record", "ers_rfc4998"):
+        assert cell(s, 5, 10, **kw)[0][20]["far_rewrite"] == 0, s
+        assert cell(s, 5, 10, **kw)[0][20]["frr"] == 0, s
+    # renewed after: naive re-hashing certifies the swapped content, time-bound schemes refuse
+    assert cell("s3_naive_resign", 0, 10, **kw)[0][20]["far_rewrite"] == 1
+    for s in ("s3t_resign_timed", "lta_per_record", "ers_rfc4998"):
+        assert cell(s, 0, 10, **kw)[0][20]["far_rewrite"] == 0, s
+
+
+def test_ers_hash_renewal_creates_a_second_chain():
+    sc = Scenario("t", {}, hash_breaks={H1: 12}, advisory_lead=5)
+    ctx = Ctx(sc)
+    s = SCHEMES["ers_rfc4998"](ctx)
+    recs = make_records(30, sc.create_years, 1)
+    for y in range(0, 20):
+        if y in recs:
+            s.ingest(y, recs[y])
+        s.step(y)
+    rid, c, yr = recs[1][0]
+    ev = s.evidence(rid)
+    assert [ch["hid"] for ch in ev["chains"]] == ["sha256", "sha3-512"]
+    assert s.verify(c, yr, ev, 19) is True
+
+
+def test_slow_tsa_hurts_tsa_based_schemes_only():
+    kw = dict(break_years={E: 15}, tsa_lag=4)
+    assert cell("s3t_resign_timed", 2, 15, **kw)[0][20]["frr"] == 0
+    for s in ("lta_per_record", "ers_rfc4998"):
+        assert cell(s, 2, 15, **kw)[0][20]["frr"] == 1, s
 
 
 def test_boolean_outcomes_are_deterministic():
-    a = cell({"ecdsa-p256": 15}, 2, "s1_ers_agg", 15)
-    b = cell({"ecdsa-p256": 15}, 2, "s1_ers_agg", 15)
-    key = lambda r: {y: (v["frr"], v["far_rewrite"], v["far_present"]) for y, v in r.items()}
-    assert key(a) == key(b)
+    a = cell("ers_rfc4998", 2, 15, break_years={E: 15})[1]
+    b = cell("ers_rfc4998", 2, 15, break_years={E: 15})[1]
+    keys = ("unsafe_w10", "unsafe_w30", "frr_w10", "frr_w30", "ttf", "ttu", "pre_far", "pre_frr")
+    assert {k: a[k] for k in keys} == {k: b[k] for k in keys}
+
+
+def test_period_independent_metrics():
+    _, m = cell("s0_lenient", 5, 15, break_years={E: 15})
+    assert m["first_break"] == 15 and m["unsafe_w10"] == 1 and m["unsafe_w30"] == 1 and m["ttf"] == 0
+    _, m = cell("s0_strict", 5, 15, break_years={E: 15})
+    assert m["frr_w10"] == 1 and m["ttu"] == 0 and m["unsafe_w30"] == 0
+
+
+def test_scenario_generator_is_deterministic_and_windows_fit():
+    a, b = generate(2026, 40), generate(2026, 40)
+    assert [(s.break_years, s.hash_breaks, s.advisory_lead, s.tsa_lag) for s in a] == \
+           [(s.break_years, s.hash_breaks, s.advisory_lead, s.tsa_lag) for s in b]
+    assert all(6 <= s.first_break() <= 20 and s.first_break() + 30 <= s.horizon for s in a)
+    assert any(s.hash_breaks for s in a) and any(not s.hash_breaks for s in a)
+    assert commit("x") == commit("x") and len(commit("x")) == 64
+
+
+def test_external_scheme_contract_check():
+    m = check_scheme(S0)
+    assert m["pre_far"] == 0
