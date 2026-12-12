@@ -24,6 +24,8 @@ def main():
     init = rpc.recv(r)
     kw = dict(init["scenario"])
     kw["create_years"] = tuple(kw["create_years"])
+    if kw.get("tsa_outage") is not None:
+        kw["tsa_outage"] = tuple(kw["tsa_outage"])
     sc = Scenario(**kw)
 
     class StubCtx:
