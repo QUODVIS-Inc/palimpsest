@@ -2,6 +2,7 @@
 
 ## 0.3.2
 * **Policy dates from more jurisdictions.** `palimpsest/legal.py` gains `JURISDICTIONS` (each published milestone and the profile it maps to) and the profile `uk-jp-2035`: US NIST, EU, Germany BSI, Australia ASD, Canada Cyber Centre, UK NCSC and Japan NCO. France ANSSI and the Japanese medical information guideline 6.0 were looked at and not mapped (see the README). The legal set now has 150 scenarios; `RESULTS_LEGAL.md` lists the milestones.
+* **ERVerifyTool run.** The BSI ERVerifyTool was built and run on the 18 XAIP test files that carry an evidence record (`conformance/bsi_tool_compare.py`): its hash-tree verdict agrees with `palimpsest.ers` on all 18 (one record flagged by both). Not compared: AOID checks, protected-element counts, timestamp signatures and certificate paths. The schemes themselves do not produce ASN.1 records and were not run through it.
 * **Result.** The pattern of 0.3.1 holds: 0 false accepts in 32 scenarios where the policy date precedes the break (time-bound schemes), false accepts in 6 of 6 where the break comes first. 51 tests (was 50). Run files record version 0.3.2.
 
 ## 0.3.1
