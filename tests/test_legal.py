@@ -28,7 +28,14 @@ def test_old_scenarios_unchanged():
 
 def test_legal_set_shape():
     scs = legal_scenarios()
-    assert len(scs) == 4 * 10 * 3
+    assert len(scs) == 5 * 10 * 3
     s = next(x for x in scs if x.name.startswith("nist-deprecate-2031|break2031"))
     assert s.break_years[ECDSA] == 2031 - YEAR0 and s.dep_year(ECDSA) == 2031 - YEAR0
     assert all(not x.follow_policy for x in scs if x.name.startswith("exact"))
+
+
+def test_jurisdictions_point_to_known_profiles():
+    from palimpsest.legal import JURISDICTIONS, PROFILES
+    ids = {p[0] for p in PROFILES}
+    assert all(pid in ids for _, _, pid in JURISDICTIONS)
+    assert {j for j, _, _ in JURISDICTIONS} >= {"UK NCSC", "Japan NCO", "Canada Cyber Centre", "Australia ASD"}
