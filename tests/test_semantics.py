@@ -137,3 +137,22 @@ def test_scenario_generator_is_deterministic_and_windows_fit():
 def test_external_scheme_contract_check():
     m = check_scheme(S0)
     assert m["pre_far"] == 0
+
+
+def test_reduced_tree_upper_lists_hold_only_siblings():
+    leaves = [ers.hh("sha256", bytes([i])) for i in range(6)]
+    lv = ers.build(leaves, "sha256")
+    for i, leaf in enumerate(leaves):
+        lists = ers.reduce(lv, i)
+        assert leaf in lists[0]
+        for n, grp in enumerate(lists[1:], 1):
+            assert len(grp) <= 1
+        assert ers.check(leaf, lists, ers.root(lv), "sha256")
+
+
+def test_reduced_tree_rejects_changed_sibling():
+    leaves = [ers.hh("sha256", bytes([i])) for i in range(5)]
+    lv = ers.build(leaves, "sha256")
+    lists = ers.reduce(lv, 2)
+    lists[1] = [ers.hh("sha256", b"x")]
+    assert not ers.check(leaves[2], lists, ers.root(lv), "sha256")
