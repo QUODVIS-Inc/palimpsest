@@ -20,7 +20,7 @@ import json
 import random
 import statistics
 
-from .model import Scenario, standard_scenarios
+from .model import Scenario, standard_scenarios, standard_scenarios_v3
 from .schemes import SCHEMES, Ctx, ev_size
 
 WINDOWS = (10, 30)
@@ -154,6 +154,16 @@ def named_scenarios(leads, capacity):
     return out
 
 
+def named_scenarios_v3(leads, capacity):
+    out = []
+    for name, kw in standard_scenarios_v3().items():
+        kw = dict(kw)
+        kw.setdefault("capacity_per_year", capacity)
+        for lead in leads:
+            out.append(Scenario(name, advisory_lead=lead, **kw))
+    return out
+
+
 def load_plugin(spec, sandbox_dir=None):
     if sandbox_dir:
         from . import sandbox
@@ -170,7 +180,7 @@ def main(argv=None):
     import multiprocessing as mp
 
     ap = argparse.ArgumentParser(description="Palimpsest v0.2")
-    ap.add_argument("--set", choices=["named", "dev", "heldout"], default="named")
+    ap.add_argument("--set", choices=["named", "dev", "heldout", "named3", "dev3", "heldout3"], default="named")
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--seed", type=int, default=1)
@@ -197,6 +207,17 @@ def main(argv=None):
     if a.set == "named":
         scs = named_scenarios(a.leads, a.capacity)
         attack = a.attack or "all"
+    elif a.set == "named3":
+        scs = named_scenarios_v3(a.leads, a.capacity)
+        attack = a.attack or "all"
+    elif a.set == "dev3":
+        scs = sg.generate_v3(sg.DEV3_SEED, a.n_scenarios)
+        attack = a.attack or "earliest"
+    elif a.set == "heldout3":
+        if not a.heldout_seed:
+            raise SystemExit("--heldout-seed is required for the held-out set")
+        scs = sg.generate_v3(int.from_bytes(sg.commit(a.heldout_seed).encode()[:8], "big"), a.n_scenarios)
+        attack = a.attack or "earliest"
     elif a.set == "dev":
         scs = sg.generate(sg.DEV_SEED, a.n_scenarios)
         attack = a.attack or "earliest"
@@ -215,13 +236,13 @@ def main(argv=None):
     with mp.Pool(a.jobs) as pool:
         cells = list(pool.imap_unordered(run_cell, jobs))
     cells.sort(key=lambda c: (c["scenario"], c["advisory_lead"], c["scheme"]))
-    for c in cells:                       # per-year rows stay in the file only for the named set
-        if a.set != "named":
+    for c in cells:                       # per-year rows stay in the file only for the named sets
+        if a.set not in ("named", "named3"):
             for r in c["runs"]:
                 r.pop("rows")
     args = {k: v for k, v in vars(a).items() if k != "heldout_seed"}
     with open(a.out, "w") as f:
-        json.dump({"version": "0.2.0", "args": args, "cells": cells}, f)
+        json.dump({"version": "0.3.0", "args": args, "cells": cells}, f)
     print("wrote", a.out, len(cells), "cells")
 
 
