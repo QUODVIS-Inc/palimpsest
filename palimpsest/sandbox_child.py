@@ -53,6 +53,12 @@ def main():
         def rh(self, hid, content):
             return self._ask("rh", hid, content)
 
+        def tsa_token(self, alg, hid, imprint, y, adv_t=None):
+            return self._ask("tsa_token", alg, hid, imprint, y, adv_t)
+
+        def tsa_parse(self, tok):
+            return self._ask("tsa_parse", tok)
+
         def pub(self, party, alg):
             return self._ask("pub", party, alg)
 
