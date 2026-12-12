@@ -1,16 +1,4 @@
----
-license: apache-2.0
-pretty_name: Palimpsest
-tags:
-- post-quantum-cryptography
-- long-term-preservation
-- digital-signatures
-- simulation
-- evidence-records
-- healthcare
----
-
-# Palimpsest — v0.2.2 (preview)
+# Palimpsest — v0.3.0 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -22,7 +10,7 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 
 ## Status: read this first
 
-This is a **v0.2.2 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.3.0 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -30,7 +18,7 @@ This is a **v0.2.2 preview** of a testbed, not yet a benchmark in the usual sens
 | Do the baselines include standard implementations? | Partly. `ers_rfc4998` follows the structure and verification order of RFC 4998 (read from the RFC text); its hash-tree logic is checked against 44 real evidence records (see *Conformance*). `lta_per_record` imitates PAdES-LTA document timestamps. Neither is byte-compatible with a standard format (no ASN.1 encoding of whole records), and no other implementation was run against the schemes. |
 | Is the result a finding or a consequence of the rules? | Largely a consequence. Schemes whose verifier binds renewal to time are safe in this model because the model gives the adversary no way around that rule. See *What the numbers say*. |
 | Has a cryptographer or a preservation-service practitioner reviewed it? | No. Reviews and issues are very welcome. |
-| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner and a leaderboard (below). No submission has been received and no held-out run has been published. |
+| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner and a leaderboard (below). No submission has been received. The 0.2 held-out set has been run on the six reference schemes and its seed is revealed (below, `LEADERBOARD_HELDOUT.md`); the 0.3 held-out set is sealed and has not been run. |
 
 Close prior work, which this does not replace: RFC 4998 / RFC 6283 (evidence record syntax), ETSI TS 119 511 / 119 512 (preservation service requirements and protocols), BSI TR-03125, IETF individual drafts on post-quantum evidence records, and the ELSA long-term storage evaluation (which uses an electronic-health-record scenario). What this adds is a runnable comparison under an explicit break timeline with a third-party verifier and measured costs. It is not the first of anything.
 
@@ -50,9 +38,11 @@ Two kinds of numbers are kept apart: **security outcomes** come from the simulat
 
 ```bash
 pip install -e .[test]
-python -m pytest -q                                                       # 39 tests, about 25 s
+python -m pytest -q                                                       # 45 tests, about 30 s
 python -m palimpsest.runner --set named --out results/named.json          # 8 scenarios x 4 leads x 6 schemes, about 5 min on 2 cores
 python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60 random scenarios, about 3 min
+python -m palimpsest.runner --set named3 --n 150 --k 5 --out results/named3.json   # 0.3 realistic conditions, about 1 min
+python -m palimpsest.runner --set dev3 --n 150 --k 5 --out results/dev3.json       # 60 scenarios with outages, policy offsets, load; about 3 min
 python -m palimpsest.report results/named.json results/dev.json results/primitives.json RESULTS.md
 python -m palimpsest.primitives                                           # speed/size of the primitives on your machine
 pip install asn1crypto && python conformance/ers_vectors.py <clone of BSI ERVerifyTool>   # real evidence records
@@ -69,6 +59,7 @@ Python 3.10+. Dependencies: `cryptography`, `pqcrypto` (PQClean builds of ML-DSA
 * **Timestamp authority (TSA)**: for `ers_rfc4998` and `lta_per_record`, tokens come from a separate party that adopts a new algorithm `tsa_lag` years after the operator.
 * **Verifier**: sees only the claim, the evidence, public keys and its deprecation policy (margin 0 in v0.2: an algorithm is deprecated from its true break year).
 * **Capacity**: per-record operations per year for per-record schemes (a scaled-down stand-in for archive size).
+* **Realistic conditions (0.3)**: `tsa_outage` (the TSA issues no tokens in a span of years; there is no fallback TSA, so `lta_per_record` and `ers_rfc4998` cannot renew then; operator-signed schemes are unaffected), `verifier_margin` (the verifier's legal or policy deprecation date is that many years before the true break; negative means after it), and renewal load (capacity 5 to 300 records per year for 150 records, that is 30 down to 0.5 years of renewal work).
 
 Order within a year: breaks take effect → adversary overwrites stored year-0 data → operator ingests → operator maintenance (renewal) → verification.
 
@@ -109,7 +100,10 @@ What this does not give you: protection from kernel bugs, a cap on the number of
 
 * **Named** (hand-written, 8 scenarios × advisory leads −3, 0, +2, +10): `std` (ECDSA 15), `early` (ECDSA 8), `pq-first` (ML-DSA 12, ECDSA 25), `pq-flaw` (ECDSA 12, ML-DSA 20), `double-early` (both at 4), `hash-only` (SHA-256 collisions from 10), `sig+hash` (collisions from 8, ECDSA 15), `tsa-slow` (ECDSA 15, TSA 4 years behind).
 * **Development set**: 60 seeded random scenarios (`palimpsest/scenarios.py`, seed 2026). Everyone can run and tune against it.
-* **Held-out set**: the maintainers keep a secret seed string. Its SHA-256 is published as `HELDOUT_COMMITMENT` in `palimpsest/scenarios.py`: `869d60619a988208c777f7e7e08b319f834a91b2b20163c9ec410fcf57bf6a40`. When results from the held-out set are published, the seed is revealed so that anyone can check the hash and regenerate the scenarios (`--set heldout --heldout-seed <string>`). A submitter sends code, the maintainers run it. `--sandbox` isolates submitted code (see *Running someone else's scheme*), but it is not a guarantee: read the code and run it on a machine without secrets.
+* **Held-out set, 0.2** (60 scenarios, same generator as the development set): the seed string was `48119cc3ec818d941c1f3e71f2892ae1`. Its SHA-256 is `HELDOUT_COMMITMENT` in `palimpsest/scenarios.py` (`869d60619a988208c777f7e7e08b319f834a91b2b20163c9ec410fcf57bf6a40`), so anyone can check it and regenerate the scenarios with `--set heldout --heldout-seed <string>`. It has been run on the six reference schemes (`LEADERBOARD_HELDOUT.md`; the raw run file is not uploaded, regenerate it with the command above, outcomes are deterministic). A revealed set is a development set from now on.
+* **Named 0.3** (`--set named3`): `outage-in-renewal`, `outage-late`, `heavy-load`, `legal-early+5`, `policy-lag-5`, `hash-policy-lag-5`, each at advisory leads -3, 0, +2, +10.
+* **Development set 0.3** (`--set dev3`): 60 seeded scenarios (`generate_v3`, seed 2027) with TSA outages in about 40% of scenarios, verifier margin from -5 to +5 and capacity 5 to 300.
+* **Held-out set, 0.3**: sealed. Only the SHA-256 of the seed string is published, `HELDOUT3_COMMITMENT = a03abd1d06a396ae5e323e3a4a26a36ce4bab344e3b25eb78cb45642ac240bb4`. It has not been run by anyone. A submitter sends code, the maintainers run it, `--sandbox` isolates it (see *Running someone else's scheme*) but is not a guarantee: read the code and run it on a machine without secrets.
 
 ## Metrics
 
@@ -122,7 +116,7 @@ All are measured **relative to the first break** in a scenario, so they do not d
 * Signing operations per record, signing seconds, evidence bytes (first checked year and year 50).
 * `pre_far`, `pre_frr`: failures before the first break. They must be zero; the runs report them.
 
-Aggregates over scenarios carry 95% bootstrap intervals (Wilson for proportions). Everything is in `RESULTS.md`, generated by `palimpsest.report` from the run files. The raw run files (`results/v0_2_named.json`, `results/v0_2_dev.json`) are not in this repository copy yet; regenerate them with the commands above (outcomes are deterministic, timings are not).
+Aggregates over scenarios carry 95% bootstrap intervals (Wilson for proportions). Everything for 0.2 is in `RESULTS.md` and for 0.3 in `RESULTS_V3.md`, generated by `palimpsest.report` from the run files. The raw run files (`results/v0_2_named.json`, `results/v0_2_dev.json`) are not in this repository copy yet; regenerate them with the commands above (outcomes are deterministic, timings are not).
 
 ## What the numbers say
 
@@ -134,17 +128,27 @@ Statements about the model, not about the real world. Numbers: development set, 
 4. They differ in cost and availability, not safety. Signing operations per record: about 2.4 for the per-record schemes, 0.03 for the aggregated `ers_rfc4998`. With the per-record schemes and capacity 100 for 300 records, renewal takes three years, so with lead +2 about 60% of genuine claims fail in the window after the break; the aggregated scheme, with the same lead, has none (`std`, lead +2). With a late warning (lead ≤ 0), all three fail about 95–98% of genuine claims in the 30-year window.
 5. A TSA that adopts new algorithms late hurts the TSA-based schemes: in `tsa-slow` with lead +2, `lta_per_record` and `ers_rfc4998` reject all genuine claims after the break, `s3t_resign_timed` (operator signs itself) about 60%. In the random set the difference is within the intervals.
 
+## What the 0.3 conditions show
+
+Statements about the model (`RESULTS_V3.md`, `LEADERBOARD_V3_DEV.md`; 60 development scenarios unless noted).
+
+1. **The verifier's policy date decides safety.** When the verifier deprecates an algorithm later than its true break (margin < 0), the time-bound schemes accept forgeries too: `s3t_resign_timed`, `lta_per_record` and `ers_rfc4998` each had a false accept in 15 of 17 such scenarios and in none of 43 scenarios with margin >= 0 (Wilson 95% upper bound 8%). The mechanism: the adversary rewrites the stored year-0 record at the break, the honest operator then renews the rewritten record, and the late policy still counts that renewal as in time. With margin 0, the same renewal comes too late. This is a consequence of the rule, not a flaw found in a standard.
+2. **An early (legal) deprecation date costs availability.** With margin +5 and advisory lead 2, genuine claims are rejected for years before the break, because the verifier gives up before the operator has renewed (`pre_frr` in the run files; the named scenario `legal-early+5`).
+3. **A TSA outage hurts the TSA-based schemes only when it overlaps the renewal window.** In `outage-in-renewal` with lead +2, `lta_per_record` and `ers_rfc4998` reject all genuine claims after the break, `s3t_resign_timed` none. In the random set the mean difference for the TSA-based schemes (about 0.15) is inside the intervals; no fallback TSA is modelled.
+4. **Renewal load separates the schemes.** With capacity 5 or 10 for 150 records (15 to 30 years of renewal work) the per-record schemes reject 95-100% of genuine claims in the window on average over the random set and `ers_rfc4998` 53% (in the named `heavy-load`, capacity 5, `ers_rfc4998` rejects none at lead >= +2).
+5. **Cost at scale is arithmetic, not measurement.** With the PQClean builds used here, about 3.8 ms per signing operation and 2.4 operations per record, per-record renewal costs about 2.5 CPU-hours per million records, so signing CPU is not the bottleneck; throughput limits of the party that issues tokens are. `ers_rfc4998` cost depends on the number of chains, not records, and was not measured beyond 300 records.
+
 ## Limitations
 
 * Hash breaks are modelled only for the record hash. Inner nodes of Merkle/reduced hash trees are not attacked.
 * One adversary strategy per scheme (best effort with recovered keys, collisions and storage write). "No false accepts" means none found.
 * The verifier knows break years exactly (margin 0). Real verifiers rely on deprecation policy that lags or leads.
-* TSA outage, key compromise of a single TSA only, certificate revocation, storage loss and bit rot are not modelled. Offline verification after a hospital closes and partial migration are planned, not implemented.
+* Fallback TSAs, key compromise of a single TSA only, certificate revocation, storage loss and bit rot are not modelled. Offline verification after a hospital closes and partial migration are planned, not implemented.
 * The archive is small (150–300 records). Signing seconds are measured; projections to millions of records are arithmetic, not measurement.
 * Speeds come from the PQClean builds in the `pqcrypto` wheel on a shared cloud CPU. ML-DSA signing was about 146 per second there, far below published optimized figures. Use `python -m palimpsest.primitives` on your own machine.
 * The development set draws ECDSA breaks in years 6–20 and one attack per scenario at the earliest break; scenario priors are the author's choice, not a forecast.
 * Implementation bugs and side channels of the cryptographic libraries are out of scope.
-* No real medical records, retention periods or legal requirements are encoded.
+* No real medical records, retention periods or legal requirements are encoded. `verifier_margin` is a single number standing in for a legal or policy deprecation date; it does not encode ETSI, eIDAS or national rules.
 
 ## Data card
 
