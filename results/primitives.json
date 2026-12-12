@@ -1,0 +1,24 @@
+{
+ "python": "3.13.18",
+ "machine": "x86_64",
+ "algs": {
+  "ecdsa-p256": {
+   "sig_bytes": 72,
+   "pk_bytes": 91,
+   "sign_per_s": 27685.7,
+   "verify_per_s": 15734.3
+  },
+  "ml-dsa-65": {
+   "sig_bytes": 3309,
+   "pk_bytes": 1952,
+   "sign_per_s": 146.4,
+   "verify_per_s": 6982.7
+  },
+  "slh-dsa-sha2-128f": {
+   "sig_bytes": 17088,
+   "pk_bytes": 32,
+   "sign_per_s": 97.3,
+   "verify_per_s": 1540.3
+  }
+ }
+}
