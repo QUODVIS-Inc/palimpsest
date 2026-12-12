@@ -1,6 +1,6 @@
 """Interface for external schemes.
 
-A scheme is a class with this API (see palimpsest/schemes.py for five reference implementations):
+A scheme is a class with this API (see palimpsest/schemes.py for six reference implementations):
 
     class MyScheme(Scheme):
         name = "my_scheme"
@@ -16,9 +16,11 @@ Rules for a fair submission
   * hash records only through ctx.rh(hid, content) so that collisions of a broken hash apply;
   * verify() must not read operator state (self.store etc.); it may use ev, ctx.verify and self.sc.dep_year/hdep_year/layer_dep;
   * the adversary hook may use ctx.adv_sign and ctx.collide, never ctx._keys directly.
-Nothing enforces these rules in v0.2; a held-out evaluation by the maintainers reads the code.
+Without --sandbox nothing enforces these rules. With --sandbox the harness enforces them: signing, verification and hashing go
+through the harness, verify() runs in a separate process without operator state, and ctx.collide is not available to the submission
+(use ctx.adv_sign and ctx.rh only).
 
-Run locally:   python -m palimpsest.runner --set dev --plugin mymodule:MyScheme
+Run locally:   python -m palimpsest.runner --set dev --plugin mymodule:MyScheme [--sandbox folder_of_mymodule]
 Smoke check:   python -m palimpsest.api mymodule:MyScheme
 """
 import importlib
