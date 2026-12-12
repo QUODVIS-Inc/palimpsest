@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+* **Policy dates from more jurisdictions.** `palimpsest/legal.py` gains `JURISDICTIONS` (each published milestone and the profile it maps to) and the profile `uk-jp-2035`: US NIST, EU, Germany BSI, Australia ASD, Canada Cyber Centre, UK NCSC and Japan NCO. France ANSSI and the Japanese medical information guideline 6.0 were looked at and not mapped (see the README). The legal set now has 150 scenarios; `RESULTS_LEGAL.md` lists the milestones.
+* **Result.** The pattern of 0.3.1 holds: 0 false accepts in 32 scenarios where the policy date precedes the break (time-bound schemes), false accepts in 6 of 6 where the break comes first. 51 tests (was 50). Run files record version 0.3.2.
+
 ## 0.3.1
 * **Policy dates.** `Scenario.policy_dep` (the verifier rejects an algorithm from a calendar date whatever the real break year; overrides `verifier_margin` for that algorithm) and `Scenario.follow_policy` (the operator migrates one year before that date). Existing scenarios and results are unchanged. New set `--set legal` (`palimpsest/legal.py`): profiles from NIST IR 8547 (final, 2026-10-27), the EU coordinated PQC roadmap (2025-06) and BSI TR-02102-1 (2026-01), plus an `exact` control, crossed with ten break years and three leads (120 scenarios). `RESULTS_LEGAL.md`, `python -m palimpsest.report_legal`.
 * **Result.** With a fixed policy date, false accepts of the time-bound schemes appear only when the real break comes before the date (4 of 4; 0 of 25 otherwise). Migrating before an early date costs the per-record schemes 20 to 36% of genuine claims, the aggregated `ers_rfc4998` none, at the assumed capacity.
