@@ -10,7 +10,7 @@ tags:
 - healthcare
 ---
 
-# Palimpsest — v0.3.0 (preview)
+# Palimpsest — v0.3.1 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -22,7 +22,7 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 
 ## Status: read this first
 
-This is a **v0.3.0 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.3.1 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -50,11 +50,13 @@ Two kinds of numbers are kept apart: **security outcomes** come from the simulat
 
 ```bash
 pip install -e .[test]
-python -m pytest -q                                                       # 45 tests, about 30 s
+python -m pytest -q                                                       # 50 tests, about 30 s
 python -m palimpsest.runner --set named --out results/named.json          # 8 scenarios x 4 leads x 6 schemes, about 5 min on 2 cores
 python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60 random scenarios, about 3 min
 python -m palimpsest.runner --set named3 --n 150 --k 5 --out results/named3.json   # 0.3 realistic conditions, about 1 min
 python -m palimpsest.runner --set dev3 --n 150 --k 5 --out results/dev3.json       # 60 scenarios with outages, policy offsets, load; about 3 min
+python -m palimpsest.runner --set legal --n 150 --k 5 --out results/legal.json      # verifier policy from published dates (NIST, BSI, EU); about 6 min
+python -m palimpsest.report_legal results/legal.json RESULTS_LEGAL.md
 python -m palimpsest.report results/named.json results/dev.json results/primitives.json RESULTS.md
 python -m palimpsest.primitives                                           # speed/size of the primitives on your machine
 pip install asn1crypto && python conformance/ers_vectors.py <clone of BSI ERVerifyTool>   # real evidence records
@@ -72,6 +74,7 @@ Python 3.10+. Dependencies: `cryptography`, `pqcrypto` (PQClean builds of ML-DSA
 * **Verifier**: sees only the claim, the evidence, public keys and its deprecation policy (margin 0 in v0.2: an algorithm is deprecated from its true break year).
 * **Capacity**: per-record operations per year for per-record schemes (a scaled-down stand-in for archive size).
 * **Realistic conditions (0.3)**: `tsa_outage` (the TSA issues no tokens in a span of years; there is no fallback TSA, so `lta_per_record` and `ers_rfc4998` cannot renew then; operator-signed schemes are unaffected), `verifier_margin` (the verifier's legal or policy deprecation date is that many years before the true break; negative means after it), and renewal load (capacity 5 to 300 records per year for 150 records, that is 30 down to 0.5 years of renewal work).
+* **Policy dates (0.3.1)**: `policy_dep` gives the verifier a calendar date from which it rejects an algorithm, whatever the real break year; `follow_policy` makes the operator move to ML-DSA one year before that date. Year 0 is 2026 (`palimpsest/legal.py`).
 
 Order within a year: breaks take effect → adversary overwrites stored year-0 data → operator ingests → operator maintenance (renewal) → verification.
 
@@ -92,22 +95,10 @@ To add your own, see `palimpsest/api.py`:
 python -m palimpsest.api mymodule:MyScheme                   # contract smoke test
 python -m palimpsest.runner --set dev --plugin mymodule:MyScheme
 ```
----
-license: apache-2.0
-pretty_name: Palimpsest
-tags:
-- post-quantum-cryptography
-- long-term-preservation
-- digital-signatures
-- simulation
-- evidence-records
-- healthcare
----
-
 
 ## Conformance
 
-`conformance/ers_vectors.py` runs the reduced-hash-tree verification of `palimpsest.ers` over DER evidence records from the BSI ERVerifyTool test set (Apache-2.0; clone it, it is not copied here). It parses each record, recomputes the root from the partial hash trees and compares it with the message imprint in the RFC 3161 timestamp token, and checks that a renewal timestamp covers the hash of the previous token. Result: 44 valid records pass (11 with multi-level trees), the 2 records with a corrupt hash tree fail. Running it found a real bug in v0.2.0 (see `CHANGELOG.md`). It does not check the data object's own hash, timestamp signatures, certificate chains or links between hash-tree renewals, so it is evidence for the tree logic only.
+`conformance/ers_vectors.py` runs the reduced-hash-tree verification of `palimpsest.ers` over DER evidence records from the BSI ERVerifyTool test set (Apache-2.0; clone it, it is not copied here). It parses each record, recomputes the root from the partial hash trees and compares it with the message imprint in the RFC 3161 timestamp token, and checks that a renewal timestamp covers the hash of the previous token. Result: 44 valid records pass (11 with multi-level trees), the 2 records with a corrupt hash tree fail. Running it found a real bug in v0.2.0 (see `CHANGELOG.md`). It does not check the data object's own hash, timestamp signatures, certificate chains or links between hash-tree renewals, so it is evidence for the tree logic only. The ERVerifyTool program itself was not run against the schemes: it could not be built in the environment used (no access to its Java dependency repositories).
 
 ## Running someone else's scheme
 
@@ -128,6 +119,7 @@ What this does not give you: protection from kernel bugs, a cap on the number of
 * **Named 0.3** (`--set named3`): `outage-in-renewal`, `outage-late`, `heavy-load`, `legal-early+5`, `policy-lag-5`, `hash-policy-lag-5`, each at advisory leads -3, 0, +2, +10.
 * **Development set 0.3** (`--set dev3`): 60 seeded scenarios (`generate_v3`, seed 2027) with TSA outages in about 40% of scenarios, verifier margin from -5 to +5 and capacity 5 to 300.
 * **Held-out set, 0.3**: sealed. Only the SHA-256 of the seed string is published, `HELDOUT3_COMMITMENT = a03abd1d06a396ae5e323e3a4a26a36ce4bab344e3b25eb78cb45642ac240bb4`. It has not been run by anyone. A submitter sends code, the maintainers run it, `--sandbox` isolates it (see *Running someone else's scheme*) but is not a guarantee: read the code and run it on a machine without secrets.
+* **Policy-date set 0.3.1** (`--set legal`, `palimpsest/legal.py`): verifier policy from published dates (see below) crossed with ten real break years (2031 to 2049, every second year, the author's grid) and advisory leads 0, +2, +10; 120 scenarios, plus a control profile `exact` (deprecation in the year of the break).
 
 ## Metrics
 
@@ -162,11 +154,23 @@ Statements about the model (`RESULTS_V3.md`, `LEADERBOARD_V3_DEV.md`; 60 develop
 4. **Renewal load separates the schemes.** With capacity 5 or 10 for 150 records (15 to 30 years of renewal work) the per-record schemes reject 95-100% of genuine claims in the window on average over the random set and `ers_rfc4998` 53% (in the named `heavy-load`, capacity 5, `ers_rfc4998` rejects none at lead >= +2).
 5. **Cost at scale is arithmetic, not measurement.** With the PQClean builds used here, about 3.8 ms per signing operation and 2.4 operations per record, per-record renewal costs about 2.5 CPU-hours per million records, so signing CPU is not the bottleneck; throughput limits of the party that issues tokens are. `ers_rfc4998` cost depends on the number of chains, not records, and was not measured beyond 300 records.
 
+## What the policy dates show
+
+Statements about the model (`RESULTS_LEGAL.md`). The dates are guidance and roadmaps, not statutes; none of them is a retention rule for medical records. As of December 2026: NIST IR 8547 (final, 27 October 2026) deprecates quantum-vulnerable signatures after 2030 and disallows them after 2035; the EU coordinated roadmap (June 2025) asks for high-risk use cases to be migrated by the end of 2030 and medium-risk ones by the end of 2035; BSI TR-02102-1 (2026-01) expects classical public-key methods not to be used alone after the end of 2031. The model uses ECDSA rejection from 2031, 2032 and 2036.
+
+1. **A fixed date is safe only if the real break comes after it.** For `s3t_resign_timed`, `lta_per_record` and `ers_rfc4998`, no false accept appeared in the 25 scenarios where the policy date precedes the break (upper bound 13%), and a false accept appeared in all 4 where the break came first (the fifth, break in the same year, had none). The date makes the verifier behave like the 0.3 margin: early is safe, late is not.
+2. **The price of an early date is paid by whoever must migrate before it.** The operator is assumed to start one year before the date, with capacity for 100 records a year and 150 records. With the 2031 date and lead 0 or +2, `s3t_resign_timed` and `lta_per_record` reject 36% of genuine claims from that date on; `ers_rfc4998` rejects none. With lead +10 the per-record figure is 20%.
+3. **The three dates differ little in cost** (36% for 2031, 28% for 2036 at lead 0), because the cost comes from the renewal workload, not from the date.
+4. **`s0_strict` rejects everything after its date**, and `s3_naive_resign` accepts forgeries in every scenario, as before.
+
+These depend on two assumptions that are the author's: the operator starts one year before the date, and the throughput is fixed. The 2031 to 2049 grid of break years is not a forecast, so the share of "break before the date" scenarios is set by the grid.
+
 ## Limitations
 
 * Hash breaks are modelled only for the record hash. Inner nodes of Merkle/reduced hash trees are not attacked.
 * One adversary strategy per scheme (best effort with recovered keys, collisions and storage write). "No false accepts" means none found.
-* The verifier knows break years exactly (margin 0). Real verifiers rely on deprecation policy that lags or leads.
+* Policy dates are guidance and roadmaps for key establishment and signatures in general, not rules for medical record retention or for evidence records under eIDAS, ETSI or Japanese law. The set uses one signature algorithm (ECDSA) and one operator behaviour.
+* The reference schemes were not compared with the BSI ERVerifyTool itself: it could not be built in the environment used (no access to the Java dependency repositories). Only its test records were used (see *Conformance*).
 * Fallback TSAs, key compromise of a single TSA only, certificate revocation, storage loss and bit rot are not modelled. Offline verification after a hospital closes and partial migration are planned, not implemented.
 * The archive is small (150–300 records). Signing seconds are measured; projections to millions of records are arithmetic, not measurement.
 * Speeds come from the PQClean builds in the `pqcrypto` wheel on a shared cloud CPU. ML-DSA signing was about 146 per second there, far below published optimized figures. Use `python -m palimpsest.primitives` on your own machine.
