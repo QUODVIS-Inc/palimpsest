@@ -13,11 +13,12 @@ class Scenario:
     break_years: Dict[str, Optional[int]]                      # signature alg -> first year a forger exists
     hash_breaks: Dict[str, Optional[int]] = field(default_factory=dict)   # hash id -> first year collisions can be made
     advisory_lead: int = 5                      # operator learns of a break this many years BEFORE it (negative = after)
-    verifier_margin: int = 0                    # verifier deprecates an algorithm this many years BEFORE the true break
+    verifier_margin: int = 0                    # verifier deprecates an algorithm this many years BEFORE the true break (negative = after it)
     horizon: int = 50
     create_years: tuple = (0, 1, 2)
     capacity_per_year: int = 100                # per-record operations per year (operator or TSA throughput)
     tsa_lag: int = 0                            # the external timestamp authority adopts a new algorithm this many years later than the operator
+    tsa_outage: Optional[tuple] = None          # (first_year, last_year): the TSA issues no tokens in these years (no fallback TSA is modelled)
 
     # ground truth
     def broken(self, alg, t):
@@ -40,6 +41,10 @@ class Scenario:
         ys = [v for v in self.break_years.values() if v is not None] + \
              [v for v in self.hash_breaks.values() if v is not None]
         return sorted(set(ys))
+
+    def tsa_down(self, y):
+        o = self.tsa_outage
+        return o is not None and o[0] <= y <= o[1]
 
     # operator knowledge
     def learned(self, alg, y):
@@ -84,6 +89,18 @@ class Scenario:
     def deprecated(self, alg, t_v):
         d = self.dep_year(alg)
         return d is not None and d <= t_v
+
+
+def standard_scenarios_v3():
+    """Hand-written set for the realistic conditions added in 0.3: TSA outage, renewal load, verifier policy."""
+    return {
+        "outage-in-renewal": dict(break_years={ECDSA: 15}, tsa_outage=(10, 19)),
+        "outage-late":       dict(break_years={ECDSA: 15}, tsa_outage=(16, 25)),
+        "heavy-load":        dict(break_years={ECDSA: 15}, capacity_per_year=5),
+        "legal-early+5":     dict(break_years={ECDSA: 15}, verifier_margin=5),
+        "policy-lag-5":      dict(break_years={ECDSA: 15}, verifier_margin=-5),
+        "hash-policy-lag-5": dict(break_years={}, hash_breaks={H1: 10}, verifier_margin=-5),
+    }
 
 
 def standard_scenarios():
