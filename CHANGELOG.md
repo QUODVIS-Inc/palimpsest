@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+* **Weakness catalog.** `WEAKNESSES.md`: eight weaknesses (W1 to W8) with conditions, mechanism, numbers from the result files, what to check in a real implementation, and what helps.
+* **DER evidence records.** `palimpsest/der.py` writes RFC 4998 evidence records and RFC 3161 timestamp tokens as DER (CMS SignedData, signed attributes, signing-certificate-v2, empty CRL, self-signed TSA certificate). `conformance/ers_der_check.py` builds records that follow the process of `Ers` and runs the BSI ERVerifyTool on them: 16 of 16 cases give the expected verdict (valid tree, timestamp renewal, one and two hash-tree renewals accepted; changed data, replaced tree entry, wrong renewal hash, wrong link to earlier chains rejected; SHA-1 chain suitable when renewed into SHA-256 by 2015-12-31 and not after).
+* **Not done.** `Ers` itself is not run through the tool (record hashing with a prefix, non-DER tokens). ML-DSA tokens are not exported. Timestamp certificate paths and revocation cannot be checked by the tool offline.
+* 54 tests (was 51). Simulation results are unchanged; run files record version 0.3.3.
+
 ## 0.3.2
 * **Policy dates from more jurisdictions.** `palimpsest/legal.py` gains `JURISDICTIONS` (each published milestone and the profile it maps to) and the profile `uk-jp-2035`: US NIST, EU, Germany BSI, Australia ASD, Canada Cyber Centre, UK NCSC and Japan NCO. France ANSSI and the Japanese medical information guideline 6.0 were looked at and not mapped (see the README). The legal set now has 150 scenarios; `RESULTS_LEGAL.md` lists the milestones.
 * **ERVerifyTool run.** The BSI ERVerifyTool was built and run on the 18 XAIP test files that carry an evidence record (`conformance/bsi_tool_compare.py`): its hash-tree verdict agrees with `palimpsest.ers` on all 18 (one record flagged by both). Not compared: AOID checks, protected-element counts, timestamp signatures and certificate paths. The schemes themselves do not produce ASN.1 records and were not run through it.
