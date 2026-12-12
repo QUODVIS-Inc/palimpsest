@@ -32,6 +32,22 @@ This is a **preview**. The scoring code is covered by tests, but the scenario se
 
 Two kinds of numbers are kept apart: **security outcomes** come from the simulation (the break is an assumption), **cost numbers** (signing operations, signing seconds, evidence bytes) are measured on real implementations.
 
+## Quick start
+
+The code is in this repository (`palimpsest/`, `tests/`). Python 3.10 or newer; dependencies are `cryptography` and `pqcrypto` (PQClean builds of ML-DSA and SLH-DSA).
+
+```bash
+hf download quodvis/palimpsest --repo-type dataset --local-dir palimpsest-bench
+cd palimpsest-bench
+pip install -e .[test]
+python -m pytest -q                                  # 15 tests, about 10 s
+python -m palimpsest.runner --out results/run.json   # full matrix, about 3 min on 2 cores
+python -m palimpsest.primitives > results/primitives.json
+python -m palimpsest.report results/run.json results/primitives.json results/RESULTS.md
+```
+
+The tables in `RESULTS.md` come from the default settings of this run (seed 1, 300 records, capacity 100 per year).
+
 ## Setup
 
 * An archive holds N synthetic records created in years 0, 1 and 2. Horizon: 50 years.
@@ -52,6 +68,8 @@ Order within a year: breaks take effect, then the adversary may overwrite stored
 | s1_ers_agg | Timestamp renewal over Merkle aggregates, in the spirit of RFC 4998 (one signature per renewal). Verifier requires each renewal to precede the deprecation of the previous algorithm. Written from the author's understanding of the RFC; not checked against it line by line. |
 | s3_naive_resign | Per-record re-signing by the custodian with the newest algorithm. The new layer carries no time. |
 | s3t_resign_timed | Same, but each layer carries the year and the verifier applies the s1 renewal-before-deprecation rule. |
+
+To add a scheme, implement the methods listed at the top of `palimpsest/schemes.py` and register it in `SCHEMES`. Contributions are welcome through the Community tab.
 
 ## Scenarios
 
@@ -90,7 +108,7 @@ These are statements about the model, not about the real world.
 * The verifier knows break years exactly (margin 0). Real verifiers rely on deprecation policy.
 * Trusted time is modelled implicitly by the custodian's signed years. No external timestamp authority, no network, no key custody failures, no storage loss or bit rot.
 * The archive is small (default 300 records) and the operator capacity is a scaled number. Signing seconds are measured; projections to millions of records are arithmetic, not measurement.
-* Speeds come from the PQClean builds in the pqcrypto wheel on a shared cloud CPU. ML-DSA signing was roughly 138 per second there, well below published optimized figures. Measure on your own machine.
+* Speeds come from the PQClean builds in the pqcrypto wheel on a shared cloud CPU. ML-DSA signing was roughly 146 per second there, well below published optimized figures. Measure on your own machine.
 * Implementation bugs and side channels of the cryptographic libraries are out of scope.
 * No real medical records, retention periods, or legal requirements are encoded. Record types and retention years are not modelled.
 
@@ -100,7 +118,7 @@ All records are synthetic byte strings (a fixed prefix plus seeded random bytes)
 
 ## Versioning
 
-0.x may change scenarios and metrics; results are tagged with the version. A scenario or metric change bumps the minor version and is listed in the changelog. Corrections to the scoring code are announced there as well.
+0.x may change scenarios and metrics; results are tagged with the version. A scenario or metric change bumps the minor version and is listed in `CHANGELOG.md`. Corrections to the scoring code are announced there as well.
 
 ## License
 
