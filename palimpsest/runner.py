@@ -180,7 +180,7 @@ def main(argv=None):
     import multiprocessing as mp
 
     ap = argparse.ArgumentParser(description="Palimpsest v0.2")
-    ap.add_argument("--set", choices=["named", "dev", "heldout", "named3", "dev3", "heldout3"], default="named")
+    ap.add_argument("--set", choices=["named", "dev", "heldout", "named3", "dev3", "heldout3", "legal"], default="named")
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--seed", type=int, default=1)
@@ -210,6 +210,10 @@ def main(argv=None):
     elif a.set == "named3":
         scs = named_scenarios_v3(a.leads, a.capacity)
         attack = a.attack or "all"
+    elif a.set == "legal":
+        from .legal import legal_scenarios
+        scs = legal_scenarios()
+        attack = a.attack or "earliest"
     elif a.set == "dev3":
         scs = sg.generate_v3(sg.DEV3_SEED, a.n_scenarios)
         attack = a.attack or "earliest"
@@ -236,13 +240,13 @@ def main(argv=None):
     with mp.Pool(a.jobs) as pool:
         cells = list(pool.imap_unordered(run_cell, jobs))
     cells.sort(key=lambda c: (c["scenario"], c["advisory_lead"], c["scheme"]))
-    for c in cells:                       # per-year rows stay in the file only for the named sets
+    for c in cells:                       # per-year rows stay in the file only for the named set
         if a.set not in ("named", "named3"):
             for r in c["runs"]:
                 r.pop("rows")
     args = {k: v for k, v in vars(a).items() if k != "heldout_seed"}
     with open(a.out, "w") as f:
-        json.dump({"version": "0.3.0", "args": args, "cells": cells}, f)
+        json.dump({"version": "0.3.1", "args": args, "cells": cells}, f)
     print("wrote", a.out, len(cells), "cells")
 
 
