@@ -1,3 +1,15 @@
+---
+license: apache-2.0
+pretty_name: Palimpsest
+tags:
+- post-quantum-cryptography
+- long-term-preservation
+- digital-signatures
+- simulation
+- evidence-records
+- healthcare
+---
+
 # Palimpsest — v0.3.0 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
@@ -80,6 +92,18 @@ To add your own, see `palimpsest/api.py`:
 python -m palimpsest.api mymodule:MyScheme                   # contract smoke test
 python -m palimpsest.runner --set dev --plugin mymodule:MyScheme
 ```
+---
+license: apache-2.0
+pretty_name: Palimpsest
+tags:
+- post-quantum-cryptography
+- long-term-preservation
+- digital-signatures
+- simulation
+- evidence-records
+- healthcare
+---
+
 
 ## Conformance
 
