@@ -64,7 +64,14 @@ class Pq(Alg):
         return self.mod.keygen()
 
     def sign(self, sk, msg):
-        return self.mod.sign(sk, msg)
+        # the PQClean wrapper gives up after a fixed number of rejection-sampling rounds, which
+        # happens rarely; a retry draws fresh randomness
+        for attempt in range(8):
+            try:
+                return self.mod.sign(sk, msg)
+            except ValueError:
+                if attempt == 7:
+                    raise
 
     def verify(self, pk, msg, sig):
         try:
