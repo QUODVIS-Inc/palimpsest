@@ -12,11 +12,11 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
-from .algs import ECDSA, MLDSA, _ec_sk
+from .algs import ECDSA, MLDSA, SLH, _ec_sk
 
 YEAR0 = 2026
 HASH_OID = {"sha1": "1.3.14.3.2.26", "sha256": "2.16.840.1.101.3.4.2.1", "sha512": "2.16.840.1.101.3.4.2.3", "sha3-512": "2.16.840.1.101.3.4.2.10"}
-SIG_OID = {ECDSA: "1.2.840.10045.4.3.2", MLDSA: "2.16.840.1.101.3.4.3.18"}
+SIG_OID = {ECDSA: "1.2.840.10045.4.3.2", MLDSA: "2.16.840.1.101.3.4.3.18", SLH: "2.16.840.1.101.3.4.3.20"}
 OID_SIG = {v: k for k, v in SIG_OID.items()}
 POLICY = "1.3.6.1.4.1.55555.1"
 
