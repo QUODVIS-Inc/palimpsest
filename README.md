@@ -10,7 +10,7 @@ tags:
 - healthcare
 ---
 
-# Palimpsest — v0.2.1 (preview)
+# Palimpsest — v0.2.2 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -22,7 +22,7 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 
 ## Status: read this first
 
-This is a **v0.2.1 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.2.2 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -30,7 +30,7 @@ This is a **v0.2.1 preview** of a testbed, not yet a benchmark in the usual sens
 | Do the baselines include standard implementations? | Partly. `ers_rfc4998` follows the structure and verification order of RFC 4998 (read from the RFC text); its hash-tree logic is checked against 44 real evidence records (see *Conformance*). `lta_per_record` imitates PAdES-LTA document timestamps. Neither is byte-compatible with a standard format (no ASN.1 encoding of whole records), and no other implementation was run against the schemes. |
 | Is the result a finding or a consequence of the rules? | Largely a consequence. Schemes whose verifier binds renewal to time are safe in this model because the model gives the adversary no way around that rule. See *What the numbers say*. |
 | Has a cryptographer or a preservation-service practitioner reviewed it? | No. Reviews and issues are very welcome. |
-| Are there third-party submissions or a held-out set in use? | The mechanism exists (below). No submission has been received and no held-out run has been published. |
+| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner and a leaderboard (below). No submission has been received and no held-out run has been published. |
 
 Close prior work, which this does not replace: RFC 4998 / RFC 6283 (evidence record syntax), ETSI TS 119 511 / 119 512 (preservation service requirements and protocols), BSI TR-03125, IETF individual drafts on post-quantum evidence records, and the ELSA long-term storage evaluation (which uses an electronic-health-record scenario). What this adds is a runnable comparison under an explicit break timeline with a third-party verifier and measured costs. It is not the first of anything.
 
@@ -50,7 +50,7 @@ Two kinds of numbers are kept apart: **security outcomes** come from the simulat
 
 ```bash
 pip install -e .[test]
-python -m pytest -q                                                       # 31 tests, about 15 s
+python -m pytest -q                                                       # 39 tests, about 25 s
 python -m palimpsest.runner --set named --out results/named.json          # 8 scenarios x 4 leads x 6 schemes, about 5 min on 2 cores
 python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60 random scenarios, about 3 min
 python -m palimpsest.report results/named.json results/dev.json results/primitives.json RESULTS.md
@@ -94,11 +94,22 @@ python -m palimpsest.runner --set dev --plugin mymodule:MyScheme
 
 `conformance/ers_vectors.py` runs the reduced-hash-tree verification of `palimpsest.ers` over DER evidence records from the BSI ERVerifyTool test set (Apache-2.0; clone it, it is not copied here). It parses each record, recomputes the root from the partial hash trees and compares it with the message imprint in the RFC 3161 timestamp token, and checks that a renewal timestamp covers the hash of the previous token. Result: 44 valid records pass (11 with multi-level trees), the 2 records with a corrupt hash tree fail. Running it found a real bug in v0.2.0 (see `CHANGELOG.md`). It does not check the data object's own hash, timestamp signatures, certificate chains or links between hash-tree renewals, so it is evidence for the tree logic only.
 
+## Running someone else's scheme
+
+```bash
+python -m palimpsest.runner --set dev --n 150 --k 5 --plugin mymodule:MyScheme --sandbox path/to/folder --out results/mine.json
+python -m palimpsest.leaderboard results/dev.json results/mine.json -o LEADERBOARD.md
+```
+
+`--sandbox` runs the submitted class in a separate Linux process with no network, with only the system's `/usr`, this package and the submission folder visible (read-only) plus a small scratch disk, no capabilities, a memory limit and a time limit per call (`PALIMPSEST_CALL_TIMEOUT`, default 300 s). Only plain data (bytes, numbers, strings, lists, dicts) crosses the pipe, nothing is unpickled. Signing, verification and hashing are done by the harness, which holds the keys. `verify` runs in a second fresh process that never sees the operator's state. A submission that crashes, times out or sends malformed data fails that cell; it is listed last in the leaderboard, not ranked. Needs Linux with unprivileged user namespaces (`unshare`, `setpriv`); tests skip otherwise.
+
+What this does not give you: protection from kernel bugs, a cap on the number of processes a submission starts, or protection from timing side channels. Read code before you run it on a machine that holds secrets, and run held-out evaluations on a machine that holds none (the held-out seed must never be on disk where a submission can read it; inside the sandbox it is not mounted). `LEADERBOARD.md` ranks the reference schemes on the development set; the held-out run has not been done.
+
 ## Scenario sets
 
 * **Named** (hand-written, 8 scenarios × advisory leads −3, 0, +2, +10): `std` (ECDSA 15), `early` (ECDSA 8), `pq-first` (ML-DSA 12, ECDSA 25), `pq-flaw` (ECDSA 12, ML-DSA 20), `double-early` (both at 4), `hash-only` (SHA-256 collisions from 10), `sig+hash` (collisions from 8, ECDSA 15), `tsa-slow` (ECDSA 15, TSA 4 years behind).
 * **Development set**: 60 seeded random scenarios (`palimpsest/scenarios.py`, seed 2026). Everyone can run and tune against it.
-* **Held-out set**: the maintainers keep a secret seed string. Its SHA-256 is published as `HELDOUT_COMMITMENT` in `palimpsest/scenarios.py`: `869d60619a988208c777f7e7e08b319f834a91b2b20163c9ec410fcf57bf6a40`. When results from the held-out set are published, the seed is revealed so that anyone can check the hash and regenerate the scenarios (`--set heldout --heldout-seed <string>`). A submitter sends code, the maintainers run it. Nothing sandboxes submitted code in v0.2; do not run code you have not read.
+* **Held-out set**: the maintainers keep a secret seed string. Its SHA-256 is published as `HELDOUT_COMMITMENT` in `palimpsest/scenarios.py`: `869d60619a988208c777f7e7e08b319f834a91b2b20163c9ec410fcf57bf6a40`. When results from the held-out set are published, the seed is revealed so that anyone can check the hash and regenerate the scenarios (`--set heldout --heldout-seed <string>`). A submitter sends code, the maintainers run it. `--sandbox` isolates submitted code (see *Running someone else's scheme*), but it is not a guarantee: read the code and run it on a machine without secrets.
 
 ## Metrics
 
