@@ -26,6 +26,8 @@ def main():
     kw["create_years"] = tuple(kw["create_years"])
     if kw.get("tsa_outage") is not None:
         kw["tsa_outage"] = tuple(kw["tsa_outage"])
+    if kw.get("policy_dep") is not None:
+        kw["policy_dep"] = tuple(tuple(x) for x in kw["policy_dep"])
     sc = Scenario(**kw)
 
     class StubCtx:
