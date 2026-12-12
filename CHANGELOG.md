@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+* **Realistic conditions.** `Scenario.tsa_outage` (no TSA tokens in a span of years; `lta_per_record` and `ers_rfc4998` skip renewals then), verifier policy offset `verifier_margin` now varied in the generator (negative = verifier deprecates after the true break), and a wider renewal load (capacity 5 to 300). New sets: `named3` (`standard_scenarios_v3`), `dev3` (`generate_v3`, seed 2027), `heldout3` (sealed; `HELDOUT3_COMMITMENT`). The 0.2 sets and their numbers are unchanged.
+* **Result.** With a verifier policy later than the true break, the time-bound schemes accept forgeries too (15 of 17 such development scenarios, 0 of 43 otherwise). `RESULTS_V3.md`, `python -m palimpsest.report3`.
+* **0.2 held-out set run and revealed.** Seed string published in the README (its SHA-256 matches `HELDOUT_COMMITMENT`); `LEADERBOARD_HELDOUT.md` (raw run file not uploaded; regenerate with `--set heldout --heldout-seed <string> --n 150 --k 5`). No false accepts for `s0_strict`, `s3t_resign_timed`, `lta_per_record`, `ers_rfc4998`; 77% of scenarios for `s3_naive_resign`; all for `s0_lenient`.
+* Sandboxed workers accept `tsa_outage` scenarios. Run files record version 0.3.0. 45 tests (was 39).
+
 ## 0.2.2
 * **Sandboxed submissions.** `--sandbox DIR` runs a `--plugin` scheme in an isolated process (user, mount, pid, network namespaces; read-only view of `/usr`, this package and the submission; scratch tmpfs; no capabilities; memory and time limits). Pipe protocol carries plain data only (`palimpsest/rpc.py`). `verify` runs in a separate fresh process. Crashes and timeouts fail the cell instead of the run.
 * **Leaderboard.** `python -m palimpsest.leaderboard` ranks schemes from run files with the same settings; `LEADERBOARD.md` shows the reference schemes on the development set.
