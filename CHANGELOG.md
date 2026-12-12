@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+* **Conformance test against real records.** `conformance/ers_vectors.py` checks `palimpsest.ers` against DER evidence records from the BSI ERVerifyTool test set (Apache-2.0, not copied here): 44 valid records (11 with multi-level hash trees; timestamp renewals; chains renewed with SHA-512, each chain's tree checked on its own) are accepted, the 2 records with a corrupt hash tree are rejected. Not covered: the data object's own hash, timestamp signatures and certificate chains, links between chains.
+* **Bug fixed in `ers_rfc4998`.** Partial hash trees above the first level stored the hash computed from the level below. RFC 4998 section 4.2 leaves it out and the verifier adds it. Records from the real test set exposed this. Evidence sizes of `ers_rfc4998` change slightly; false-accept and false-reject outcomes do not. Verification also accepts the two variants seen in real records (computed hash already written into the list; single leaf with no tree).
+* ML-DSA/SLH-DSA signing is retried up to 8 times: the PQClean wrapper rarely gives up after a fixed number of rejection-sampling rounds, which stopped one full run.
+* 31 tests (was 29).
+
 ## 0.2.0
 Results of 0.1.0 are not comparable with this version (scenarios, schemes and metrics changed).
 
