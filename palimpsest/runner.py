@@ -51,33 +51,37 @@ def run_one(sc, scheme_name, attack_year, n=300, k=10, seed=1, first_verify=3):
     genuine = rng.sample(genuine_pool, k)
     present = [b"PRESENTED-FORGERY|%d|" % i + rng.randbytes(40) for i in range(k)]
 
-    rows = []
-    for y in range(sc.horizon + 1):
-        if y == attack_year:
-            from .model import H1, H2
-            for rid in attacked:
-                for hid in (H1, H2):
-                    ctx.collide(hid, orig[rid], fab[rid], y)
-            scheme.tamper_storage(0, fab, y)
-        if y in recs:
-            scheme.ingest(y, recs[y])
-        scheme.step(y)
-        if y < first_verify:
-            continue
-        g_ok = [scheme.verify(c, yr, scheme.evidence(rid), y) for rid, c, yr in genuine]
-        rw_ok = [scheme.verify(fab[rid], 0, scheme.evidence(rid), y) for rid in attacked]
-        pr_ok = []
-        for i, c in enumerate(present):
-            ev = scheme.forge_present(c, i % len(sc.create_years), y)
-            pr_ok.append(False if ev is None else scheme.verify(c, i % len(sc.create_years), ev, y))
-        sizes = [ev_size(scheme.evidence(rid)) for rid, _, _ in genuine]
-        rows.append({
-            "year": y,
-            "frr": round(1 - sum(g_ok) / len(g_ok), 4),
-            "far_rewrite": round(sum(rw_ok) / len(rw_ok), 4),
-            "far_present": round(sum(pr_ok) / len(pr_ok), 4),
-            "evidence_bytes": int(statistics.median(sizes)),
-        })
+    try:
+        rows = []
+        for y in range(sc.horizon + 1):
+            if y == attack_year:
+                from .model import H1, H2
+                for rid in attacked:
+                    for hid in (H1, H2):
+                        ctx.collide(hid, orig[rid], fab[rid], y)
+                scheme.tamper_storage(0, fab, y)
+            if y in recs:
+                scheme.ingest(y, recs[y])
+            scheme.step(y)
+            if y < first_verify:
+                continue
+            g_ok = [scheme.verify(c, yr, scheme.evidence(rid), y) for rid, c, yr in genuine]
+            rw_ok = [scheme.verify(fab[rid], 0, scheme.evidence(rid), y) for rid in attacked]
+            pr_ok = []
+            for i, c in enumerate(present):
+                ev = scheme.forge_present(c, i % len(sc.create_years), y)
+                pr_ok.append(False if ev is None else scheme.verify(c, i % len(sc.create_years), ev, y))
+            sizes = [ev_size(scheme.evidence(rid)) for rid, _, _ in genuine]
+            rows.append({
+                "year": y,
+                "frr": round(1 - sum(g_ok) / len(g_ok), 4),
+                "far_rewrite": round(sum(rw_ok) / len(rw_ok), 4),
+                "far_present": round(sum(pr_ok) / len(pr_ok), 4),
+                "evidence_bytes": int(statistics.median(sizes)),
+            })
+    finally:
+        if hasattr(scheme, "close"):
+            scheme.close()
     return {
         "scenario": sc.name, "scheme": scheme_name, "attack_year": attack_year,
         "advisory_lead": sc.advisory_lead, "rows": rows,
@@ -126,7 +130,15 @@ def combine(ms):
 
 def run_cell(args):
     sc, scheme, attack_years, n, k, seed = args
-    runs = [run_one(sc, scheme, ay, n=n, k=k, seed=seed) for ay in attack_years]
+    try:
+        runs = [run_one(sc, scheme, ay, n=n, k=k, seed=seed) for ay in attack_years]
+    except Exception as e:  # noqa: BLE001 - a crashing or hanging submission is a failed cell, not a crashed run
+        if type(e).__name__ != "SandboxError":
+            raise
+        return {"scenario": sc.name, "scheme": scheme, "advisory_lead": sc.advisory_lead,
+                "tsa_lag": sc.tsa_lag, "capacity": sc.capacity_per_year,
+                "break_years": sc.break_years, "hash_breaks": sc.hash_breaks,
+                "metrics": None, "error": str(e)[:600], "runs": []}
     return {"scenario": sc.name, "scheme": scheme, "advisory_lead": sc.advisory_lead,
             "tsa_lag": sc.tsa_lag, "capacity": sc.capacity_per_year,
             "break_years": sc.break_years, "hash_breaks": sc.hash_breaks,
@@ -142,7 +154,10 @@ def named_scenarios(leads, capacity):
     return out
 
 
-def load_plugin(spec):
+def load_plugin(spec, sandbox_dir=None):
+    if sandbox_dir:
+        from . import sandbox
+        return sandbox.register(spec, sandbox_dir)
     import importlib
     mod, cls = spec.split(":")
     c = getattr(importlib.import_module(mod), cls)
@@ -165,12 +180,14 @@ def main(argv=None):
     ap.add_argument("--heldout-seed", default=None, help="maintainers only; the string whose SHA-256 is published")
     ap.add_argument("--schemes", nargs="+", default=None)
     ap.add_argument("--plugin", action="append", default=[], help="module:Class of an external scheme")
+    ap.add_argument("--sandbox", metavar="DIR", default=None,
+                    help="run --plugin schemes in an isolated process; DIR holds the submitted module")
     ap.add_argument("--attack", choices=["all", "earliest"], default=None)
     ap.add_argument("--out", default="results/run.json")
     ap.add_argument("--jobs", type=int, default=2)
     a = ap.parse_args(argv)
 
-    extra = [load_plugin(p) for p in a.plugin]
+    extra = [load_plugin(p, a.sandbox) for p in a.plugin]
     schemes = a.schemes or list(SCHEMES)
     for e in extra:
         if e not in schemes:
