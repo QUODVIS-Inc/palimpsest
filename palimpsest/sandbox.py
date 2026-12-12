@@ -154,7 +154,8 @@ class Worker:
             raise SandboxError(f"unexpected message {list(msg)}")
 
     def _serve(self, method, a):
-        allowed = {"operator": {"sign", "verify", "adv_sign", "rh", "pub"}, "verifier": {"verify", "rh", "pub"}}
+        allowed = {"operator": {"sign", "verify", "adv_sign", "rh", "pub", "tsa_token", "tsa_parse"},
+                   "verifier": {"verify", "rh", "pub", "tsa_parse"}}
         if method not in allowed[self.role]:
             raise PermissionError(f"{method} is not available to the {self.role}")
         s = lambda x: isinstance(x, str) and len(x) < 64
@@ -173,6 +174,17 @@ class Worker:
             if not (s(party) and alg in ALGS and isinstance(msg, bytes) and isinstance(sig, bytes)):
                 raise ValueError("bad arguments")
             return self.ctx.verify(party, alg, msg, sig)
+        if method == "tsa_token":
+            alg, hid, imprint, y, adv_t = a
+            if not (alg in ALGS and s(hid) and isinstance(imprint, bytes) and isinstance(y, int)
+                    and (adv_t is None or isinstance(adv_t, int))):
+                raise ValueError("bad arguments")
+            return self.ctx.tsa_token(alg, hid, imprint, y, adv_t)
+        if method == "tsa_parse":
+            (tok,) = a
+            if not isinstance(tok, bytes):
+                raise ValueError("bad arguments")
+            return self.ctx.tsa_parse(tok)
         if method == "rh":
             hid, content = a
             if not (s(hid) and isinstance(content, bytes)):
