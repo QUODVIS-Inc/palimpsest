@@ -27,7 +27,7 @@ This is a **v0.3.2 preview** of a testbed, not yet a benchmark in the usual sens
 | Question a reviewer would ask | Answer today |
 | --- | --- |
 | Is the scoring independent of the scheme authors? | No. The adversary, the verifier rules and all reference schemes were written by one person. Tests check the model against the author's expectations. |
-| Do the baselines include standard implementations? | Partly. `ers_rfc4998` follows the structure and verification order of RFC 4998 (read from the RFC text); its hash-tree logic is checked against 44 real evidence records (see *Conformance*). `lta_per_record` imitates PAdES-LTA document timestamps. Neither is byte-compatible with a standard format (no ASN.1 encoding of whole records), and no other implementation was run against the schemes. |
+| Do the baselines include standard implementations? | Partly. `ers_rfc4998` follows the structure and verification order of RFC 4998 (read from the RFC text); its hash-tree logic is checked against 44 real evidence records and agrees with the BSI ERVerifyTool on 18 of 18 test files (see *Conformance*). `lta_per_record` imitates PAdES-LTA document timestamps. Neither is byte-compatible with a standard format (no ASN.1 encoding of whole records), and no other implementation was run against the schemes. |
 | Is the result a finding or a consequence of the rules? | Largely a consequence. Schemes whose verifier binds renewal to time are safe in this model because the model gives the adversary no way around that rule. See *What the numbers say*. |
 | Has a cryptographer or a preservation-service practitioner reviewed it? | No. Reviews and issues are very welcome. |
 | Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner and a leaderboard (below). No submission has been received. The 0.2 held-out set has been run on the six reference schemes and its seed is revealed (below, `LEADERBOARD_HELDOUT.md`); the 0.3 held-out set is sealed and has not been run. |
@@ -60,6 +60,7 @@ python -m palimpsest.report_legal results/legal.json RESULTS_LEGAL.md
 python -m palimpsest.report results/named.json results/dev.json results/primitives.json RESULTS.md
 python -m palimpsest.primitives                                           # speed/size of the primitives on your machine
 pip install asn1crypto && python conformance/ers_vectors.py <clone of BSI ERVerifyTool>   # real evidence records
+python -I conformance/bsi_tool_compare.py <built clone of BSI ERVerifyTool>              # compare with the tool's verdicts (needs Java and Gradle)
 ```
 
 Python 3.10+. Dependencies: `cryptography`, `pqcrypto` (PQClean builds of ML-DSA and SLH-DSA).
@@ -98,7 +99,7 @@ python -m palimpsest.runner --set dev --plugin mymodule:MyScheme
 
 ## Conformance
 
-`conformance/ers_vectors.py` runs the reduced-hash-tree verification of `palimpsest.ers` over DER evidence records from the BSI ERVerifyTool test set (Apache-2.0; clone it, it is not copied here). It parses each record, recomputes the root from the partial hash trees and compares it with the message imprint in the RFC 3161 timestamp token, and checks that a renewal timestamp covers the hash of the previous token. Result: 44 valid records pass (11 with multi-level trees), the 2 records with a corrupt hash tree fail. Running it found a real bug in v0.2.0 (see `CHANGELOG.md`). It does not check the data object's own hash, timestamp signatures, certificate chains or links between hash-tree renewals, so it is evidence for the tree logic only. The ERVerifyTool program itself was not run against the schemes: it could not be built in the environment used (no access to its Java dependency repositories).
+`conformance/ers_vectors.py` runs the reduced-hash-tree verification of `palimpsest.ers` over DER evidence records from the BSI ERVerifyTool test set (Apache-2.0; clone it, it is not copied here). It parses each record, recomputes the root from the partial hash trees and compares it with the message imprint in the RFC 3161 timestamp token, and checks that a renewal timestamp covers the hash of the previous token. Result: 44 valid records pass (11 with multi-level trees), the 2 records with a corrupt hash tree fail. Running it found a real bug in v0.2.0 (see `CHANGELOG.md`). It does not check the data object's own hash, timestamp signatures, certificate chains or links between hash-tree renewals, so it is evidence for the tree logic only. The ERVerifyTool program itself was also built and run (`conformance/bsi_tool_compare.py`, default RFC 4998 profile, `-data <xaip file>`) on the 18 XAIP test files that carry an evidence record: its verdict on the hash tree (flagged only for `xaip_nok_ers_wrong_intermediate_hash.xml`) agrees with `palimpsest.ers` on all 18. The tool also reported two other problems that palimpsest does not model (a mismatching AOID in `xaip_nok_ers_wrong_aoid.xml`, too many protected elements in `xaip_ok_sig_ok_v1_extra_pp_v2.xml`), and it could not check timestamp signatures or certificate paths offline. The schemes themselves were not run through the tool: it verifies ASN.1 evidence records, which the schemes do not produce.
 
 ## Running someone else's scheme
 
@@ -184,7 +185,7 @@ These depend on two assumptions that are the author's: the operator starts one y
 * Hash breaks are modelled only for the record hash. Inner nodes of Merkle/reduced hash trees are not attacked.
 * One adversary strategy per scheme (best effort with recovered keys, collisions and storage write). "No false accepts" means none found.
 * Policy dates are guidance and roadmaps for key establishment and signatures in general, not rules for medical record retention or for evidence records under eIDAS, ETSI or Japanese law. The set uses one signature algorithm (ECDSA) and one operator behaviour.
-* The reference schemes were not compared with the BSI ERVerifyTool itself: it could not be built in the environment used (no access to the Java dependency repositories). Only its test records were used (see *Conformance*).
+* The BSI ERVerifyTool was run only on its own test records (hash-tree verdicts agree on 18 of 18 files, see *Conformance*). The reference schemes do not emit ASN.1 evidence records, so they were not run through it.
 * Fallback TSAs, key compromise of a single TSA only, certificate revocation, storage loss and bit rot are not modelled. Offline verification after a hospital closes and partial migration are planned, not implemented.
 * The archive is small (150–300 records). Signing seconds are measured; projections to millions of records are arithmetic, not measurement.
 * Speeds come from the PQClean builds in the `pqcrypto` wheel on a shared cloud CPU. ML-DSA signing was about 146 per second there, far below published optimized figures. Use `python -m palimpsest.primitives` on your own machine.
