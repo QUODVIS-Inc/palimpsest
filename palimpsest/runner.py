@@ -1,26 +1,29 @@
 """Evaluation loop.
 
-Per (scenario, advisory lead, scheme, attack year) one simulated archive is run
-year by year for `horizon` years. Order inside a year:
-  1. algorithms whose break year is reached become forgeable (adversary recovers keys)
-  2. the adversary may overwrite stored data of year 0 (storage-write attack)
+Per (scenario, scheme, attack year) one simulated archive is run year by year for `horizon` years.
+Order inside a year:
+  1. algorithms and hash functions whose break year is reached become attackable
+  2. the adversary may overwrite stored data of year 0 (with recovered keys and/or hash collisions)
   3. the operator ingests new records
-  4. the operator's yearly maintenance (renewals, anchors)
-  5. a verifier checks claims using only the evidence and public keys
+  4. the operator's yearly maintenance (renewals)
+  5. a verifier checks claims using only the evidence, public keys and its deprecation policy
 
-Metrics per verification year
-  frr          fraction of genuine claims (years 1-2) that are rejected
-  far_rewrite  fraction of rewritten year-0 records the verifier accepts
-  far_present  fraction of directly presented forgeries the verifier accepts
-                (an adversary that cannot build evidence at all counts as rejected)
+Per verification year:
+  frr          share of genuine claims (years 1-2) rejected
+  far_rewrite  share of rewritten year-0 records accepted
+  far_present  share of directly presented forgeries accepted
+
+Period-independent metrics (see metrics()): everything is measured relative to the first break
+in the scenario, over windows of W years after it (W = 10 and 30), plus time to first failure.
 """
 import json
 import random
 import statistics
-from dataclasses import asdict
 
 from .model import Scenario, standard_scenarios
 from .schemes import SCHEMES, Ctx, ev_size
+
+WINDOWS = (10, 30)
 
 
 def make_records(n, years, seed):
@@ -42,6 +45,7 @@ def run_one(sc, scheme_name, attack_year, n=300, k=10, seed=1, first_verify=3):
     scheme = SCHEMES[scheme_name](ctx)
     recs = make_records(n, sc.create_years, seed)
     attacked = [r[0] for r in recs[0][:k]]
+    orig = {r[0]: r[1] for r in recs[0]}
     fab = {rid: b"FABRICATED|%d|" % rid + rng.randbytes(40) for rid in attacked}
     genuine_pool = [r for y in sc.create_years if y != 0 for r in recs[y]]
     genuine = rng.sample(genuine_pool, k)
@@ -50,6 +54,10 @@ def run_one(sc, scheme_name, attack_year, n=300, k=10, seed=1, first_verify=3):
     rows = []
     for y in range(sc.horizon + 1):
         if y == attack_year:
+            from .model import H1, H2
+            for rid in attacked:
+                for hid in (H1, H2):
+                    ctx.collide(hid, orig[rid], fab[rid], y)
             scheme.tamper_storage(0, fab, y)
         if y in recs:
             scheme.ingest(y, recs[y])
@@ -65,81 +73,139 @@ def run_one(sc, scheme_name, attack_year, n=300, k=10, seed=1, first_verify=3):
         sizes = [ev_size(scheme.evidence(rid)) for rid, _, _ in genuine]
         rows.append({
             "year": y,
-            "frr": 1 - sum(g_ok) / len(g_ok),
-            "far_rewrite": sum(rw_ok) / len(rw_ok),
-            "far_present": sum(pr_ok) / len(pr_ok),
+            "frr": round(1 - sum(g_ok) / len(g_ok), 4),
+            "far_rewrite": round(sum(rw_ok) / len(rw_ok), 4),
+            "far_present": round(sum(pr_ok) / len(pr_ok), 4),
             "evidence_bytes": int(statistics.median(sizes)),
         })
     return {
         "scenario": sc.name, "scheme": scheme_name, "attack_year": attack_year,
         "advisory_lead": sc.advisory_lead, "rows": rows,
         "ops": dict(ctx.ops), "sign_secs": {a: round(v, 4) for a, v in ctx.secs.items()},
-        "n_records": n,
+        "n_records": n, "metrics": metrics(rows, sc, sum(ctx.ops.values()), n),
     }
 
 
-def summarize(runs):
-    """Aggregate attack-year variants of the same (scenario, lead, scheme) cell. Worst case over attack years."""
-    cell = {}
-    for r in runs:
-        cell.setdefault((r["scenario"], r["advisory_lead"], r["scheme"]), []).append(r)
-    out = []
-    for (scn, lead, scheme), rs in sorted(cell.items()):
-        years = [row["year"] for row in rs[0]["rows"]]
-        frr = [max(r["rows"][i]["frr"] for r in rs) for i in range(len(years))]
-        far = [max(max(r["rows"][i]["far_rewrite"], r["rows"][i]["far_present"]) for r in rs) for i in range(len(years))]
-        out.append({
-            "scenario": scn, "advisory_lead": lead, "scheme": scheme,
-            "unavailable_years": sum(1 for v in frr if v >= 0.5),
-            "unsafe_years": sum(1 for v in far if v > 0),
-            "mean_frr": round(sum(frr) / len(frr), 3),
-            "mean_far": round(sum(far) / len(far), 3),
-            "evidence_bytes_final": rs[0]["rows"][-1]["evidence_bytes"],
-            "sign_ops": rs[0]["ops"], "sign_secs": rs[0]["sign_secs"],
-            "years_checked": len(years),
-        })
+def metrics(rows, sc, total_ops, n):
+    fb = sc.first_break()
+    far = lambda r: max(r["far_rewrite"], r["far_present"])
+    pre = [r for r in rows if r["year"] < fb]
+    m = {"first_break": fb,
+         "pre_frr": max((r["frr"] for r in pre), default=0.0),
+         "pre_far": max((far(r) for r in pre), default=0.0),
+         "ops_per_record": round(total_ops / n, 3),
+         "evidence_bytes_final": rows[-1]["evidence_bytes"],
+         "evidence_bytes_first": rows[0]["evidence_bytes"]}
+    post = [r for r in rows if r["year"] >= fb]
+    for w in WINDOWS:
+        win = [r for r in post if r["year"] < fb + w]
+        m[f"unsafe_w{w}"] = round(sum(1 for r in win if far(r) > 0) / len(win), 4) if win else None
+        m[f"frr_w{w}"] = round(sum(r["frr"] for r in win) / len(win), 4) if win else None
+    off = lambda pred: next((r["year"] - fb for r in post if pred(r)), None)
+    m["ttf"] = off(lambda r: far(r) > 0)            # years after first break until a false accept
+    m["ttu"] = off(lambda r: r["frr"] >= 0.5)       # years after first break until most genuine claims fail
+    return m
+
+
+def combine(ms):
+    """Worst case over attack years for one (scenario, scheme)."""
+    out = {}
+    for key in ms[0]:
+        vals = [m[key] for m in ms]
+        if key in ("ttf", "ttu"):
+            vs = [v for v in vals if v is not None]
+            out[key] = min(vs) if vs else None
+        elif key in ("first_break", "evidence_bytes_first"):
+            out[key] = vals[0]
+        elif any(v is None for v in vals):
+            out[key] = None
+        else:
+            out[key] = max(vals)
     return out
 
 
 def run_cell(args):
-    scn, breaks, lead, scheme, attack_years, n, k, seed, cap = args
-    sc = Scenario(scn, breaks, advisory_lead=lead, capacity_per_year=cap)
-    return [run_one(sc, scheme, ay, n=n, k=k, seed=seed) for ay in attack_years]
+    sc, scheme, attack_years, n, k, seed = args
+    runs = [run_one(sc, scheme, ay, n=n, k=k, seed=seed) for ay in attack_years]
+    return {"scenario": sc.name, "scheme": scheme, "advisory_lead": sc.advisory_lead,
+            "tsa_lag": sc.tsa_lag, "capacity": sc.capacity_per_year,
+            "break_years": sc.break_years, "hash_breaks": sc.hash_breaks,
+            "metrics": combine([r["metrics"] for r in runs]),
+            "ops": runs[0]["ops"], "sign_secs": runs[0]["sign_secs"], "runs": runs}
+
+
+def named_scenarios(leads, capacity):
+    out = []
+    for name, kw in standard_scenarios().items():
+        for lead in leads:
+            out.append(Scenario(name, advisory_lead=lead, capacity_per_year=capacity, **kw))
+    return out
+
+
+def load_plugin(spec):
+    import importlib
+    mod, cls = spec.split(":")
+    c = getattr(importlib.import_module(mod), cls)
+    SCHEMES[getattr(c, "name", cls)] = c
+    return getattr(c, "name", cls)
 
 
 def main(argv=None):
     import argparse
     import multiprocessing as mp
 
-    ap = argparse.ArgumentParser(description="Palimpsest v0.1")
+    ap = argparse.ArgumentParser(description="Palimpsest v0.2")
+    ap.add_argument("--set", choices=["named", "dev", "heldout"], default="named")
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--capacity", type=int, default=100)
-    ap.add_argument("--leads", type=int, nargs="+", default=[-3, 0, 2, 10])
-    ap.add_argument("--scenarios", nargs="+", default=list(standard_scenarios()))
-    ap.add_argument("--schemes", nargs="+", default=list(SCHEMES))
+    ap.add_argument("--capacity", type=int, default=100, help="named set only; random sets draw their own")
+    ap.add_argument("--leads", type=int, nargs="+", default=[-3, 0, 2, 10], help="named set only")
+    ap.add_argument("--n-scenarios", type=int, default=60, help="dev/heldout sets")
+    ap.add_argument("--heldout-seed", default=None, help="maintainers only; the string whose SHA-256 is published")
+    ap.add_argument("--schemes", nargs="+", default=None)
+    ap.add_argument("--plugin", action="append", default=[], help="module:Class of an external scheme")
+    ap.add_argument("--attack", choices=["all", "earliest"], default=None)
     ap.add_argument("--out", default="results/run.json")
     ap.add_argument("--jobs", type=int, default=2)
     a = ap.parse_args(argv)
 
-    scs = standard_scenarios()
+    extra = [load_plugin(p) for p in a.plugin]
+    schemes = a.schemes or list(SCHEMES)
+    for e in extra:
+        if e not in schemes:
+            schemes.append(e)
+
+    from . import scenarios as sg
+    if a.set == "named":
+        scs = named_scenarios(a.leads, a.capacity)
+        attack = a.attack or "all"
+    elif a.set == "dev":
+        scs = sg.generate(sg.DEV_SEED, a.n_scenarios)
+        attack = a.attack or "earliest"
+    else:
+        if not a.heldout_seed:
+            raise SystemExit("--heldout-seed is required for the held-out set")
+        scs = sg.generate(int.from_bytes(sg.commit(a.heldout_seed).encode()[:8], "big"), a.n_scenarios)
+        attack = a.attack or "earliest"
+
     jobs = []
-    for scn in a.scenarios:
-        breaks = scs[scn]
-        attack_years = sorted({y for y in breaks.values() if y is not None})
-        for lead in a.leads:
-            for scheme in a.schemes:
-                jobs.append((scn, breaks, lead, scheme, attack_years, a.n, a.k, a.seed, a.capacity))
+    for sc in scs:
+        ys = sc.event_years()
+        ays = ys if attack == "all" else ys[:1]
+        for s in schemes:
+            jobs.append((sc, s, ays, a.n, a.k, a.seed))
     with mp.Pool(a.jobs) as pool:
-        runs = [r for rs in pool.imap_unordered(run_cell, jobs) for r in rs]
-    summary = summarize(runs)
+        cells = list(pool.imap_unordered(run_cell, jobs))
+    cells.sort(key=lambda c: (c["scenario"], c["advisory_lead"], c["scheme"]))
+    for c in cells:                       # per-year rows stay in the file only for the named set
+        if a.set != "named":
+            for r in c["runs"]:
+                r.pop("rows")
+    args = {k: v for k, v in vars(a).items() if k != "heldout_seed"}
     with open(a.out, "w") as f:
-        json.dump({"version": "0.1.0", "args": vars(a), "summary": summary, "runs": runs}, f)
-    for s in summary:
-        print(f'{s["scenario"]:13s} lead={s["advisory_lead"]:>3d} {s["scheme"]:17s} '
-              f'unavail={s["unavailable_years"]:2d} unsafe={s["unsafe_years"]:2d} '
-              f'ev={s["evidence_bytes_final"]:6d}B')
+        json.dump({"version": "0.2.0", "args": args, "cells": cells}, f)
+    print("wrote", a.out, len(cells), "cells")
 
 
 if __name__ == "__main__":
