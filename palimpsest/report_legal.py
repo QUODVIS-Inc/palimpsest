@@ -3,7 +3,7 @@ import sys
 import json
 from collections import defaultdict
 
-from .legal import PROFILES, BREAK_CALENDAR_YEARS
+from .legal import PROFILES, BREAK_CALENDAR_YEARS, JURISDICTIONS, NOT_MAPPED
 from .report import boot_ci, wilson
 
 ORDER = ["s0_strict", "s3_naive_resign", "s3t_resign_timed", "lta_per_record", "ers_rfc4998"]
@@ -20,14 +20,18 @@ def build(cells):
         pid, b, l = parse(c["scenario"])
         by[(pid, c["scheme"], l)].append((b, c["metrics"]))
     leads = sorted({k[2] for k in by})
-    L = ["# Results with policy dates (0.3)", "",
+    L = ["# Results with policy dates (0.3.2)", "",
          "Year 0 is 2026. The verifier rejects ECDSA from the calendar year given by each policy profile, whatever the real break year; "
          "the operator moves to ML-DSA one year before that date. The real break year runs over " + ", ".join(map(str, BREAK_CALENDAR_YEARS)) +
          f" ({len(BREAK_CALENDAR_YEARS)} values, an author's grid, not a forecast). All numbers describe the model.", "",
          "Policy profiles and where the dates come from:", ""]
     for pid, d, src in PROFILES:
         L.append(f"* `{pid}` ({'rejects ECDSA from ' + str(d) if d else 'deprecates in the year of the break'}): {src}")
-    L.append("")
+    L += ["", "Published milestones and the profile each was mapped to (\"by end of X\" means rejection from X+1; \"by X\" or \"about X\" means from X):", "",
+          "| jurisdiction | published milestone | profile |", "| --- | --- | --- |"]
+    for j, m, pid in JURISDICTIONS:
+        L.append(f"| {j} | {m} | `{pid}` |")
+    L += ["", "Looked at and not mapped to a verifier date: " + "; ".join(NOT_MAPPED) + ". See the README for why.", ""]
     for lead in leads:
         L += [f"## Advisory lead {lead:+d}", "",
               "| policy | scheme | scenarios with a false accept | genuine claims rejected before the break (mean) | genuine claims rejected in the 30 years after the break (mean) |",
@@ -43,7 +47,7 @@ def build(cells):
                 L.append(f"| {pid} | {sch} | {fa}/{n} [{lo:.2f}, {hi:.2f}] | {pre:.2f} | {post:.2f} |")
         L.append("")
     L += ["## By how the policy date sits against the break", "",
-          "Scenarios of all three real profiles, split by whether the policy date is earlier than the real break year (verifier early) or not (verifier late).", "",
+          "Scenarios of all four dated profiles, split by whether the policy date is earlier than the real break year (verifier early) or not (verifier late).", "",
           "| scheme | lead | verifier early: false accepts | verifier early: rejected before break | verifier late or equal: false accepts | verifier late or equal: rejected after break |",
           "| --- | --- | --- | --- | --- | --- |"]
     for sch in ORDER:
