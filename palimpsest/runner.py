@@ -246,7 +246,7 @@ def main(argv=None):
                 r.pop("rows")
     args = {k: v for k, v in vars(a).items() if k != "heldout_seed"}
     with open(a.out, "w") as f:
-        json.dump({"version": "0.3.1", "args": args, "cells": cells}, f)
+        json.dump({"version": "0.3.2", "args": args, "cells": cells}, f)
     print("wrote", a.out, len(cells), "cells")
 
 
