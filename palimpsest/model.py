@@ -19,6 +19,8 @@ class Scenario:
     capacity_per_year: int = 100                # per-record operations per year (operator or TSA throughput)
     tsa_lag: int = 0                            # the external timestamp authority adopts a new algorithm this many years later than the operator
     tsa_outage: Optional[tuple] = None          # (first_year, last_year): the TSA issues no tokens in these years (no fallback TSA is modelled)
+    policy_dep: Optional[tuple] = None          # ((alg, year), ...): the verifier deprecates alg from this year whatever the break year (a legal or guideline date); overrides verifier_margin for alg
+    follow_policy: bool = False                 # the operator migrates away from a policy-deprecated algorithm one year before its date
 
     # ground truth
     def broken(self, alg, t):
@@ -47,9 +49,18 @@ class Scenario:
         return o is not None and o[0] <= y <= o[1]
 
     # operator knowledge
+    def _policy(self, alg):
+        for a, d in (self.policy_dep or ()):
+            if a == alg:
+                return d
+        return None
+
     def learned(self, alg, y):
         b = self.break_years.get(alg)
-        return b is not None and b - self.advisory_lead <= y
+        if b is not None and b - self.advisory_lead <= y:
+            return True
+        d = self._policy(alg)
+        return self.follow_policy and d is not None and d - 1 <= y
 
     def hlearned(self, hid, y):
         b = self.hash_breaks.get(hid)
@@ -70,6 +81,9 @@ class Scenario:
 
     # verifier policy at verification year t_v
     def dep_year(self, alg):
+        d = self._policy(alg)
+        if d is not None:
+            return d
         b = self.break_years.get(alg)
         return None if b is None else b - self.verifier_margin
 
