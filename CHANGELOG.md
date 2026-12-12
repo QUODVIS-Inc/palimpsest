@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+* **Policy dates.** `Scenario.policy_dep` (the verifier rejects an algorithm from a calendar date whatever the real break year; overrides `verifier_margin` for that algorithm) and `Scenario.follow_policy` (the operator migrates one year before that date). Existing scenarios and results are unchanged. New set `--set legal` (`palimpsest/legal.py`): profiles from NIST IR 8547 (final, 2026-10-27), the EU coordinated PQC roadmap (2025-06) and BSI TR-02102-1 (2026-01), plus an `exact` control, crossed with ten break years and three leads (120 scenarios). `RESULTS_LEGAL.md`, `python -m palimpsest.report_legal`.
+* **Result.** With a fixed policy date, false accepts of the time-bound schemes appear only when the real break comes before the date (4 of 4; 0 of 25 otherwise). Migrating before an early date costs the per-record schemes 20 to 36% of genuine claims, the aggregated `ers_rfc4998` none, at the assumed capacity.
+* 50 tests (was 45). Run files record version 0.3.1.
+
 ## 0.3.0
 * **Realistic conditions.** `Scenario.tsa_outage` (no TSA tokens in a span of years; `lta_per_record` and `ers_rfc4998` skip renewals then), verifier policy offset `verifier_margin` now varied in the generator (negative = verifier deprecates after the true break), and a wider renewal load (capacity 5 to 300). New sets: `named3` (`standard_scenarios_v3`), `dev3` (`generate_v3`, seed 2027), `heldout3` (sealed; `HELDOUT3_COMMITMENT`). The 0.2 sets and their numbers are unchanged.
 * **Result.** With a verifier policy later than the true break, the time-bound schemes accept forgeries too (15 of 17 such development scenarios, 0 of 43 otherwise). `RESULTS_V3.md`, `python -m palimpsest.report3`.
