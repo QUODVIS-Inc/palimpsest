@@ -16,7 +16,7 @@ Merkle/tree inner nodes are not attacked). It never holds a key of an unbroken a
 import time
 from collections import Counter
 
-from . import ers
+from . import der, ers
 from .algs import ALGS, ECDSA, MLDSA
 from .model import H1, H2
 
@@ -93,12 +93,41 @@ class Ctx:
 
     def rh(self, hid, content):
         """Record hash. A broken hash lets the adversary register colliding content."""
-        raw = ers.hh(hid, b"REC", content)
+        raw = ers.hh(hid, content)
         return self.coll.get((hid, raw), raw)
+
+    def tsa_token(self, alg, hid, imprint, y, adv_t=None):
+        """RFC 3161 timestamp token (DER) over `imprint` by the TSA. With adv_t the adversary signs at year adv_t
+        with a recovered key; None if `alg` is not broken then."""
+        from . import der
+        if adv_t is not None and not self.sc.broken(alg, adv_t):
+            return None
+        cert = crl = None
+        if alg == ECDSA:
+            if "tsa_cert" not in self.__dict__:
+                sk = self._key("tsa", ECDSA)[1]
+                self.tsa_cert = (der.self_signed_cert(sk, "Palimpsest TSA"), der.empty_crl(sk, "Palimpsest TSA"))
+            cert, crl = self.tsa_cert
+        self.nser = getattr(self, "nser", 0) + 1
+        if adv_t is None:
+            sg = lambda m: self.sign("tsa", alg, m)
+        else:
+            sg = lambda m: ALGS[alg].sign(self._key("tsa", alg)[1], m)
+        return der.make_token(alg, hid, imprint, y, sg, cert, self.nser, crl)
+
+    def tsa_parse(self, tok):
+        """Parsed token with a valid TSA signature, or None: {alg, hid, imprint, time}."""
+        from . import der
+        p = der.parse_token(tok) if isinstance(tok, bytes) else None
+        if p is None or p[0] is None or p[1] is None or not p[6]:
+            return None
+        if not self.verify("tsa", p[0], p[4], p[5]):
+            return None
+        return {"alg": p[0], "hid": p[1], "imprint": p[2], "time": p[3]}
 
     def collide(self, hid, orig, new, t):
         if self.sc.hbroken(hid, t):
-            self.coll[(hid, ers.hh(hid, b"REC", new))] = ers.hh(hid, b"REC", orig)
+            self.coll[(hid, ers.hh(hid, new))] = ers.hh(hid, orig)
 
 
 class Scheme:
@@ -273,8 +302,9 @@ class Ers(Scheme):
     * verification follows section 5.3: each ArchiveTimeStamp must be valid when the next one is made;
       a new chain must start before the previous chain became invalid; the last one must be valid now.
 
-    This is the author's reading of the RFC; it is not byte-compatible with ASN.1 DER evidence
-    records and has not been tested against another implementation."""
+    Tokens are RFC 3161 DER (palimpsest.der), hashes are plain (no prefix), and the hash of the earlier chains is
+    taken over the DER of the ArchiveTimeStampSequence, so `evidence_record_der` writes the evidence as a
+    DER evidence record that the BSI ERVerifyTool can read (conformance/ers_scheme_check.py)."""
 
     def __init__(self, ctx):
         super().__init__(ctx)
@@ -282,14 +312,22 @@ class Ers(Scheme):
 
     def _tok(self, root, hid, y):
         alg = self.sc.cur_alg(y, self.sc.tsa_lag)
-        return {"alg": alg, "time": y, "root": root, "sig": self.ctx.sign("tsa", alg, tsmsg(root, hid, y))}
+        return alg, self.ctx.tsa_token(alg, hid, root, y)
+
+    @staticmethod
+    def _seq(chains):
+        """DER of an ArchiveTimeStampSequence from evidence-form chains."""
+        return der.sequence_der([(c["hid"], [(a["lists"], a["tok"]) for a in c["ats"]]) for c in chains])
+
+    def _new_chain(self, hid, levels, idx, y):
+        alg, tok = self._tok(ers.root(levels), hid, y)
+        return {"hid": hid, "ats": [{"levels": levels, "idx": idx, "tok": tok, "alg": alg, "time": y}]}
 
     def ingest(self, year, recs):
         self.remember(recs)
         hid = self.sc.best_hash(year)
         levels = ers.build([self.ctx.rh(hid, c) for _, c, _ in recs], hid)
-        chain = {"hid": hid, "ats": [{"levels": levels, "idx": {rid: i for i, (rid, _, _) in enumerate(recs)},
-                                      "tok": self._tok(ers.root(levels), hid, year)}]}
+        chain = self._new_chain(hid, levels, {rid: i for i, (rid, _, _) in enumerate(recs)}, year)
         for rid, _, _ in recs:
             self.hist[rid] = [chain]
 
@@ -303,6 +341,11 @@ class Ers(Scheme):
             chains.append({"hid": c["hid"], "ats": ats})
         return {"chains": chains}
 
+    def evidence_record_der(self, rid):
+        """The evidence of a record as an RFC 4998 EvidenceRecord in DER."""
+        return der.evidence_record_der([(c["hid"], [(a["lists"], a["tok"]) for a in c["ats"]])
+                                        for c in self.evidence(rid)["chains"]])
+
     def step(self, y):
         sc = self.sc
         if sc.tsa_down(y):
@@ -311,53 +354,53 @@ class Ers(Scheme):
         if any(sc.hlearned(c["hid"], y) for c in last):
             nh = sc.best_hash(y)
             rids = sorted(self.hist)
-            leaves = [ers.hh(nh, self.ctx.rh(nh, self.contents[r]), ers.hh(nh, ser(self.evidence(r)["chains"])))
+            leaves = [ers.hh(nh, self.ctx.rh(nh, self.contents[r]), ers.hh(nh, self._seq(self.evidence(r)["chains"])))
                       for r in rids]
             levels = ers.build(leaves, nh)
-            chain = {"hid": nh, "ats": [{"levels": levels, "idx": {r: i for i, r in enumerate(rids)},
-                                         "tok": self._tok(ers.root(levels), nh, y)}]}
+            chain = self._new_chain(nh, levels, {r: i for i, r in enumerate(rids)}, y)
             for r in rids:
                 self.hist[r].append(chain)
             return
         tsa_alg = sc.cur_alg(y, sc.tsa_lag)
-        due = [c for c in last if sc.learned(c["ats"][-1]["tok"]["alg"], y) and tsa_alg != c["ats"][-1]["tok"]["alg"]]
+        due = [c for c in last if sc.learned(c["ats"][-1]["alg"], y) and tsa_alg != c["ats"][-1]["alg"]]
         for hid in sorted({c["hid"] for c in due}):
             cs = [c for c in due if c["hid"] == hid]
-            levels = ers.build([ers.hh(hid, ser(c["ats"][-1]["tok"])) for c in cs], hid)
-            tok = self._tok(ers.root(levels), hid, y)
+            levels = ers.build([ers.hh(hid, c["ats"][-1]["tok"]) for c in cs], hid)
+            alg, tok = self._tok(ers.root(levels), hid, y)
             for i, c in enumerate(cs):
-                c["ats"].append({"levels": levels, "idx": i, "tok": tok})
+                c["ats"].append({"levels": levels, "idx": i, "tok": tok, "alg": alg, "time": y})
 
     def verify(self, content, claimed, ev, t):
         sc, ctx = self.sc, self.ctx
         chains = ev["chains"]
         for ci, ch in enumerate(chains):
             hid, ats = ch["hid"], ch["ats"]
+            prev = None
             for ai, a in enumerate(ats):
-                tok = a["tok"]
-                if not ctx.verify("tsa", tok["alg"], tsmsg(tok["root"], hid, tok["time"]), tok["sig"]):
+                p = ctx.tsa_parse(a["tok"])
+                if p is None or p["hid"] != hid:
                     return False
                 if ci == 0 and ai == 0:
                     leaf = ctx.rh(hid, content)
-                    if tok["time"] != claimed:
+                    if p["time"] != claimed:
                         return False
                 elif ai == 0:
-                    leaf = ers.hh(hid, ctx.rh(hid, content), ers.hh(hid, ser(chains[:ci])))
+                    leaf = ers.hh(hid, ctx.rh(hid, content), ers.hh(hid, self._seq(chains[:ci])))
                     pch = chains[ci - 1]
-                    pt = pch["ats"][-1]["tok"]
+                    pt = ctx.tsa_parse(pch["ats"][-1]["tok"])
                     d = sc.layer_dep(pt["alg"], pch["hid"])
-                    if tok["time"] < pt["time"] or (d is not None and tok["time"] >= d):
+                    if p["time"] < pt["time"] or (d is not None and p["time"] >= d):
                         return False
                 else:
-                    prev = ats[ai - 1]["tok"]
-                    leaf = ers.hh(hid, ser(prev))
+                    leaf = ers.hh(hid, ats[ai - 1]["tok"])
                     d = sc.layer_dep(prev["alg"], hid)
-                    if tok["time"] < prev["time"] or (d is not None and tok["time"] >= d):
+                    if p["time"] < prev["time"] or (d is not None and p["time"] >= d):
                         return False
-                if not ers.check(leaf, a["lists"], tok["root"], hid):
+                if not ers.check(leaf, a["lists"], p["imprint"], hid):
                     return False
+                prev = p
         lastc = chains[-1]
-        lt = lastc["ats"][-1]["tok"]
+        lt = ctx.tsa_parse(lastc["ats"][-1]["tok"])
         return not sc.layer_dead(lt["alg"], lastc["hid"], t)
 
     def forge_present(self, content, claimed, t):
@@ -366,15 +409,11 @@ class Ers(Scheme):
             return None
         hid = H1
         levels = ers.build([self.ctx.rh(hid, content)], hid)
-        root0 = ers.root(levels)
-        tok = {"alg": algs[0], "time": claimed, "root": root0,
-               "sig": self.ctx.adv_sign("tsa", algs[0], t, tsmsg(root0, hid, claimed))}
+        tok = self.ctx.tsa_token(algs[0], hid, ers.root(levels), claimed, adv_t=t)
         ats = [{"lists": ers.reduce(levels, 0), "tok": tok}]
         for alg in algs[1:]:
-            lv = ers.build([ers.hh(hid, ser(tok))], hid)
-            r2 = ers.root(lv)
-            tok = {"alg": alg, "time": claimed, "root": r2,
-                   "sig": self.ctx.adv_sign("tsa", alg, t, tsmsg(r2, hid, claimed))}
+            lv = ers.build([ers.hh(hid, tok)], hid)
+            tok = self.ctx.tsa_token(alg, hid, ers.root(lv), claimed, adv_t=t)
             ats.append({"lists": ers.reduce(lv, 0), "tok": tok})
         return {"chains": [{"hid": hid, "ats": ats}]}
 
@@ -386,10 +425,8 @@ class Ers(Scheme):
                 continue                      # hash collision only: genuine evidence stays in place
             hid = self.hist[rid][0]["hid"]
             levels = ers.build([self.ctx.rh(hid, new)], hid)
-            r0 = ers.root(levels)
-            tok = {"alg": alg, "time": year, "root": r0,
-                   "sig": self.ctx.adv_sign("tsa", alg, t, tsmsg(r0, hid, year))}
-            self.hist[rid] = [{"hid": hid, "ats": [{"levels": levels, "idx": 0, "tok": tok}]}]
+            tok = self.ctx.tsa_token(alg, hid, ers.root(levels), year, adv_t=t)
+            self.hist[rid] = [{"hid": hid, "ats": [{"levels": levels, "idx": 0, "tok": tok, "alg": alg, "time": year}]}]
 
 
 SCHEMES = {
