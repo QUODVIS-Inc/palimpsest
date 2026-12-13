@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.6.1
+* Archived on Zenodo: DOI 10.5281/zenodo.25162970.
 * **First AI model on the agent leaderboard**: Qwen2.5-1.5B-Instruct (Q4_K_M GGUF, llama.cpp, CPU only), first 10 development scenarios of each pack, 900 decisions, 0 invalid. Not distinguishable from `hybrid-from-start` on any pack; better than `legacy` on medical-jp and llm-ops and than `follow-policy` on medical-jp (paired sign test). Entry, reports and full decision logs in `leaderboard/agents/`; `scripts/agents_leaderboard.py` lists entries from there.
 * LLM prompt version 2: the rationale is limited to 15 words (decision time about halved on CPU). Observation fields that are fixed for a scenario now come first, so that servers with prompt caching reuse the prefix; same content, agent API unchanged, scripted agents give identical results.
 * Reports of agents record the agent API version, the LLM prompt version and the scenario subset.
