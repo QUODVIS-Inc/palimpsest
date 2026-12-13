@@ -303,7 +303,7 @@ class C2MlKem(ConfScheme):
 
 class C3XWing(ConfScheme):
     """X-Wing hybrid from the start."""
-    name, kem = "c3_xwing", XWING
+    name, kem = "c3_xwing_combiner", XWING
 
 
 class C4PolicyMigrate(ConfScheme):
