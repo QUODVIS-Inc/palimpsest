@@ -1,0 +1,138 @@
+# Is Palimpsest a sound benchmark? A self-audit (0.4.0)
+
+This file records how the benchmark itself was checked, with which tools, what came out, and what is still
+weak. It was written by the same author as the benchmark, so it is not an independent review. Reproduce with
+`quality/audit.py` and `quality/run_mutants.sh` (commands at the top of each file).
+
+## Tools considered
+
+Most tools for checking benchmark quality were built for datasets of questions and answers that a model is
+scored on. Palimpsest has no such items and no model under test: it runs archive schemes through generated
+break timelines. So each tool was tried for what it could check here, and used only where that made sense.
+
+| Tool or method | What it checks | Used? | Why |
+| --- | --- | --- | --- |
+| Contamination Detector (liyucheng09) | Whether test questions and answers appear on the web (Bing, Common Crawl) | No | Cloned and read; needs a Bing API key and question/answer text. There is no text to leak and no model that could have memorised it. The matching risk here is a scheme tuned to the public development set; that is handled by the sealed held-out set and checked below (D). |
+| Data Contamination Quiz, BenchChecker | Memorisation by an LLM; leaked bug-fix histories | No | Same reason: no LLM under test. |
+| Cleanlab label-issue detection | Wrong annotations | No | Ground truth here is constructed (genuine record versus forged one), not annotated. |
+| Cleanlab Datalab, near-duplicate and outlier detection | Redundant or atypical items | **Yes** (C) | Scenarios are items; duplicates inflate the apparent sample size. |
+| Great Expectations (GX Core) | Rule-based validity of data files | **Yes** (A) | Run files must be complete, in range and free of duplicates. Soda Core does the same job and was not needed as well. |
+| Ragas, DeepEval, AQuA | Quality of LLM judges and synthetic test sets | No | No LLM judge: scoring is exact (signature checks, plaintext comparison). |
+| Agreement with human judgment (Spearman, Cohen's kappa) | Whether automatic scores match people | Partly | No expert ratings exist yet. The external reference used instead is the BSI ERVerifyTool: it agrees with the scheme's verdicts in 8 of 8 and 16 of 16 cases (CHANGELOG 0.3.3), which is too few for a meaningful kappa. |
+| Item analysis, rank stability, paired tests (SciPy) | Whether items separate schemes, whether rankings hold up | **Yes** (B, D, E) | Standard psychometric and statistical checks that apply to any scored item set. |
+| Mutation testing | Whether known faults are caught | **Yes** (F) | The most direct test of a benchmark's sensitivity: break a scheme on purpose and see if the score moves. |
+| BetterBench checklist (Reuel et al., NeurIPS 2024) | Design, documentation and reporting practice | Partly | Used as a reading list for the gaps listed at the end. |
+
+## Integrity track
+
+**A. Data validity (Great Expectations).** Twelve expectations per run file: metrics present and within [0, 1],
+operations and sizes non-negative, one cell per (scenario, lead, scheme), no errors, and every scheme run on
+every scenario. All six run files (named, dev, held-out, named3, dev3, legal) meet all twelve.
+`python -m palimpsest.schema` now makes the same checks without extra dependencies.
+
+**Reproducibility.** All six sets were re-run from the repository for this release. Every outcome metric
+matched the published files exactly; only evidence sizes and timings differ, as documented.
+
+**B. Item analysis.** Each scenario at one advisory lead is an item.
+
+| set | items | items where all schemes tie | false-accept outcome identical for all schemes | median item-total correlation | items that rank against the total |
+| --- | --- | --- | --- | --- | --- |
+| dev | 60 | 0 | 0 | 0.83 | 0 |
+| held-out 0.2 | 60 | 0 | 0 | 0.72 | 0 |
+| dev3 | 60 | 0 | 15 | 0.39 | 15 |
+| named | 32 | 0 | 0 | 0.65 | 0 |
+| named3 | 24 | 0 | 6 | 0.65 | 0 |
+| legal | 150 | 0 | 18 | 0.94 | 0 |
+
+The 15 dev3 items that rank against the total are lose-lose cases (late warning, little renewal capacity, a
+verifier that deprecates early, or a timestamp outage). There the time-bound schemes reject about 97% of genuine
+records, and the lenient schemes keep them readable but accept forgeries. The item rewards availability over
+safety. That is a fair description of those conditions, not a scoring bug, but anyone who sums scores over dev3
+should know that 25% of its items pull the other way.
+
+**C. Redundancy (Cleanlab Datalab, near-duplicate and outlier issue types, on scenario parameters).**
+
+| set | near-duplicate scenarios | outliers | distinct outcome patterns across schemes |
+| --- | --- | --- | --- |
+| dev | 4 | 3 | 23 of 60 |
+| held-out 0.2 | 0 | 0 | 29 of 60 |
+| dev3 | 5 | 0 | 46 of 60 |
+| legal | (not meaningful) | — | 9 of 150 |
+
+The legal set has 150 scenarios but only 9 distinct outcome patterns: the result depends mainly on whether the
+policy date comes before the break. Its confidence intervals, computed as if the 150 were independent, overstate
+the precision. (Cleanlab flags all 150 as near-duplicates, but that is partly an artefact: the policy profile is
+not among the features passed to it.) In dev, 60 scenarios give 23 patterns, so its effective size is also
+smaller than 60.
+
+**D. Rank stability.** Rankings by false-accept share, then mean false-reject rate:
+
+| pair | Kendall tau | Spearman |
+| --- | --- | --- |
+| dev vs held-out 0.2 | 1.00 | 1.00 |
+| dev vs dev3 | 1.00 | 1.00 |
+| dev vs legal | 0.83 | 0.93 |
+
+The development set did not overfit the order: the held-out set gives the same ranking. Bootstrap over scenarios
+(500 resamples) keeps the full order in 67% (dev), 59% (held-out), 97% (dev3) and 100% (legal) of resamples. The
+unstable pair is `ers_rfc4998` against `s3t_resign_timed`, which swap places in 31% (dev) and 41% (held-out)
+of resamples: their first place is a tie.
+
+**E. Discriminative power.** Paired tests per scheme pair: exact McNemar test on false accepts and Wilcoxon test
+on false-reject rates, Bonferroni-corrected at 0.05. Distinguishable pairs: dev 12 of 15, held-out 13 of 15,
+dev3 14 of 15, legal 14 of 15. Never separated on dev: `ers_rfc4998`, `s3t_resign_timed` and `lta_per_record`
+(the three time-bound schemes). The leaderboard text already says that overlapping intervals are ties; this
+confirms it.
+
+**F. Mutation testing.** Eight deliberately broken schemes (`quality/mutants.py`), each one change away from a
+reference scheme:
+
+| mutant | fault | caught by the API smoke test | dev: false accepts / false rejects (parent then mutant) | caught on dev | caught on dev3 |
+| --- | --- | --- | --- | --- | --- |
+| m1 | verifier skips the "renew before deprecation" rule | no | FA 0.00 → 0.72 | yes | yes |
+| m2 | verifier accepts a chain whose newest layer is dead | no | FA 0.00 → 0.65 | yes | yes |
+| m3 | operator never renews | no | FRR 0.38 → 0.99 | yes | yes |
+| m4 | verifier accepts everything | yes | FA 0.00 → 1.00 | yes | yes |
+| m5 | verifier rejects everything | yes | FRR 0.38 → 1.00 | yes | yes |
+| m6 | operator renews at most 5 records a year | no | FRR 0.38 → 0.99 | yes | yes |
+| m7 | deprecation check off by one year | no | FA 0.00 → 0.68 | yes | yes |
+| m8 | RFC 4998 archive never renews | no | FRR 0.37 → 0.83 | yes | yes |
+
+All eight are caught on both sets (8 of 8), including three subtle verifier faults that the API smoke test lets
+through. One caution from m7: a one-year shift in the deprecation boundary turns 68% of scenarios into false
+accepts. The results depend strongly on whole-year boundary conventions. That is realistic for policy dates, but
+a scheme designer should know that the benchmark has no notion of a grace period.
+
+## Confidentiality track (new in 0.4.0)
+
+Same checks on the three packs (60 scenarios each, six schemes):
+
+| pack | items where all schemes tie | distinguishable scheme pairs (of 15) | never separated |
+| --- | --- | --- | --- |
+| medical-jp | 22 | 7 | ML-KEM alone vs X-Wing; ML-KEM vs its re-wrap variant; several mid-table pairs |
+| ledger-jp | 14 | 11 | ML-KEM alone vs X-Wing; policy migration vs re-wrap on warning |
+| llm-ops | 14 | 11 | the same as ledger-jp |
+
+Rankings agree across packs (Kendall tau 0.97 to 1.00). Two findings:
+
+* **Hybrid versus ML-KEM alone is not separable at 60 scenarios.** The two differ only in scenarios where ML-KEM
+  breaks and X25519 does not (yet); their scores differ in only 3 to 5 of the 60 scenarios per pack. The named case
+  `mlkem-flaw-no-crqc` shows the difference (92% versus 0% exposed), but the random sets are too small to show it
+  with confidence. More scenarios, or a set aimed at that case, are needed before claiming a difference.
+* **The medical pack saturates.** With a 100-year sensitivity period, every KEM that ever breaks eventually
+  exposes everything, so 22 of 60 scenarios give all schemes the same score. A shorter, justified sensitivity
+  period (or exposure weighted by time) would make the pack more informative.
+
+The first version of the confidentiality generator broke X25519 in every scenario. The audit showed that this
+made the hybrid and ML-KEM alone identical by construction. The generator now leaves X25519 unbroken in a quarter
+of the scenarios (no quantum computer). This is recorded because it is the kind of choice that decides results.
+
+## Still weak (BetterBench-style gaps)
+
+* No independent review by a cryptographer or a preservation practitioner, and no external submissions.
+* The scenario priors (break years, warning times, sensitivity periods) are the author's; results are conditional
+  on them. They are documented, not validated.
+* Effective sample sizes are smaller than the scenario counts (C), so the reported intervals are optimistic.
+* External agreement rests on 24 cases checked with one tool (BSI ERVerifyTool), for the integrity track only.
+  Nothing external checks the confidentiality track.
+* One maintainer writes the schemes, the adversary and the scoring.
