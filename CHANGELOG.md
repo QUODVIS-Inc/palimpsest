@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+* **Independent implementations** (`palimpsest/impls.py`): ML-KEM-768 from PQClean, OpenSSL (via `cryptography`) or `kyber-py`; ML-DSA-65 from PQClean or OpenSSL; `--mlkem` / `--mldsa` on both runners. Cross-implementation tests (`tests/test_impls.py`). Outcomes are identical across implementations on the confidentiality (ledger-jp dev, 420 cells, three ML-KEM implementations) and integrity (dev, 360 cells, two ML-DSA implementations) sets.
+* **X-Wing as specified**: `palimpsest.impls.XWingSpec` and scheme `c6_xwing_spec`; all three test vectors of draft-connolly-cfrg-xwing-kem reproduced (`conformance/xwing_vectors.py`). The KEM id of the combiner variant is now `x-wing-combiner`; the private-key layout of that variant changed (no effect on outcomes).
+* **OpenSSL check of RFC 3161 tokens** (`conformance/openssl_ts_check.py`): 32 of 32 expected verdicts from `openssl ts -verify`.
+* **Sensitivity and power** (`quality/sensitivity.py`, `SENSITIVITY.md`): every generator prior varied on its own (10 integrity, 30 confidentiality settings, plus the medical sensitivity period); 200 integrity scenarios; 500 confidentiality scenarios per pack and a targeted ML-KEM-breaks-first set. Priors are now data (`palimpsest/priors.py`); the defaults reproduce the published development sets exactly (`tests/test_priors.py`).
+* Dependencies: `cryptography>=46`, `kyber-py>=1.2`. 82 tests (was 69).
+
 ## 0.4.1
 * Scheme `c3_xwing` renamed `c3_xwing_combiner`: it uses the X-Wing combiner and ciphertext layout but not the draft's key generation, so it is not interoperable X-Wing. Results unchanged apart from the name.
 * README: a research-preview notice at the top (not for procurement, compliance or clinical decisions); the `healthcare` tag is removed, the medical pack being one example scenario.
