@@ -85,7 +85,7 @@ def main(argv=None):
     L += ["## Reading the numbers", "",
           "* Re-wrapping a data key under a new KEM protects copies taken afterwards. It does not help copies already "
           "recorded: those keep the old wrap. That is the harvest-now-decrypt-later gap that `c1` and `c4` show.",
-          "* A hybrid (`c3_xwing`) and ML-KEM alone (`c2_mlkem`) differ only in scenarios where ML-KEM breaks and X25519 "
+          "* A hybrid (`c3_xwing_combiner`) and ML-KEM alone (`c2_mlkem`) differ only in scenarios where ML-KEM breaks and X25519 "
           "does not (yet). How often that happens is set by the generator's priors, not measured.",
           "* Owner availability is 1.00 for every reference scheme: no scheme here loses a key. The metric is there to "
           "catch submissions whose re-wrapping corrupts records.",
