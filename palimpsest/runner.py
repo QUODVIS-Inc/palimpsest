@@ -246,7 +246,12 @@ def main(argv=None):
                 r.pop("rows")
     args = {k: v for k, v in vars(a).items() if k != "heldout_seed"}
     with open(a.out, "w") as f:
-        json.dump({"version": "0.3.3", "args": args, "cells": cells}, f)
+        from dataclasses import asdict
+        from . import __version__
+        from .schema import RESULT_SCHEMA, SCENARIO_SCHEMA, API_VERSION
+        json.dump({"version": __version__, "track": "integrity", "result_schema": RESULT_SCHEMA,
+                   "scenario_schema": SCENARIO_SCHEMA, "api_version": API_VERSION, "args": args,
+                   "scenarios": [asdict(sc) for sc in scs], "cells": cells}, f)
     print("wrote", a.out, len(cells), "cells")
 
 
