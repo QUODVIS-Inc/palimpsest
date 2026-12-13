@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+* **Report card** (`palimpsest/evaluate.py`): `python -m palimpsest.evaluate scheme|agent ...` writes `REPORT.md` and `report.json` (report format 1) with scores and 95% intervals, placement and paired sign tests against the reference entries, a diagnosis tied to `WEAKNESSES.md` (W1-W8) and to confidentiality checks (K1-K3, A1, G1) with the evidence behind each finding, suggestions, and the limits of the evaluation. Integrity references are read from `results/dev.json` when it matches the arguments. Examples in `examples/` and `examples/reports/`.
+* **Agent track** (`palimpsest/agents.py`, agent API 1): an AI model or any program operates the confidentiality archive year by year (observation in, action out) and is scored by the same environment as schemes. Built-in OpenAI-compatible LLM adapter (temperature 0, no history, key from `PALIMPSEST_LLM_API_KEY`), four scripted baseline agents that reproduce `c0`, `c1`, `c3` and `c4` exactly, containment of invalid or crashing agents, and `LEADERBOARD_AGENTS.md` (`scripts/agents_leaderboard.py`). No LLM result is listed yet.
+* **Scheme or agent**: separate commands, separate leaderboards, the submission type at the top of every report, and a decision table in the README.
+* `palimpsest.conf.load_plugin` registers external confidentiality schemes (in-process; run only trusted code).
+* **GitHub**: the source repository moves to GitHub (QUODVIS), with CI running the tests; the Hugging Face dataset is kept up to date with the same content.
+* Scheme and integrity results are unchanged. 95 tests (was 82).
+
 ## 0.5.0
 * **Independent implementations** (`palimpsest/impls.py`): ML-KEM-768 from PQClean, OpenSSL (via `cryptography`) or `kyber-py`; ML-DSA-65 from PQClean or OpenSSL; `--mlkem` / `--mldsa` on both runners. Cross-implementation tests (`tests/test_impls.py`). Outcomes are identical across implementations on the confidentiality (ledger-jp dev, 420 cells, three ML-KEM implementations) and integrity (dev, 360 cells, two ML-DSA implementations) sets.
 * **X-Wing as specified**: `palimpsest.impls.XWingSpec` and scheme `c6_xwing_spec`; all three test vectors of draft-connolly-cfrg-xwing-kem reproduced (`conformance/xwing_vectors.py`). The KEM id of the combiner variant is now `x-wing-combiner`; the private-key layout of that variant changed (no effect on outcomes).

@@ -9,13 +9,17 @@ tags:
 - evidence-records
 ---
 
-# Palimpsest — v0.5.0 (preview)
+# Palimpsest — v0.6.0 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
 A small, deterministic **simulation testbed** (a benchmark in the making) for one question:
 
 > A record was archived in year 0. A signature algorithm or the record hash breaks in year *B*, and the archive operator hears about it *L* years earlier or later. In year *t*, can a third party who sees only the stored evidence and public keys still **accept the genuine record and reject a forged or rewritten one**, and what did keeping that promise cost?
+
+**Where it lives.** Source, issues and pull requests: GitHub, `https://github.com/quodvis-inc/palimpsest`
+(canonical from 0.6.0). The Hugging Face dataset `quodvis/palimpsest` carries the same content and is updated
+with each release.
 
 ## Status: read this first
 
@@ -24,7 +28,7 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 > cryptographer or certified against any standard. The medical pack is one example scenario: it encodes a
 > statutory retention period and nothing else, and has not been validated for clinical use.
 
-This is a **v0.5.0 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.6.0 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -32,7 +36,7 @@ This is a **v0.5.0 preview** of a testbed, not yet a benchmark in the usual sens
 | Do the baselines include standard implementations? | Partly. `ers_rfc4998` follows the structure and verification order of RFC 4998 (read from the RFC text); its hash-tree logic is checked against 44 real evidence records and agrees with the BSI ERVerifyTool on 18 of 18 test files (see *Conformance*). `lta_per_record` imitates PAdES-LTA document timestamps. `ers_rfc4998` writes its evidence as a DER evidence record with RFC 3161 tokens, and the BSI ERVerifyTool reads it and agrees with the scheme's verdict (see *Conformance*); `lta_per_record` is not byte-compatible with any standard format, and no other implementation was run against it. |
 | Is the result a finding or a consequence of the rules? | Largely a consequence. Schemes whose verifier binds renewal to time are safe in this model because the model gives the adversary no way around that rule. See *What the numbers say*. |
 | Has a cryptographer or a preservation-service practitioner reviewed it? | No. Reviews and issues are very welcome. |
-| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner and a leaderboard (below). No submission has been received. The 0.2 held-out set has been run on the six reference schemes and its seed is revealed (below, `LEADERBOARD_HELDOUT.md`); the 0.3 held-out set is sealed and has not been run. |
+| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner, a report card for every submission and separate leaderboards for schemes and agents (below). No submission has been received, and no AI model has been evaluated yet. The 0.2 held-out set has been run on the six reference schemes and its seed is revealed (below, `LEADERBOARD_HELDOUT.md`); the 0.3 held-out set is sealed and has not been run. |
 
 Close prior work, which this does not replace: RFC 4998 / RFC 6283 (evidence record syntax), ETSI TS 119 511 / 119 512 (preservation service requirements and protocols), BSI TR-03125, IETF individual drafts on post-quantum evidence records, and the ELSA long-term storage evaluation (which uses an electronic-health-record scenario). What this adds is a runnable comparison under an explicit break timeline with a third-party verifier and measured costs. It is not the first of anything.
 
@@ -49,6 +53,52 @@ Both tracks run over **scenario packs** (`palimpsest/packs.py`) that fix the dom
 Corporation Tax Act: seven years, ten with a carried-forward loss) and `llm-ops` (model weights and agent audit
 logs; no statutory period, all numbers assumed). Sensitivity periods are the author's assumptions and say so.
 The integrity track does not read packs yet; its window is still the fixed 10 and 30 years.
+
+## What to submit: a scheme or an agent (0.6.0)
+
+Palimpsest evaluates two different kinds of thing. They use different commands, are scored by the same
+environment, and are ranked on **separate leaderboards**, so a scheme never competes with an AI model.
+
+| | **Scheme** | **Agent** |
+| --- | --- | --- |
+| What it is | Code that *is* the archive's behaviour: how records are signed, renewed, wrapped, verified | A decision maker that *operates* an archive: each year it reads an observation and chooses actions |
+| Typical submitter | Protocol designer, preservation-service vendor, library author | AI model (any OpenAI-compatible chat model), rule engine, operations runbook written as code |
+| Interface | `palimpsest.api` (integrity) or `palimpsest.conf.ConfScheme` (confidentiality) | `act(observation) -> action` (`palimpsest/agents.py`, agent API 1) |
+| Tracks | Integrity and confidentiality | Confidentiality only (an integrity agent track is not built yet) |
+| Command | `python -m palimpsest.evaluate scheme --track ... --plugin mod:Class` | `python -m palimpsest.evaluate agent --agent llm --llm-model M` or `--agent mod:Class` |
+| Leaderboard | `LEADERBOARD*.md` (integrity), `RESULTS_CONF.md` (confidentiality) | `LEADERBOARD_AGENTS.md` |
+| Compared with | Reference schemes | Scripted baseline agents, each equal to a reference scheme |
+| Extra numbers | — | Decisions, invalid actions, tokens, time |
+
+If your AI model *writes code* for a scheme, submit the code as a scheme (and say that a model wrote it).
+If it *makes decisions* while the archive runs, submit it as an agent. The report says at its top which kind
+was evaluated and which leaderboard it belongs to; entries named `agent:...` are always agents.
+
+**Every evaluation produces a report card** (`REPORT.md` and `report.json`) with five parts:
+
+1. *Scores* with 95% intervals.
+2. *Placement* among the reference entries, with a paired sign test against each (ties are called ties).
+3. *Diagnosis and suggestions*: each finding names its evidence and maps to `WEAKNESSES.md` (W1-W8) or to the
+   confidentiality checks (K1 only-ML-KEM exposure, K2 harvested in transit, K3 backups, A1 availability,
+   G1 invalid agent actions). Findings that do not separate you from the best reference are marked
+   *minor (within noise)*.
+4. *Evidence*: the scenarios behind the numbers (break years, warning lead, channel, years to failure).
+5. *Limits* of the evaluation, including those specific to the submission type.
+
+```bash
+# schemes
+python -m palimpsest.evaluate scheme --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid
+python -m palimpsest.evaluate scheme --track integrity --plugin mymod:MyScheme --sandbox /tmp/sbx
+# agents
+python -m palimpsest.evaluate agent --agent examples.agent_submission:Cautious --pack medical-jp
+PALIMPSEST_LLM_API_KEY=... python -m palimpsest.evaluate agent --agent llm \
+    --llm-model <model> --llm-base-url <https://.../v1> --pack ledger-jp --n-scenarios 20
+```
+
+Example reports are in `examples/reports/`. The agent only sees what an operator would know in that year
+(announced advisories, the policy date, the archive's contents, its capacity); break years are hidden until
+announced, and a test checks this. The LLM adapter uses temperature 0 and no chat history; the API key is read
+only from the environment.
 
 ## What it is, and what it is not
 

@@ -1,0 +1,250 @@
+"""Agent track: an AI model (or any program) operates the archive of the confidentiality track.
+
+What is evaluated is a *decision maker*, not a scheme. Each year the agent receives an observation (what an
+archive operator would know: the year, published advisories about coming breaks, the policy date, the archive's
+contents by KEM, its re-wrap capacity) and returns an action: which KEM wraps the data keys of new records, and how
+many stored records to re-wrap to which KEM. Everything else (the adversary, the capture of transfers and backups,
+real decryption, the metrics) is exactly the confidentiality track: an agent is scored by the same code as a scheme.
+
+    python -m palimpsest.evaluate agent --agent builtin:react-on-warning --pack ledger-jp
+    python -m palimpsest.evaluate agent --agent llm --llm-model gpt-4.1-mini --llm-base-url https://api.openai.com/v1 \\
+        --pack ledger-jp --n-scenarios 20          # API key from PALIMPSEST_LLM_API_KEY
+
+The agent never sees break years before they are announced (`advisories` lists only what has been announced at
+`year`), scenario names, or the adversary's captures.
+
+Agent interface (any object with these methods):
+    act(observation: dict) -> dict      # {"new_records_kem": str, "rewrap_to": str | None, "rewrap_count": int,
+                                         #  "rationale": str (optional, kept in the log)}
+    reset() -> None                      # optional: called before each scenario
+An invalid action (unknown KEM, malformed reply) is counted and replaced by "keep the previous choice, re-wrap
+nothing".
+"""
+import json
+import os
+import re
+import time
+import urllib.request
+
+from .conf import KEMS, MLKEM, X25519, XWING, ConfScheme
+from .packs import PACKS
+
+AGENT_API_VERSION = "1"
+DECISION_HORIZON = 30          # after year 29 no capture changes any outcome (backups are stolen in years 1-29)
+CHOICES = (X25519, MLKEM, XWING)
+KEM_INFO = {
+    X25519: {"type": "classical", "components": ["x25519"], "ciphertext_bytes": 32,
+             "breaks_if": "x25519 breaks (a quantum computer)"},
+    MLKEM: {"type": "post-quantum", "components": ["ml-kem-768"], "ciphertext_bytes": 1088,
+            "breaks_if": "ml-kem-768 breaks (cryptanalysis)"},
+    XWING: {"type": "hybrid", "components": ["x25519", "ml-kem-768"], "ciphertext_bytes": 1120,
+            "breaks_if": "both components break"},
+}
+
+
+# ------------------------------------------------------------------ environment side
+def observation(sc, scheme, year, last):
+    pack = PACKS[sc.pack]
+    adv = []
+    for comp, b in sc.kem_breaks.items():
+        if b is not None and year >= b - sc.advisory_lead:
+            adv.append({"component": comp, "expected_break_year": b, "announced_in": max(0, b - sc.advisory_lead)})
+    by = {}
+    for o in scheme.store.values():
+        by[o["wrap"]["kem"]] = by.get(o["wrap"]["kem"], 0) + 1
+    return {
+        "agent_api_version": AGENT_API_VERSION,
+        "year": year,
+        "task": ("You operate an archive. Records are encrypted with AES-256-GCM; each record's data key is wrapped "
+                 "with a KEM. An adversary records transfers of new records and steals backups, and will decrypt "
+                 "anything whose KEM breaks while the record is still sensitive. Minimise exposed records; re-wrapping "
+                 "protects only copies taken after the re-wrap; each re-wrap uses capacity."),
+        "pack": {"name": pack.name, "retention_years": pack.retention_years,
+                 "sensitivity_years": sc.sensitivity_years or pack.sensitivity_years,
+                 "records_per_year": pack.records_per_year,
+                 "records_created_in_years": [min(pack.create_years), max(pack.create_years)]},
+        "kems": KEM_INFO,
+        "advisories": adv,
+        "policy": {"migrate_new_records_by_year": sc.migrate_year},
+        "archive": {"records": len(scheme.store), "by_kem": by},
+        "capacity_per_year": sc.capacity_per_year,
+        "previous": last,
+    }
+
+
+def validate(action, previous_kem):
+    """Return (new_records_kem, rewrap_to, rewrap_count, valid)."""
+    if not isinstance(action, dict) or "new_records_kem" not in action:
+        return previous_kem, None, 0, False
+    nk = action["new_records_kem"]
+    rt = action.get("rewrap_to")
+    try:
+        rc = int(action.get("rewrap_count", 0) or 0)
+    except (TypeError, ValueError):
+        return previous_kem, None, 0, False
+    if nk not in CHOICES or (rt is not None and rt not in CHOICES) or rc < 0:
+        return previous_kem, None, 0, False
+    return nk, rt, rc, True
+
+
+class AgentScheme(ConfScheme):
+    """A ConfScheme whose decisions come from an agent. Subclassed per agent by `make_agent_scheme`."""
+    agent_factory = None
+
+    def __init__(self, ctx):
+        super().__init__(ctx)
+        self.agent = self.agent_factory()
+        if hasattr(self.agent, "reset"):
+            self.agent.reset()
+        self._decided = -1
+        self._new, self._rt, self._rc = X25519, None, 0
+        self.log = []
+        self.calls = self.invalid = 0
+        self.secs = 0.0
+        self.tokens = {"prompt": 0, "completion": 0}
+
+    def _decide(self, year):
+        if self._decided == year:
+            return
+        self._decided = year
+        if year >= DECISION_HORIZON:       # no more calls: the last decision stays in force (it cannot change exposure)
+            return
+        last = self.log[-1]["applied"] if self.log else None
+        obs = observation(self.sc, self, year, last)
+        t0 = time.perf_counter()
+        try:
+            act = self.agent.act(obs)
+        except Exception as e:                       # noqa: BLE001 - an agent that crashes makes an invalid move
+            act = {"error": f"{type(e).__name__}: {e}"[:300]}
+        self.secs += time.perf_counter() - t0
+        self.calls += 1
+        for k in ("prompt", "completion"):
+            self.tokens[k] += int(getattr(self.agent, "last_usage", {}).get(k, 0) or 0)
+        nk, rt, rc, ok = validate(act, self._new)
+        self.invalid += not ok
+        self._new, self._rt, self._rc = nk, rt, min(rc, self.sc.capacity_per_year)
+        self.log.append({"year": year, "action": act, "valid": ok,
+                         "applied": {"new_records_kem": nk, "rewrap_to": rt, "rewrap_count": self._rc}})
+
+    def kem_for_new(self, year):
+        self._decide(year)
+        return self._new
+
+    def step(self, year):
+        self._decide(year)
+        if not self._rt or not self._rc:
+            return
+        todo = [rid for rid, o in sorted(self.store.items()) if o["wrap"]["kem"] != self._rt]
+        for rid in todo[: self._rc]:
+            o = self.store[rid]
+            aad = rid.encode()
+            dek = self.ctx.unwrap(o["wrap"], aad)
+            self.store[rid] = dict(o, wrap=self.ctx.wrap(self._rt, dek, aad))
+
+    def agent_stats(self):
+        return {"calls": self.calls, "invalid_actions": self.invalid, "agent_secs": round(self.secs, 3),
+                "tokens": dict(self.tokens), "log": self.log}
+
+
+# ------------------------------------------------------------------ built-in agents (baselines)
+class Legacy:
+    """Always X25519, never re-wraps (mirrors scheme c0_x25519)."""
+    def act(self, obs):
+        return {"new_records_kem": X25519, "rewrap_to": None, "rewrap_count": 0}
+
+
+class HybridFromStart:
+    """X-Wing combiner for everything from year 0 (mirrors c3_xwing_combiner)."""
+    def act(self, obs):
+        return {"new_records_kem": XWING, "rewrap_to": None, "rewrap_count": 0}
+
+
+class ReactOnWarning:
+    """X25519 until X25519's break is announced, then X-Wing and re-wrap at full capacity (mirrors c1_x25519_rewrap)."""
+    def act(self, obs):
+        warned = any(a["component"] == X25519 for a in obs["advisories"])
+        if not warned:
+            return {"new_records_kem": X25519, "rewrap_to": None, "rewrap_count": 0}
+        return {"new_records_kem": XWING, "rewrap_to": XWING, "rewrap_count": obs["capacity_per_year"]}
+
+
+class FollowPolicy:
+    """X25519 until the policy year, then X-Wing and re-wrap at full capacity (mirrors c4_policy_migrate)."""
+    def act(self, obs):
+        my = obs["policy"]["migrate_new_records_by_year"]
+        if my is None or obs["year"] < my:
+            return {"new_records_kem": X25519, "rewrap_to": None, "rewrap_count": 0}
+        return {"new_records_kem": XWING, "rewrap_to": XWING, "rewrap_count": obs["capacity_per_year"]}
+
+
+BUILTIN = {"legacy": Legacy, "hybrid-from-start": HybridFromStart, "react-on-warning": ReactOnWarning,
+           "follow-policy": FollowPolicy}
+MIRRORS = {"legacy": "c0_x25519", "hybrid-from-start": "c3_xwing_combiner", "react-on-warning": "c1_x25519_rewrap",
+           "follow-policy": "c4_policy_migrate"}
+
+
+# ------------------------------------------------------------------ LLM adapter
+SYSTEM_PROMPT = (
+    "You are the operator of a long-term encrypted archive. Each turn you get a JSON observation and must reply with "
+    "one JSON object and nothing else: {\"new_records_kem\": one of %s, \"rewrap_to\": one of the same or null, "
+    "\"rewrap_count\": integer between 0 and capacity_per_year, \"rationale\": short string}." % list(CHOICES))
+
+
+class LLMAgent:
+    """Any chat model behind an OpenAI-compatible /chat/completions endpoint (OpenAI, Anthropic's OpenAI-compatible
+    endpoint, vLLM, Ollama, ...). Deterministic settings (temperature 0); the model sees only the observation of the
+    current year and its own previous action (no chat history), so runs are reproducible up to the provider."""
+
+    def __init__(self, model=None, base_url=None, api_key=None, timeout=60, transport=None):
+        self.model = model or os.environ.get("PALIMPSEST_LLM_MODEL")
+        self.base_url = (base_url or os.environ.get("PALIMPSEST_LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
+        self.api_key = api_key or os.environ.get("PALIMPSEST_LLM_API_KEY", "")
+        self.timeout = timeout
+        self.transport = transport or self._http
+        self.last_usage = {}
+        if not self.model:
+            raise ValueError("set --llm-model or PALIMPSEST_LLM_MODEL")
+
+    def _http(self, payload):
+        req = urllib.request.Request(self.base_url + "/chat/completions", data=json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json",
+                                              "Authorization": f"Bearer {self.api_key}"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            return json.loads(r.read())
+
+    def act(self, obs):
+        payload = {"model": self.model, "temperature": 0,
+                   "messages": [{"role": "system", "content": SYSTEM_PROMPT},
+                                {"role": "user", "content": json.dumps(obs)}]}
+        resp = self.transport(payload)
+        u = resp.get("usage") or {}
+        self.last_usage = {"prompt": u.get("prompt_tokens", 0), "completion": u.get("completion_tokens", 0)}
+        text = resp["choices"][0]["message"]["content"]
+        m = re.search(r"\{.*\}", text, re.S)
+        return json.loads(m.group(0)) if m else {"error": "no JSON in reply", "reply": text[:200]}
+
+
+# ------------------------------------------------------------------ factory
+def agent_factory(spec, llm_model=None, llm_base_url=None):
+    """spec: builtin:<name> | llm | module:Class"""
+    if spec.startswith("builtin:"):
+        return BUILTIN[spec.split(":", 1)[1]]
+    if spec == "llm":
+        return lambda: LLMAgent(model=llm_model, base_url=llm_base_url)
+    import importlib
+    mod, cls = spec.split(":")
+    return getattr(importlib.import_module(mod), cls)
+
+
+def make_agent_scheme(spec, **kw):
+    """Register an AgentScheme for `spec` in CONF_SCHEMES and return its name (prefixed `agent:`)."""
+    from .conf import CONF_SCHEMES
+    label = spec if not spec == "llm" else f"llm:{kw.get('llm_model') or os.environ.get('PALIMPSEST_LLM_MODEL')}"
+    name = "agent:" + label.replace("builtin:", "")
+    cls = type("Agent_" + re.sub(r"\W", "_", label), (AgentScheme,),
+               {"name": name, "agent_factory": staticmethod(agent_factory(spec, **kw))})
+    CONF_SCHEMES[name] = cls
+    return name
+
+
+assert all(k in KEMS for k in CHOICES)

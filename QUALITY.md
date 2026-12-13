@@ -139,6 +139,23 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
 * **Ranking rule**: with late warnings every time-bound scheme rejects as many genuine claims as a scheme that
   never renews, and the tie is broken on cost. Ties are ties.
 
+## Follow-up in 0.6.0: report card and agent track
+
+* **Agent environment equals scheme environment.** Each of the four scripted agents reproduces its reference
+  scheme exactly (exposed share by channel, availability, final archive contents) on every tested scenario
+  (`tests/test_agents.py`; 60 scenarios on each of three packs in `LEADERBOARD_AGENTS.md`). An agent is therefore
+  scored by the same code as a scheme, and the two leaderboards are comparable without being mixed.
+* **No leakage to agents.** A test checks that a break is absent from the observation one year before it is
+  announced and present from the year it is announced, and that scenario names never appear.
+* **Robustness.** Agents that return text instead of JSON, or raise, are counted as invalid on every decision
+  and fall back to the legacy behaviour; the report flags this as a critical finding (G1).
+* **The report card was tested against known answers.** On the mutant without a deprecation check (`M1`), the
+  report ranks it below every time-bound reference with p < 1e-12 and diagnoses W1 with the scenarios; on a
+  reasonable confidentiality scheme its findings are marked "minor (within noise)" because it ties the best
+  reference (`examples/reports/`).
+* **Not done.** No AI model has been run: the adapter is tested with a fake transport only. Before an LLM entry is
+  listed, run-to-run variance at temperature 0 and prompt sensitivity need to be measured.
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.

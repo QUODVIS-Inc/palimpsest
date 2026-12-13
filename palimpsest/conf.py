@@ -374,6 +374,18 @@ CONF_SCHEMES = {c.name: c for c in (C0Classical, C1ClassicalRewrap, C2MlKem, C3X
 
 
 # ------------------------------------------------------------------ runner
+def load_plugin(spec):
+    """Register an external ConfScheme subclass given as module:Class; returns its name. Runs in-process (no
+    sandbox, unlike the integrity track): only run code you trust."""
+    import importlib
+    mod, cls = spec.split(":")
+    c = getattr(importlib.import_module(mod), cls)
+    if not issubclass(c, ConfScheme):
+        raise TypeError(f"{spec} is not a palimpsest.conf.ConfScheme")
+    CONF_SCHEMES[c.name] = c
+    return c.name
+
+
 def make_records(pack, seed):
     rng = random.Random(seed)
     out = {}
@@ -433,7 +445,7 @@ def run_one(sc, scheme_name):
     n = len(truth)
     wrap_bytes = sum(len(o["wrap"]["ct"]) + len(o["wrap"]["wdek"]) + 12 for o in s.store.values()) / n
     final_kems = Counter(o["wrap"]["kem"] for o in s.store.values())
-    return {
+    out = {
         "scenario": sc.name, "pack": sc.pack, "scheme": scheme_name, "advisory_lead": sc.advisory_lead,
         "kem_breaks": sc.kem_breaks, "migrate_year": sc.migrate_year, "capacity": sc.capacity_per_year,
         "backup_years": list(sc.backup_years),
@@ -450,6 +462,9 @@ def run_one(sc, scheme_name):
         },
         "kem_secs": {k: round(v, 4) for k, v in ctx.secs.items()},
     }
+    if hasattr(s, "agent_stats"):                  # agent track: calls, invalid actions, tokens, decision log
+        out["agent"] = s.agent_stats()
+    return out
 
 
 def main(argv=None):
