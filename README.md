@@ -9,7 +9,7 @@ tags:
 - evidence-records
 ---
 
-# Palimpsest — v0.4.1 (preview)
+# Palimpsest — v0.5.0 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -24,7 +24,7 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 > cryptographer or certified against any standard. The medical pack is one example scenario: it encodes a
 > statutory retention period and nothing else, and has not been validated for clinical use.
 
-This is a **v0.4.1 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.5.0 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -66,7 +66,7 @@ Two kinds of numbers are kept apart: **security outcomes** come from the simulat
 
 ```bash
 pip install -e .[test]
-python -m pytest -q                                                       # 69 tests, about 40 s
+python -m pytest -q                                                       # 82 tests, about 1 min
 python -m palimpsest.runner --set named --out results/named.json          # 8 scenarios x 4 leads x 6 schemes, about 5 min on 2 cores
 python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60 random scenarios, about 3 min
 python -m palimpsest.runner --set named3 --n 150 --k 5 --out results/named3.json   # 0.3 realistic conditions, about 1 min
@@ -80,13 +80,47 @@ python -m palimpsest.conf --pack medical-jp --set named --out results/conf_named
 python -m palimpsest.report_conf results/conf_dev_*.json results/conf_named_*.json -o RESULTS_CONF.md
 python -m palimpsest.schema results/*.json                                # check run files against the versioned format
 python quality/audit.py                                                   # benchmark self-audit, see QUALITY.md
+python quality/sensitivity.py priors && python quality/sensitivity.py scale && python quality/sensitivity.py report   # SENSITIVITY.md, about 1.5 h on 2 cores
+python -I conformance/openssl_ts_check.py                                 # our RFC 3161 tokens checked by openssl ts -verify
+python -I conformance/xwing_vectors.py <clone of draft-connolly-cfrg-xwing-kem>/spec/test-vectors.json
 pip install asn1crypto && python conformance/ers_vectors.py <clone of BSI ERVerifyTool>   # real evidence records
 python -I conformance/bsi_tool_compare.py <built clone of BSI ERVerifyTool>              # compare with the tool's verdicts (needs Java and Gradle)
 python -I conformance/ers_der_check.py <built clone of BSI ERVerifyTool>   # DER evidence records made here, checked by the tool
 python -I conformance/ers_scheme_check.py <built clone of BSI ERVerifyTool>                  # the scheme's own evidence, exported as DER, checked by the tool
 ```
 
-Python 3.10+. Dependencies: `cryptography`, `pqcrypto` (PQClean builds of ML-DSA, SLH-DSA and ML-KEM), `asn1crypto` (DER tokens and evidence records). The self-audit also needs `great_expectations`, `cleanlab[datalab]`, `scipy` and `pandas`.
+Python 3.10+. Dependencies: `cryptography` 46 or later (X25519, AES-GCM, and OpenSSL's ML-KEM and ML-DSA), `pqcrypto` (PQClean builds of ML-DSA, SLH-DSA and ML-KEM), `kyber-py` (pure-Python ML-KEM, used for X-Wing as specified), `asn1crypto` (DER tokens and evidence records). The self-audit also needs `great_expectations`, `cleanlab[datalab]`, `scipy` and `pandas`.
+
+## Independent implementations
+
+The post-quantum primitives come from interchangeable code bases (`palimpsest/impls.py`): ML-KEM-768 from PQClean,
+OpenSSL (through `cryptography`) or `kyber-py`; ML-DSA-65 from PQClean or OpenSSL. Choose with `--mlkem` / `--mldsa`
+(or `PALIMPSEST_MLKEM` / `PALIMPSEST_MLDSA`). Checks:
+
+* Cross-implementation tests (`tests/test_impls.py`): keys, ciphertexts and signatures made by one code base are
+  accepted by the others, in every direction; the same ML-KEM seed gives the same key in OpenSSL and `kyber-py`.
+* Outcomes do not depend on the implementation: the confidentiality development set (ledger-jp, 420 cells) gives
+  identical outcomes with each of the three ML-KEM implementations, and the integrity development set (360 cells)
+  gives identical outcomes with PQClean and OpenSSL ML-DSA. Only timings differ.
+* X-Wing as specified (`c6_xwing_spec`, `palimpsest.impls.XWingSpec`): reproduces all three test vectors of
+  draft-connolly-cfrg-xwing-kem (public key, ciphertext, shared secret) and gives the same outcomes as
+  `c3_xwing_combiner`.
+* The RFC 3161 tokens that the integrity track issues verify with `openssl ts -verify` (OpenSSL 3.0) and fail for
+  changed data, a changed token or another TSA certificate: 32 of 32 expected verdicts
+  (`conformance/openssl_ts_check.py`), in addition to the BSI ERVerifyTool checks below.
+
+These are independent implementations of the primitives and of the evidence formats. The archive schemes
+themselves are still all written here; no third-party scheme has been submitted.
+
+## Sensitivity to the priors and larger sets
+
+`SENSITIVITY.md` (from `quality/sensitivity.py`) changes each prior of the generators on its own and reruns.
+Integrity: the time-bound schemes had no false accept under any of ten priors; only the order among the top three
+moves. Confidentiality: starting with a hybrid KEM was best or tied for best under all 30 prior settings; below the top,
+the order depends on the assumed quantum timeline. Larger sets: at 200 integrity scenarios, two of the three pairs
+of time-bound schemes that the 60-scenario set could not separate are separated (`ers_rfc4998` and
+`s3t_resign_timed` remain tied); at 500 confidentiality scenarios per pack the hybrid has significantly less
+exposure than ML-KEM alone (p < 1e-6 in every pack).
 
 ## Confidentiality track
 
@@ -104,6 +138,7 @@ it stops being sensitive (pack). Six reference schemes:
 | `c3_xwing_combiner` | X25519 + ML-KEM-768 with the X-Wing combiner (not interoperable X-Wing, see below) | never |
 | `c4_policy_migrate` | X25519 | from a policy year (2030, 2035 or 2040): new records X-Wing, stored ones re-wrapped |
 | `c5_mlkem_rewrap` | ML-KEM-768 | on warning of an ML-KEM break: re-wrap to X-Wing |
+| `c6_xwing_spec` | X-Wing exactly as draft-connolly-cfrg-xwing-kem-11 (matches its test vectors) | never |
 
 Metrics: exposed share (and by channel: transit, backup), probability of any exposure, owner availability
 (the archive can still decrypt every record; catches broken re-wrapping), wrap bytes and KEM operations per record.
@@ -112,10 +147,10 @@ breaks in 35% (years 8–45, cryptanalysis), independently. Results: `RESULTS_CO
 
 What it shows, within its assumptions: re-wrapping helps only copies taken after the re-wrap; everything recorded
 in transit before migration stays exposed, which is why `c1` and `c4` lose to schemes that start with ML-KEM or a
-hybrid. Hybrid and ML-KEM alone differ only when ML-KEM breaks first, which the random sets contain too rarely to
-separate them with confidence (see `QUALITY.md`). The hybrid uses the draft's combiner and ciphertext layout but not its
+hybrid. Hybrid and ML-KEM alone differ only when ML-KEM breaks first; the 60-scenario sets contain that too rarely to
+separate them, the 500-scenario sets do (`SENSITIVITY.md`). The hybrid uses the draft's combiner and ciphertext layout but not its
 key generation, so it is not X-Wing as specified and does not interoperate with X-Wing libraries; the scheme name
-says "combiner" for that reason.
+says "combiner" for that reason. `c6_xwing_spec` is X-Wing as specified; both give identical outcomes.
 
 ## Formats and versions
 
