@@ -14,7 +14,7 @@ Retention 7 years; sensitivity 10 years; 50% of transfers recorded; 2 backup cop
 
 | scheme | exposed share | via transit | via backup | P(any exposure) | owner availability (min) | wrap bytes / record | KEM ops / record |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| c3_xwing | 0.03 [0.01, 0.06] | 0.02 | 0.01 | 0.12 [0.06, 0.22] | 1.00 | 1,180 | 1.00 |
+| c3_xwing_combiner | 0.03 [0.01, 0.06] | 0.02 | 0.01 | 0.12 [0.06, 0.22] | 1.00 | 1,180 | 1.00 |
 | c5_mlkem_rewrap | 0.05 [0.02, 0.08] | 0.03 | 0.01 | 0.15 [0.08, 0.26] | 1.00 | 1,164 | 1.44 |
 | c2_mlkem | 0.05 [0.02, 0.09] | 0.04 | 0.02 | 0.17 [0.09, 0.28] | 1.00 | 1,148 | 1.00 |
 | c4_policy_migrate | 0.20 [0.14, 0.26] | 0.15 | 0.05 | 0.57 [0.44, 0.68] | 1.00 | 1,180 | 1.57 |
@@ -33,7 +33,7 @@ Retention 7 years; sensitivity 8 years; 80% of transfers recorded; 3 backup copi
 
 | scheme | exposed share | via transit | via backup | P(any exposure) | owner availability (min) | wrap bytes / record | KEM ops / record |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| c3_xwing | 0.02 [0.00, 0.05] | 0.02 | 0.00 | 0.05 [0.02, 0.14] | 1.00 | 1,180 | 1.00 |
+| c3_xwing_combiner | 0.02 [0.00, 0.05] | 0.02 | 0.00 | 0.05 [0.02, 0.14] | 1.00 | 1,180 | 1.00 |
 | c5_mlkem_rewrap | 0.03 [0.00, 0.07] | 0.03 | 0.01 | 0.07 [0.03, 0.16] | 1.00 | 1,156 | 1.23 |
 | c2_mlkem | 0.04 [0.01, 0.09] | 0.04 | 0.01 | 0.08 [0.04, 0.18] | 1.00 | 1,148 | 1.00 |
 | c4_policy_migrate | 0.15 [0.10, 0.21] | 0.13 | 0.02 | 0.47 [0.35, 0.59] | 1.00 | 1,180 | 1.54 |
@@ -52,7 +52,7 @@ Retention 5 years; sensitivity 100 years; 50% of transfers recorded; 2 backup co
 
 | scheme | exposed share | via transit | via backup | P(any exposure) | owner availability (min) | wrap bytes / record | KEM ops / record |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| c3_xwing | 0.15 [0.07, 0.24] | 0.07 | 0.08 | 0.15 [0.08, 0.26] | 1.00 | 1,180 | 1.00 |
+| c3_xwing_combiner | 0.15 [0.07, 0.24] | 0.07 | 0.08 | 0.15 [0.08, 0.26] | 1.00 | 1,180 | 1.00 |
 | c2_mlkem | 0.23 [0.13, 0.34] | 0.11 | 0.11 | 0.23 [0.14, 0.35] | 1.00 | 1,148 | 1.00 |
 | c5_mlkem_rewrap | 0.23 [0.13, 0.34] | 0.11 | 0.11 | 0.23 [0.14, 0.35] | 1.00 | 1,155 | 1.18 |
 | c4_policy_migrate | 0.40 [0.30, 0.49] | 0.23 | 0.17 | 0.70 [0.57, 0.80] | 1.00 | 1,180 | 1.58 |
@@ -69,7 +69,7 @@ Retention 5 years; sensitivity 100 years; 50% of transfers recorded; 2 backup co
 * `both-break`: breaks {'x25519': 10, 'ml-kem-768': 25}, operator warned 3 years ahead, policy migration in year 4, re-wrap capacity 100/year, backups stolen in [5, 30]
 * `slow-rewrap`: breaks {'x25519': 12, 'ml-kem-768': None}, operator warned 5 years ahead, policy migration in year 9, re-wrap capacity 5/year, backups stolen in [5, 11]
 
-| scenario | c0_x25519 | c1_x25519_rewrap | c2_mlkem | c3_xwing | c4_policy_migrate | c5_mlkem_rewrap |
+| scenario | c0_x25519 | c1_x25519_rewrap | c2_mlkem | c3_xwing_combiner | c4_policy_migrate | c5_mlkem_rewrap |
 | --- | --- | --- | --- | --- | --- | --- |
 | both-break | 0.57 | 0.34 | 0.00 | 0.00 | 0.09 | 0.00 |
 | mlkem-flaw-no-crqc | 0.00 | 0.00 | 0.72 | 0.00 | 0.00 | 0.44 |
@@ -89,7 +89,7 @@ Retention 5 years; sensitivity 100 years; 50% of transfers recorded; 2 backup co
 * `both-break`: breaks {'x25519': 10, 'ml-kem-768': 25}, operator warned 3 years ahead, policy migration in year 4, re-wrap capacity 100/year, backups stolen in [5, 30]
 * `slow-rewrap`: breaks {'x25519': 12, 'ml-kem-768': None}, operator warned 5 years ahead, policy migration in year 9, re-wrap capacity 5/year, backups stolen in [5, 11]
 
-| scenario | c0_x25519 | c1_x25519_rewrap | c2_mlkem | c3_xwing | c4_policy_migrate | c5_mlkem_rewrap |
+| scenario | c0_x25519 | c1_x25519_rewrap | c2_mlkem | c3_xwing_combiner | c4_policy_migrate | c5_mlkem_rewrap |
 | --- | --- | --- | --- | --- | --- | --- |
 | both-break | 0.63 | 0.24 | 0.00 | 0.00 | 0.05 | 0.00 |
 | mlkem-flaw-no-crqc | 0.00 | 0.00 | 0.63 | 0.00 | 0.00 | 0.39 |
@@ -109,7 +109,7 @@ Retention 5 years; sensitivity 100 years; 50% of transfers recorded; 2 backup co
 * `both-break`: breaks {'x25519': 10, 'ml-kem-768': 25}, operator warned 3 years ahead, policy migration in year 4, re-wrap capacity 100/year, backups stolen in [5, 30]
 * `slow-rewrap`: breaks {'x25519': 12, 'ml-kem-768': None}, operator warned 5 years ahead, policy migration in year 9, re-wrap capacity 5/year, backups stolen in [5, 11]
 
-| scenario | c0_x25519 | c1_x25519_rewrap | c2_mlkem | c3_xwing | c4_policy_migrate | c5_mlkem_rewrap |
+| scenario | c0_x25519 | c1_x25519_rewrap | c2_mlkem | c3_xwing_combiner | c4_policy_migrate | c5_mlkem_rewrap |
 | --- | --- | --- | --- | --- | --- | --- |
 | both-break | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | mlkem-flaw-no-crqc | 0.00 | 0.00 | 0.92 | 0.00 | 0.00 | 0.64 |
@@ -122,6 +122,6 @@ Retention 5 years; sensitivity 100 years; 50% of transfers recorded; 2 backup co
 ## Reading the numbers
 
 * Re-wrapping a data key under a new KEM protects copies taken afterwards. It does not help copies already recorded: those keep the old wrap. That is the harvest-now-decrypt-later gap that `c1` and `c4` show.
-* A hybrid (`c3_xwing`) and ML-KEM alone (`c2_mlkem`) differ only in scenarios where ML-KEM breaks and X25519 does not (yet). How often that happens is set by the generator's priors, not measured.
+* A hybrid (`c3_xwing_combiner`) and ML-KEM alone (`c2_mlkem`) differ only in scenarios where ML-KEM breaks and X25519 does not (yet). How often that happens is set by the generator's priors, not measured.
 * Owner availability is 1.00 for every reference scheme: no scheme here loses a key. The metric is there to catch submissions whose re-wrapping corrupts records.
 * Wrap bytes count the KEM ciphertext plus the wrapped data key; the record ciphertext is the same for every scheme.
