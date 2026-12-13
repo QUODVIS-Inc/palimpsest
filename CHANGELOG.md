@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+* **Confidentiality track** (`palimpsest/conf.py`): harvest now, decrypt later. Data keys wrapped with X25519, ML-KEM-768 (FIPS 203, PQClean via `pqcrypto`) or X-Wing (X25519 + ML-KEM-768, combiner and ciphertext layout of draft-connolly-cfrg-xwing-kem-11); records encrypted with AES-256-GCM. The adversary records transfers and steals backups, and decrypts for real once a KEM breaks. Six reference schemes (`c0` to `c5`), metrics exposed share by channel, owner availability, wrap bytes and KEM operations. Development sets of 60 scenarios and six named scenarios per pack; `RESULTS_CONF.md` via `palimpsest/report_conf.py`.
+* **Scenario packs** (`palimpsest/packs.py`): `medical-jp`, `ledger-jp`, `llm-ops`, with retention periods and their legal sources where they exist and sensitivity periods marked as assumptions. Used by the confidentiality track; the integrity track does not read packs yet.
+* **Versioned formats** (`palimpsest/schema.py`): `API_VERSION`, `palimpsest.scenario/1`, `palimpsest.result/1`. Integrity run files now also record `track`, the schema versions and the list of scenarios; `python -m palimpsest.schema` validates run files, old ones included.
+* **Self-audit** (`QUALITY.md`, `quality/`): Great Expectations checks on run files, item analysis, Cleanlab Datalab redundancy check, rank stability (development vs held-out: Kendall tau 1.00), paired tests, and mutation testing (8 of 8 broken schemes detected on dev and dev3). Contamination Detector and other LLM-oriented tools were reviewed and not used; reasons are in `QUALITY.md`.
+* The audit changed the confidentiality generator before release: X25519 now stays unbroken in a quarter of scenarios, without which the hybrid and ML-KEM alone were identical by construction.
+* Integrity results are unchanged (no metric or scenario changed). 69 tests (was 55).
+
 ## 0.3.3
 * **Weakness catalog.** `WEAKNESSES.md`: eight weaknesses (W1 to W8) with conditions, mechanism, numbers from the result files, what to check in a real implementation, and what helps.
 * **DER evidence records.** `palimpsest/der.py` writes RFC 4998 evidence records and RFC 3161 timestamp tokens as DER (CMS SignedData, signed attributes, signing-certificate-v2, empty CRL, self-signed TSA certificate). `conformance/ers_der_check.py` builds records that follow the process of `Ers` and runs the BSI ERVerifyTool on them: 16 of 16 cases give the expected verdict (valid tree, timestamp renewal, one and two hash-tree renewals accepted; changed data, replaced tree entry, wrong renewal hash, wrong link to earlier chains rejected; SHA-1 chain suitable when renewed into SHA-256 by 2015-12-31 and not after).
