@@ -1,0 +1,43 @@
+name: Scheme submission
+description: Submit code that implements archive behaviour (integrity or confidentiality track).
+title: "[scheme] "
+labels: ["submission", "scheme"]
+body:
+  - type: markdown
+    attributes:
+      value: "A **scheme** is code that *is* the archive's behaviour. If your entry is an AI model or program that *makes decisions* while the archive runs, use **Agent submission** instead."
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [integrity, confidentiality]
+    validations: {required: true}
+  - type: input
+    id: name
+    attributes:
+      label: Scheme name and plugin spec
+      placeholder: "my_scheme (module:Class)"
+    validations: {required: true}
+  - type: textarea
+    id: code
+    attributes:
+      label: Code or link to it
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes:
+      label: report.json from `python -m palimpsest.evaluate scheme ...`
+      render: json
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Palimpsest version used
+      placeholder: "0.6.0"
+    validations: {required: true}
+  - type: checkboxes
+    id: ai
+    attributes:
+      label: Authorship
+      options:
+        - label: The code was written in whole or in part by an AI model (name it in the description).

@@ -95,7 +95,7 @@ PALIMPSEST_LLM_API_KEY=... python -m palimpsest.evaluate agent --agent llm \
     --llm-model <model> --llm-base-url <https://.../v1> --pack ledger-jp --n-scenarios 20
 ```
 
-Example reports are in `examples/reports/`. The agent only sees what an operator would know in that year
+Example reports are in `examples/reports/`. To submit, open the matching issue template on GitHub (`CONTRIBUTING.md`). The agent only sees what an operator would know in that year
 (announced advisories, the policy date, the archive's contents, its capacity); break years are hidden until
 announced, and a test checks this. The LLM adapter uses temperature 0 and no chat history; the API key is read
 only from the environment.
@@ -372,6 +372,10 @@ All records are synthetic byte strings (`SYNTHETIC-RECORD|id|year|` plus seeded 
 ## Versioning
 
 `0.x` may change scenarios and metrics; results are tagged with the version and are only comparable within a version. Changes are listed in `CHANGELOG.md`.
+
+## Citation
+
+See `CITATION.cff` (GitHub shows a "Cite this repository" button). Cite the version you used.
 
 ## License
 

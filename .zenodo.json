@@ -1,0 +1,11 @@
+{
+  "title": "Palimpsest: a simulation testbed for post-quantum long-term archives",
+  "upload_type": "software",
+  "description": "<p>A deterministic simulation testbed for long-term archives under an assumed break timeline of signature algorithms, hash functions and key encapsulation mechanisms, with an integrity track and a confidentiality (harvest now, decrypt later) track. Submissions are schemes or agents (for example AI models operating the archive); each evaluation returns a report card with scores, placement, diagnosis, suggestions and limits.</p><p><strong>Research preview.</strong> Break years are simulated and scenario priors are the author's assumptions; not for procurement, compliance or clinical decisions.</p>",
+  "creators": [{"name": "Akiike, Sayoko", "affiliation": "QUODVIS"}],
+  "license": "Apache-2.0",
+  "keywords": ["post-quantum cryptography", "long-term preservation", "evidence records", "harvest now decrypt later", "benchmark", "AI agents"],
+  "related_identifiers": [
+    {"identifier": "https://huggingface.co/datasets/quodvis/palimpsest", "relation": "isSupplementedBy", "scheme": "url"}
+  ]
+}

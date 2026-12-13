@@ -1,0 +1,19 @@
+name: Benchmark problem
+description: A wrong verdict, an unrealistic scenario, information leaking to agents, a misused statistic, a misleading ranking.
+title: "[problem] "
+labels: ["benchmark-validity"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to see it (command, scenario name, file and line)
+  - type: input
+    id: version
+    attributes:
+      label: Palimpsest version
+      placeholder: "0.6.0"

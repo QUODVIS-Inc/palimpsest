@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Palimpsest, please cite it as below. It is a research preview; cite the version you used."
+title: "Palimpsest: a simulation testbed for post-quantum long-term archives"
+abstract: >-
+  A deterministic simulation testbed for long-term archives under an assumed break timeline of signature
+  algorithms, hash functions and key encapsulation mechanisms. Two tracks: integrity (does a third party still
+  accept genuine records and reject rewritten ones?) and confidentiality (harvest now, decrypt later). Submissions
+  are either schemes or agents (for example AI models that operate the archive); every evaluation returns a report
+  card with scores, placement, diagnosis, suggestions and limits.
+type: software
+authors:
+  - given-names: Sayoko
+    family-names: Akiike
+    affiliation: QUODVIS
+version: 0.6.0
+date-released: 2026-12-14
+license: Apache-2.0
+repository-code: "https://github.com/QUODVIS-Inc/palimpsest"
+url: "https://huggingface.co/datasets/quodvis/palimpsest"
+keywords:
+  - post-quantum cryptography
+  - long-term preservation
+  - evidence records
+  - harvest now decrypt later
+  - benchmark
+  - AI agents

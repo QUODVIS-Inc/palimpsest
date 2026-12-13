@@ -1,0 +1,39 @@
+name: Agent submission
+description: Submit an AI model or program that operates the archive (confidentiality track).
+title: "[agent] "
+labels: ["submission", "agent"]
+body:
+  - type: markdown
+    attributes:
+      value: "An **agent** reads a yearly observation and returns an action (`palimpsest/agents.py`). If your entry is code that implements a scheme, use **Scheme submission** instead. **Never post API keys.**"
+  - type: input
+    id: agent
+    attributes:
+      label: Agent spec
+      placeholder: "llm (model gpt-x-2026-10-01) or module:Class"
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes:
+      label: Model name, version and provider (LLM entries)
+  - type: input
+    id: date
+    attributes:
+      label: Date of the run
+    validations: {required: true}
+  - type: textarea
+    id: reports
+    attributes:
+      label: report.json for medical-jp, ledger-jp and llm-ops
+      description: Paste or attach the three files.
+    validations: {required: true}
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt or code, if different from the built-in adapter
+  - type: input
+    id: version
+    attributes:
+      label: Palimpsest version used
+      placeholder: "0.6.0"
+    validations: {required: true}
