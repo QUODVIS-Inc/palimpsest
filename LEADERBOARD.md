@@ -6,7 +6,7 @@ Sorted by P(false accept), then mean false-reject rate in the 30-year window, th
 
 | rank | scheme | P(false accept) | frr, 30 y | frr before break | signing ops per record | evidence bytes | failed cells |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | ers_rfc4998 | 0.00 [0.00, 0.06] | 0.37 [0.25, 0.50] | 0.000 | 0.03 | 8,224 | 0 |
+| 1 | ers_rfc4998 | 0.00 [0.00, 0.06] | 0.37 [0.25, 0.50] | 0.000 | 0.03 | 9,492 | 0 |
 | 2 | s3t_resign_timed | 0.00 [0.00, 0.06] | 0.38 [0.26, 0.51] | 0.000 | 2.36 | 7,524 | 0 |
 | 3 | lta_per_record | 0.00 [0.00, 0.06] | 0.41 [0.30, 0.54] | 0.000 | 2.36 | 7,516 | 0 |
 | 4 | s0_strict | 0.00 [0.00, 0.06] | 0.99 [0.97, 1.00] | 0.000 | 1.00 | 79 | 0 |
