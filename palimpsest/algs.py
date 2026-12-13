@@ -1,7 +1,7 @@
 """Real signature implementations behind one interface.
 
 classical : ECDSA P-256 (cryptography)
-ml-dsa-65 : FIPS 204 (pqcrypto, PQClean builds)
+ml-dsa-65 : FIPS 204 (PQClean via pqcrypto by default, or OpenSSL via cryptography: see palimpsest.impls)
 slh-dsa   : FIPS 205 SHA2-128f (pqcrypto, PQClean builds)
 """
 import functools
@@ -9,7 +9,7 @@ import functools
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
-from pqcrypto.sign import ml_dsa_65, slh_dsa_sha2_128f
+from pqcrypto.sign import slh_dsa_sha2_128f
 
 
 @functools.lru_cache(maxsize=64)
@@ -81,9 +81,30 @@ class Pq(Alg):
             return False
 
 
+class MlDsa(Alg):
+    """ML-DSA-65 from the implementation chosen in palimpsest.impls (PALIMPSEST_MLDSA: pqclean or openssl)."""
+
+    def __init__(self):
+        super().__init__("ml-dsa-65", "pq")
+
+    @property
+    def impl(self):
+        from .impls import mldsa
+        return mldsa()
+
+    def keygen(self):
+        return self.impl.keygen()
+
+    def sign(self, sk, msg):
+        return self.impl.sign(sk, msg)
+
+    def verify(self, pk, msg, sig):
+        return self.impl.verify(pk, msg, sig)
+
+
 ECDSA, MLDSA, SLH = "ecdsa-p256", "ml-dsa-65", "slh-dsa-sha2-128f"
 ALGS = {
     ECDSA: Ecdsa(),
-    MLDSA: Pq(MLDSA, ml_dsa_65),
+    MLDSA: MlDsa(),
     SLH: Pq(SLH, slh_dsa_sha2_128f),
 }
