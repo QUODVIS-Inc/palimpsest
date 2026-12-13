@@ -1,4 +1,4 @@
-# Is Palimpsest a sound benchmark? A self-audit (0.4.0)
+# Is Palimpsest a sound benchmark? A self-audit (0.4.0, updated 0.5.0)
 
 This file records how the benchmark itself was checked, with which tools, what came out, and what is still
 weak. It was written by the same author as the benchmark, so it is not an independent review. Reproduce with
@@ -127,12 +127,24 @@ The first version of the confidentiality generator broke X25519 in every scenari
 made the hybrid and ML-KEM alone identical by construction. The generator now leaves X25519 unbroken in a quarter
 of the scenarios (no quantum computer). This is recorded because it is the kind of choice that decides results.
 
+## Follow-up in 0.5.0
+
+* **External agreement** now also covers the primitives and token format: three ML-KEM and two ML-DSA code bases
+  interoperate and give identical outcomes; X-Wing as specified matches the draft's test vectors; OpenSSL verifies
+  the RFC 3161 tokens (32 of 32). See the README, *Independent implementations*.
+* **Priors**: `SENSITIVITY.md`. The integrity safety result holds under every prior tried; the confidentiality order
+  below the top depends on the assumed quantum timeline, and this is now stated rather than hidden.
+* **Power**: two of the three unseparated integrity pairs separate at 200 scenarios; hybrid versus ML-KEM alone
+  separates at 500 scenarios in every pack. `ers_rfc4998` and `s3t_resign_timed` remain a tie.
+* **Ranking rule**: with late warnings every time-bound scheme rejects as many genuine claims as a scheme that
+  never renews, and the tie is broken on cost. Ties are ties.
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.
 * The scenario priors (break years, warning times, sensitivity periods) are the author's; results are conditional
   on them. They are documented, not validated.
 * Effective sample sizes are smaller than the scenario counts (C), so the reported intervals are optimistic.
-* External agreement rests on 24 cases checked with one tool (BSI ERVerifyTool), for the integrity track only.
-  Nothing external checks the confidentiality track.
+* External checks cover primitives and formats (BSI ERVerifyTool, OpenSSL, three ML-KEM and two ML-DSA code
+  bases, the X-Wing test vectors), not whole archive schemes: no third-party scheme has been run.
 * One maintainer writes the schemes, the adversary and the scoring.
