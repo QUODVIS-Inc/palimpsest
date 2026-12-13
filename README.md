@@ -10,7 +10,7 @@ tags:
 - healthcare
 ---
 
-# Palimpsest — v0.3.3 (preview)
+# Palimpsest — v0.4.0 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -20,7 +20,7 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 
 ## Status: read this first
 
-This is a **v0.3.3 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.4.0 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -32,12 +32,26 @@ This is a **v0.3.3 preview** of a testbed, not yet a benchmark in the usual sens
 
 Close prior work, which this does not replace: RFC 4998 / RFC 6283 (evidence record syntax), ETSI TS 119 511 / 119 512 (preservation service requirements and protocols), BSI TR-03125, IETF individual drafts on post-quantum evidence records, and the ELSA long-term storage evaluation (which uses an electronic-health-record scenario). What this adds is a runnable comparison under an explicit break timeline with a third-party verifier and measured costs. It is not the first of anything.
 
+## Two tracks (0.4.0)
+
+| Track | Question | Adversary | Real cryptography | Simulated |
+| --- | --- | --- | --- | --- |
+| **Integrity** (since 0.1) | Does a third party still accept genuine records and reject rewritten ones after a signature algorithm or hash breaks? | Forges signatures with recovered keys, registers hash collisions, rewrites storage | ECDSA P-256, ML-DSA-65, SLH-DSA-SHA2-128f, SHA-256, SHA3-512, RFC 4998 / RFC 3161 DER | The year a primitive breaks |
+| **Confidentiality** (new) | Does recorded ciphertext stay secret for as long as the content is sensitive ("harvest now, decrypt later")? | Records transfers, steals backups, decrypts once the KEM breaks | X25519, ML-KEM-768 (FIPS 203), X-Wing combiner (draft-connolly-cfrg-xwing-kem-11), HKDF, AES-256-GCM | The year a KEM breaks |
+
+Both tracks run over **scenario packs** (`palimpsest/packs.py`) that fix the domain numbers: retention period
+(with its legal source where one exists), sensitivity period, record volume and exposure. Packs so far:
+`medical-jp` (medical records, Medical Practitioners Act art. 24: five years), `ledger-jp` (corporate books,
+Corporation Tax Act: seven years, ten with a carried-forward loss) and `llm-ops` (model weights and agent audit
+logs; no statutory period, all numbers assumed). Sensitivity periods are the author's assumptions and say so.
+The integrity track does not read packs yet; its window is still the fixed 10 and 30 years.
+
 ## What it is, and what it is not
 
 | It is | It is not |
 | --- | --- |
 | A simulator of archive protocol logic under an assumed break timeline | A security proof for any scheme |
-| Real signatures (ECDSA P-256, ML-DSA-65, SLH-DSA-SHA2-128f) in every check | A statement about when quantum computers will exist |
+| Real signatures (ECDSA P-256, ML-DSA-65, SLH-DSA-SHA2-128f) and real KEMs (X25519, ML-KEM-768, X-Wing) in every check | A statement about when quantum computers will exist |
 | A comparison of schemes under the same attacker and verifier | A performance benchmark of the cryptographic libraries |
 | Fully synthetic data | Built from any real medical record |
 | A conformance test for ETSI/eIDAS or RFC 4998 | — it checks none of those |
@@ -48,7 +62,7 @@ Two kinds of numbers are kept apart: **security outcomes** come from the simulat
 
 ```bash
 pip install -e .[test]
-python -m pytest -q                                                       # 55 tests, about 30 s
+python -m pytest -q                                                       # 69 tests, about 40 s
 python -m palimpsest.runner --set named --out results/named.json          # 8 scenarios x 4 leads x 6 schemes, about 5 min on 2 cores
 python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60 random scenarios, about 3 min
 python -m palimpsest.runner --set named3 --n 150 --k 5 --out results/named3.json   # 0.3 realistic conditions, about 1 min
@@ -57,13 +71,76 @@ python -m palimpsest.runner --set legal --n 150 --k 5 --out results/legal.json  
 python -m palimpsest.report_legal results/legal.json RESULTS_LEGAL.md
 python -m palimpsest.report results/named.json results/dev.json results/primitives.json RESULTS.md
 python -m palimpsest.primitives                                           # speed/size of the primitives on your machine
+python -m palimpsest.conf --pack medical-jp --set dev --out results/conf_dev_medical-jp.json   # confidentiality track, seconds
+python -m palimpsest.conf --pack medical-jp --set named --out results/conf_named_medical-jp.json
+python -m palimpsest.report_conf results/conf_dev_*.json results/conf_named_*.json -o RESULTS_CONF.md
+python -m palimpsest.schema results/*.json                                # check run files against the versioned format
+python quality/audit.py                                                   # benchmark self-audit, see QUALITY.md
 pip install asn1crypto && python conformance/ers_vectors.py <clone of BSI ERVerifyTool>   # real evidence records
 python -I conformance/bsi_tool_compare.py <built clone of BSI ERVerifyTool>              # compare with the tool's verdicts (needs Java and Gradle)
 python -I conformance/ers_der_check.py <built clone of BSI ERVerifyTool>   # DER evidence records made here, checked by the tool
 python -I conformance/ers_scheme_check.py <built clone of BSI ERVerifyTool>                  # the scheme's own evidence, exported as DER, checked by the tool
 ```
 
-Python 3.10+. Dependencies: `cryptography`, `pqcrypto` (PQClean builds of ML-DSA and SLH-DSA), `asn1crypto` (DER tokens and evidence records).
+Python 3.10+. Dependencies: `cryptography`, `pqcrypto` (PQClean builds of ML-DSA, SLH-DSA and ML-KEM), `asn1crypto` (DER tokens and evidence records). The self-audit also needs `great_expectations`, `cleanlab[datalab]`, `scipy` and `pandas`.
+
+## Confidentiality track
+
+Every record is encrypted with AES-256-GCM under a fresh data key; the data key is wrapped for the archive with a
+KEM. The adversary records a share of transfers when records are created and copies the archive in the backup
+years of the scenario. From the year a KEM breaks it holds that KEM's decapsulation key and tries every copy:
+real decapsulation, key derivation and decryption. A record counts as exposed if its plaintext is recovered before
+it stops being sensitive (pack). Six reference schemes:
+
+| Scheme | Data keys wrapped with | Migration |
+| --- | --- | --- |
+| `c0_x25519` | X25519 | never |
+| `c1_x25519_rewrap` | X25519 | on warning of the X25519 break: new records X-Wing, stored ones re-wrapped (capacity-limited) |
+| `c2_mlkem` | ML-KEM-768 | never |
+| `c3_xwing` | X-Wing (X25519 + ML-KEM-768) | never |
+| `c4_policy_migrate` | X25519 | from a policy year (2030, 2035 or 2040): new records X-Wing, stored ones re-wrapped |
+| `c5_mlkem_rewrap` | ML-KEM-768 | on warning of an ML-KEM break: re-wrap to X-Wing |
+
+Metrics: exposed share (and by channel: transit, backup), probability of any exposure, owner availability
+(the archive can still decrypt every record; catches broken re-wrapping), wrap bytes and KEM operations per record.
+Scenarios: X25519 breaks in years 6–20 in 75% of scenarios (a quantum computer) and never in the rest; ML-KEM-768
+breaks in 35% (years 8–45, cryptanalysis), independently. Results: `RESULTS_CONF.md`.
+
+What it shows, within its assumptions: re-wrapping helps only copies taken after the re-wrap; everything recorded
+in transit before migration stays exposed, which is why `c1` and `c4` lose to schemes that start with ML-KEM or a
+hybrid. Hybrid and ML-KEM alone differ only when ML-KEM breaks first, which the random sets contain too rarely to
+separate them with confidence (see `QUALITY.md`). The X-Wing implementation follows the draft's combiner and
+ciphertext layout but not its key generation, so it is not interoperable with X-Wing libraries.
+
+## Formats and versions
+
+`palimpsest/schema.py` fixes three versions: the scheme interface (`API_VERSION = "1"`), the scenario description
+(`palimpsest.scenario/1`) and the run file (`palimpsest.result/1`). Run files now carry `track`, `result_schema`,
+`scenario_schema` and the full list of scenarios. Removing or renaming a field or changing a metric's meaning
+raises the major number; adding fields does not. `python -m palimpsest.schema FILE...` validates run files,
+including files from before 0.4.0 (treated as `palimpsest.result/0`).
+
+## Benchmark quality
+
+`QUALITY.md` reports a self-audit: data validity (Great Expectations), item analysis, redundancy (Cleanlab
+Datalab), rank stability between development and held-out sets, paired tests between schemes, and mutation
+testing with eight deliberately broken schemes (all eight detected on dev and dev3). It also lists what is
+still weak: priors chosen by the author, effective sample sizes smaller than the scenario counts, and no
+independent review.
+
+## Related work (checked December 2026)
+
+* Dilly and Martina, *A Post-Quantum Evidence Layer for Incremental Migration of Legacy Digital Signature Systems*,
+  SBSeg 2026: closest to the integrity track (ML-DSA / SLH-DSA timestamps over Merkle roots, built on PreserveEU),
+  with a signing / preservation / quantum-adversary timeline. Its measurements are descriptive and not packaged as
+  a reusable benchmark.
+* arXiv 2512.00110, post-quantum audit evidence for long-lived regulated systems (security models, migration
+  patterns, case study); ePrint 2026/1467, Crypto-Agility Readiness Score over 43 repositories; a 2026 survey of
+  post-quantum PKI benchmarking (Cryptography 10(1):11) that finds no standard evaluation framework.
+* Post-quantum TLS performance frameworks (e.g. Montenegro et al., NICS Lab; arXiv 2603.11006) measure handshake
+  cost of ML-KEM and hybrids; they do not model harvest-now-decrypt-later exposure over time.
+* OpenSSF Model Signing (OMS) and CoSAI guidance on signing ML artefacts, and the MBOM-PQC preprint (2026), are
+  the starting point for an `llm-ops` integrity pack (signed weights and provenance).
 
 ## Model
 
@@ -195,7 +272,8 @@ See `WEAKNESSES.md` for the catalog of weaknesses (conditions, numbers, what to 
 * Speeds come from the PQClean builds in the `pqcrypto` wheel on a shared cloud CPU. ML-DSA signing was about 146 per second there, far below published optimized figures. Use `python -m palimpsest.primitives` on your own machine.
 * The development set draws ECDSA breaks in years 6–20 and one attack per scenario at the earliest break; scenario priors are the author's choice, not a forecast.
 * Implementation bugs and side channels of the cryptographic libraries are out of scope.
-* No real medical records, retention periods or legal requirements are encoded. `verifier_margin` is a single number standing in for a legal or policy deprecation date; it does not encode ETSI, eIDAS or national rules.
+* No real medical records are used. Retention periods are encoded only in the packs of the confidentiality track; the integrity track's `verifier_margin` is a single number standing in for a legal or policy deprecation date and does not encode ETSI, eIDAS or national rules.
+* Confidentiality track: one archive key pair per KEM for the whole horizon (no key rotation), no authenticated KEM, no forward secrecy in transit (transfers use the archive's static key), and the cost of an attack is not modelled. Packs' sensitivity periods are assumptions.
 
 ## Data card
 
