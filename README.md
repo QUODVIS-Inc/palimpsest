@@ -17,7 +17,9 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 
 > A record was archived in year 0. A signature algorithm or the record hash breaks in year *B*, and the archive operator hears about it *L* years earlier or later. In year *t*, can a third party who sees only the stored evidence and public keys still **accept the genuine record and reject a forged or rewritten one**, and what did keeping that promise cost?
 
-**Where it lives.** Source, issues and pull requests: GitHub, `https://github.com/quodvis-inc/palimpsest`
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25158851.svg)](https://doi.org/10.5281/zenodo.25158851)
+
+**Where it lives.** Source, issues and pull requests: GitHub, `https://github.com/QUODVIS-Inc/palimpsest`
 (canonical from 0.6.0). The Hugging Face dataset `quodvis/palimpsest` carries the same content and is updated
 with each release.
 
@@ -375,7 +377,7 @@ All records are synthetic byte strings (`SYNTHETIC-RECORD|id|year|` plus seeded 
 
 ## Citation
 
-See `CITATION.cff` (GitHub shows a "Cite this repository" button). Cite the version you used.
+Archived on Zenodo. All versions: DOI [10.5281/zenodo.25158851](https://doi.org/10.5281/zenodo.25158851) (resolves to the latest); version 0.6.0: DOI [10.5281/zenodo.25158852](https://doi.org/10.5281/zenodo.25158852). See `CITATION.cff` (GitHub shows a "Cite this repository" button). Cite the version you used.
 
 ## License
 

@@ -6,6 +6,7 @@
 * **Scheme or agent**: separate commands, separate leaderboards, the submission type at the top of every report, and a decision table in the README.
 * `palimpsest.conf.load_plugin` registers external confidentiality schemes (in-process; run only trusted code).
 * **GitHub**: the source repository moves to GitHub (QUODVIS), with CI running the tests; the Hugging Face dataset is kept up to date with the same content.
+* Archived on Zenodo: DOI 10.5281/zenodo.25158852 (0.6.0), 10.5281/zenodo.25158851 (all versions).
 * `CITATION.cff`, `.zenodo.json`, `CONTRIBUTING.md` and GitHub issue forms that separate scheme submissions, agent submissions and benchmark problems.
 * Scheme and integrity results are unchanged. 95 tests (was 82).
 

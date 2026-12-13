@@ -15,6 +15,14 @@ authors:
 version: 0.6.0
 date-released: 2026-12-14
 license: Apache-2.0
+doi: 10.5281/zenodo.25158851
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25158851
+    description: "All versions (resolves to the latest)"
+  - type: doi
+    value: 10.5281/zenodo.25158852
+    description: "Version 0.6.0"
 repository-code: "https://github.com/QUODVIS-Inc/palimpsest"
 url: "https://huggingface.co/datasets/quodvis/palimpsest"
 keywords:
