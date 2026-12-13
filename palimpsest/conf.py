@@ -8,10 +8,12 @@ plaintext is recovered before `created + sensitivity_years` (set by the scenario
 
 KEMs (all real implementations):
   x25519      ephemeral-static X25519 (DHKEM-style; `cryptography`)
-  ml-kem-768  FIPS 203 (`pqcrypto`, PQClean build)
-  x-wing      X25519 + ML-KEM-768 with the X-Wing combiner of draft-connolly-cfrg-xwing-kem-11 (SHA3-256 over
-              ss_M, ss_X, ct_X, pk_X and the label); ciphertext ct_M || ct_X. Key generation is not the draft's
-              seed expansion, so keys and test vectors are not interoperable with X-Wing implementations.
+  ml-kem-768  FIPS 203 from PQClean, OpenSSL or kyber-py (palimpsest.impls; PALIMPSEST_MLKEM or --mlkem)
+  x-wing-combiner
+              X25519 + ML-KEM-768 with the X-Wing combiner of draft-connolly-cfrg-xwing-kem-11 (SHA3-256 over
+              ss_M, ss_X, ct_X, pk_X and the label); ciphertext ct_M || ct_X; independent random keys, so not
+              interoperable with X-Wing implementations
+  x-wing      X-Wing exactly as the draft (palimpsest.impls.XWingSpec), matching its test vectors
 
 The break of a KEM is simulated (the adversary is handed the decapsulation key from that year on); everything
 the adversary then does is real cryptography. Nothing models the cost of the attack itself.
@@ -31,12 +33,12 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
-from pqcrypto.kem import ml_kem_768
 
+from . import impls
 from .packs import PACKS
 from .schema import RESULT_SCHEMA, SCENARIO_SCHEMA, TRACKS
 
-X25519, MLKEM, XWING = "x25519", "ml-kem-768", "x-wing"
+X25519, MLKEM, XWING, XWING_SPEC = "x25519", "ml-kem-768", "x-wing-combiner", "x-wing"
 XWING_LABEL = bytes.fromhex("5c2e2f2f5e5c")       # "\.//^\"
 
 
@@ -83,26 +85,28 @@ class X25519Kem(Kem):
 
 
 class MlKem(Kem):
+    """ML-KEM-768 from the implementation chosen in palimpsest.impls (PALIMPSEST_MLKEM)."""
     name, components = MLKEM, (MLKEM,)
 
     def keygen(self):
-        return ml_kem_768.keygen()
+        return impls.mlkem().keygen()
 
     def encaps(self, pk):
-        ct, ss = ml_kem_768.encaps(pk)
-        return ss, ct
+        return impls.mlkem().encaps(pk)
 
     def decaps(self, sk, ct):
-        return ml_kem_768.decaps(sk, ct)
+        return impls.mlkem().decaps(sk, ct)
 
 
 class XWing(Kem):
+    """X25519 + ML-KEM-768 with the X-Wing combiner and ciphertext layout, ML-KEM from the chosen implementation,
+    independent random keys (not the draft's key generation). Private key: sk_x || pk_x || ML-KEM dk."""
     name, components = XWING, (X25519, MLKEM)
 
     def keygen(self):
         pk_x, sk_x = X25519Kem().keygen()
-        pk_m, sk_m = ml_kem_768.keygen()
-        return pk_m + pk_x, sk_m + sk_x + pk_x
+        pk_m, sk_m = impls.mlkem().keygen()
+        return pk_m + pk_x, sk_x + pk_x + sk_m
 
     @staticmethod
     def combiner(ss_m, ss_x, ct_x, pk_x):
@@ -113,18 +117,42 @@ class XWing(Kem):
         e = X25519PrivateKey.generate()
         ct_x = _raw(e.public_key())
         ss_x = e.exchange(X25519PublicKey.from_public_bytes(pk_x))
-        ct_m, ss_m = ml_kem_768.encaps(pk_m)
+        ss_m, ct_m = impls.mlkem().encaps(pk_m)
         return self.combiner(ss_m, ss_x, ct_x, pk_x), ct_m + ct_x
 
     def decaps(self, sk, ct):
-        sk_m, sk_x, pk_x = sk[:2400], sk[2400:2432], sk[2432:]
+        sk_x, pk_x, sk_m = sk[:32], sk[32:64], sk[64:]
         ct_m, ct_x = ct[:1088], ct[1088:]
-        ss_m = ml_kem_768.decaps(sk_m, ct_m)
+        ss_m = impls.mlkem().decaps(sk_m, ct_m)
         ss_x = X25519PrivateKey.from_private_bytes(sk_x).exchange(X25519PublicKey.from_public_bytes(ct_x))
         return self.combiner(ss_m, ss_x, ct_x, pk_x)
 
 
-KEMS = {X25519: X25519Kem(), MLKEM: MlKem(), XWING: XWing()}
+class XWingSpecKem(Kem):
+    """X-Wing exactly as draft-connolly-cfrg-xwing-kem-11 (palimpsest.impls.XWingSpec, checked against the draft's
+    test vectors). Pure Python ML-KEM underneath, so slower."""
+    name, components = XWING_SPEC, (X25519, MLKEM)
+
+    def __init__(self):
+        self._x = None
+
+    @property
+    def x(self):
+        if self._x is None:
+            self._x = impls.XWingSpec()
+        return self._x
+
+    def keygen(self):
+        return self.x.keygen()
+
+    def encaps(self, pk):
+        return self.x.encaps(pk)
+
+    def decaps(self, sk, ct):
+        return self.x.decaps(sk, ct)
+
+
+KEMS = {X25519: X25519Kem(), MLKEM: MlKem(), XWING: XWing(), XWING_SPEC: XWingSpecKem()}
 
 
 # ------------------------------------------------------------------ scenario
@@ -139,6 +167,7 @@ class ConfScenario:
     backup_years: Tuple[int, ...] = ()          # years in which the adversary copies the archive
     seed: int = 0
     horizon: int = 60
+    sensitivity_years: Optional[int] = None     # overrides the pack's value (sensitivity analysis)
 
     def broken(self, comp, t):
         b = self.kem_breaks.get(comp)
@@ -335,7 +364,13 @@ class C5MlKemRewrap(ConfScheme):
             self.rewrap(year, XWING)
 
 
-CONF_SCHEMES = {c.name: c for c in (C0Classical, C1ClassicalRewrap, C2MlKem, C3XWing, C4PolicyMigrate, C5MlKemRewrap)}
+class C6XWingSpec(ConfScheme):
+    """X-Wing as specified (draft-connolly-cfrg-xwing-kem-11) from the start."""
+    name, kem = "c6_xwing_spec", XWING_SPEC
+
+
+CONF_SCHEMES = {c.name: c for c in (C0Classical, C1ClassicalRewrap, C2MlKem, C3XWing, C4PolicyMigrate, C5MlKemRewrap,
+                                    C6XWingSpec)}
 
 
 # ------------------------------------------------------------------ runner
@@ -386,7 +421,7 @@ def run_one(sc, scheme_name):
                 continue
             if pt == truth[rid]:
                 success += 1
-                if t < created[rid] + pack.sensitivity_years:
+                if t < created[rid] + (sc.sensitivity_years or pack.sensitivity_years):
                     exposed[rid] = (t, ch)
     # owner availability: every record decryptable with the archive's current keys at the end of retention
     avail = 0
@@ -428,7 +463,11 @@ def main(argv=None):
     ap.add_argument("--schemes", nargs="+", default=None)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--mlkem", choices=list(impls.MLKEM_IMPLS), default=None,
+                    help="ML-KEM-768 implementation; outcomes must not depend on it")
     a = ap.parse_args(argv)
+    if a.mlkem:
+        os.environ["PALIMPSEST_MLKEM"] = a.mlkem
     scs = named(a.pack) if a.set == "named" else generate(a.pack, a.seed, a.n_scenarios)
     schemes = a.schemes or list(CONF_SCHEMES)
     jobs = [(sc, s) for sc in scs for s in schemes]
@@ -438,6 +477,7 @@ def main(argv=None):
     out = a.out or f"results/conf_{a.set}_{a.pack}.json"
     from . import __version__
     json.dump({"version": __version__, "track": "confidentiality", "result_schema": RESULT_SCHEMA,
+               "implementations": {"ml-kem-768": os.environ.get("PALIMPSEST_MLKEM", "pqclean"), "x-wing": "kyberpy (spec)"},
                "scenario_schema": SCENARIO_SCHEMA, "pack": PACKS[a.pack].to_dict(),
                "args": vars(a), "scenarios": [sc.to_dict() for sc in scs], "cells": cells},
               open(out, "w"), indent=1, default=lambda b: b.hex() if isinstance(b, bytes) else str(b))
