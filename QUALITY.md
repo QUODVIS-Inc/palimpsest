@@ -159,6 +159,17 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
   10 scenarios per pack no entry can be separated from the best baseline unless it differs in many scenarios.
   Prompt sensitivity has not been measured.
 
+## Follow-up in 0.7.0: removing the break-year prior
+
+* The confidentiality track no longer needs the maintainer's break-year probabilities: stress sets run every
+  break year on a grid (`STRESS.md`). The only probability left is external (GRI survey via a published fit) and
+  is a secondary number.
+* External validity check of the simulator: Mosca's inequality as an oracle (`tests/test_mosca.py`). The
+  stress results agree with it where it applies: in `ledger-jp` (sensitivity 10 years) the policy scheme that
+  moves new records in 2031 is safe from 2040 (= 2030 + 10), and X25519 alone from 2050 (last record 2040 + 10).
+* Still from the maintainer: pack sensitivity periods, the grid, the adversary rules. The integrity track still
+  uses priors.
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.

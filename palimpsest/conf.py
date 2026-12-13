@@ -168,6 +168,7 @@ class ConfScenario:
     seed: int = 0
     horizon: int = 60
     sensitivity_years: Optional[int] = None     # overrides the pack's value (sensitivity analysis)
+    transit_capture: Optional[float] = None     # overrides the pack's value (stress sets: the strong adversary)
 
     def broken(self, comp, t):
         b = self.kem_breaks.get(comp)
@@ -403,15 +404,26 @@ def run_one(sc, scheme_name):
     truth, created = {}, {}
     rng = random.Random(sc.seed ^ 0x5EED)
     captured = []                          # (capture year, channel, rid, object copy)
+    learn_year = swap_year = None
     for y in range(sc.horizon):
         if y in recs:
             sent = s.ingest(y, recs[y])
             for rid, c in recs[y]:
                 truth[rid], created[rid] = c, y
             for o in sent:
-                if rng.random() < pack.transit_capture:
+                if rng.random() < (pack.transit_capture if sc.transit_capture is None else sc.transit_capture):
                     captured.append((y, "transit", o["rid"], o))
+        # time to crypto-swap: from the year the operator learns that a KEM in use will break (every component of
+        # it) to the first year in which no stored record uses such a KEM (0: swapped in the same year)
+        doomed = lambda k: all(sc.learned(c, y) for c in KEMS[k].components)
+        if learn_year is None and any(doomed(o["wrap"]["kem"]) for o in s.store.values()):
+            learn_year = y
         s.step(y)
+        if learn_year is None and any(doomed(o["wrap"]["kem"]) for o in s.store.values()):
+            learn_year = y
+        if learn_year is not None and swap_year is None and s.store and \
+                not any(doomed(o["wrap"]["kem"]) for o in s.store.values()):
+            swap_year = y
         if y in sc.backup_years:
             for rid, o in s.store.items():
                 captured.append((y, "backup", rid, dict(o)))
@@ -456,6 +468,8 @@ def run_one(sc, scheme_name):
             "first_exposure_year": min((v[0] for v in exposed.values()), default=None),
             "captured_copies": len(captured), "decrypt_attempts": attempts, "decrypt_success": success,
             "owner_availability": avail / n,
+            "time_to_crypto_swap": (None if learn_year is None else
+                                    (swap_year - learn_year if swap_year is not None else "not within horizon")),
             "wrap_bytes_per_record": round(wrap_bytes, 1),
             "kem_ops_per_record": round(sum(ctx.ops.values()) / n, 3),
             "final_kems": dict(final_kems),

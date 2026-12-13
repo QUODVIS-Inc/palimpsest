@@ -316,6 +316,13 @@ def write(out, meta, card):
     for c in card["comparisons"]:
         tests = "; ".join(f"{k}: differ in {v['differ']}, p = {v['p']:.3g}" for k, v in c.items() if isinstance(v, dict))
         L.append(f"* vs `{c['reference']}`: **{c['verdict']}** ({tests})")
+    if card.get("stress"):
+        st = card["stress"]
+        L += ["", f"## Stress test: every break year, no prior ({st['n_scenarios']} scenarios, stress sets "
+              f"{st['stress_version']}; see STRESS.md)", "",
+              "| " + " | ".join(st["columns"]) + " |", "|" + " --- |" * len(st["columns"])]
+        L += ["| " + " | ".join((f"**{r[0]}**" if r[0] == meta["submission_name"] else r[0],) + tuple(r[1:])) + " |"
+              for r in st["rows"]]
     L += ["", "## Diagnosis and suggestions", ""]
     if not card["diagnosis"]:
         L.append("No weakness found beyond what the reference entries share.")
@@ -370,6 +377,37 @@ def eval_integrity(a):
     return write(a.out, meta, card)
 
 
+def stress_section(a, name, refs):
+    """The stress sets (palimpsest.stress): every break year, no prior. References come from
+    results/stress_<pack>.json when it has them."""
+    from . import stress
+    cache = os.path.join("results", f"stress_{a.pack}.json")
+    cells = []
+    have = set()
+    if os.path.exists(cache):
+        d = json.load(open(cache))
+        cells = [c for c in d["cells"] if c["scheme"] in refs]
+        have = {c["scheme"] for c in cells}
+    todo = [name] + [r for r in refs if r not in have]
+    cells += stress.run(a.pack, todo, a.jobs)["cells"]
+    summ = stress.summarize({"cells": cells})
+    rows = []
+    order = sorted(summ, key=lambda s: (-summ[s]["owner_availability_min"], sum(summ[s]["grid_mean"].values()), s))
+    for s in order:
+        r = summ[s]
+        rows.append([s] + [stress.year(r["safe_from"][f]) for f in stress.FAMILIES]
+                    + [" / ".join(f"{r['grid_mean'][f]:.2f}" for f in stress.FAMILIES),
+                       f"{r['gri_expected']['optimistic']:.3f} / {r['gri_expected']['pessimistic']:.3f}",
+                       " / ".join(f"{r['supervisory'].get(k, float('nan')):.2f}" for k in
+                                  ("sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw")),
+                       " / ".join(stress._yrs(r["time_to_crypto_swap"]["crqc"][k]) for k in ("median", "worst"))])
+    return {"columns": ["entry", "safe from (quantum)", "safe from (ML-KEM flaw)", "safe from (both)",
+                        "grid mean q / f / b", "GRI-weighted opt. / pess.",
+                        "supervisory: baseline / adverse / sev. adverse / ML-KEM flaw", "time to crypto-swap med. / worst"],
+            "rows": rows, "n_scenarios": len(stress.grid(a.pack)) + len(stress.supervisory(a.pack)),
+            "stress_version": stress.STRESS_VERSION}
+
+
 def eval_conf(a, kind):
     from . import conf
     if kind == "scheme":
@@ -392,6 +430,8 @@ def eval_conf(a, kind):
                "scenarios": [s.to_dict() for s in scs], "cells": cells},
               open(os.path.join(a.out, "run.json"), "w"), default=lambda b: b.hex() if isinstance(b, bytes) else str(b))
     card = conf_card(cells, name, refs, kind)
+    if getattr(a, "stress", False):
+        card["stress"] = stress_section(a, name, refs)
     meta = {"submission": label, "submission_name": name, "kind": kind, "leaderboard": board,
             "track": "confidentiality", "pack": a.pack, "set": f"dev (seed {a.seed}, first {a.n_scenarios})",
             "version": __version__, "implementations": _impls()}
@@ -424,6 +464,8 @@ def main(argv=None):
         p.add_argument("--seed", type=int, default=2026, help="confidentiality scenario seed")
         p.add_argument("--jobs", type=int, default=2)
         p.add_argument("--out", default="report")
+        p.add_argument("--stress", action="store_true",
+                       help="confidentiality: also run the stress sets (every break year, no prior; 544 scenarios)")
     a = ap.parse_args(argv)
     if a.kind == "scheme" and a.track == "integrity":
         path = eval_integrity(a)

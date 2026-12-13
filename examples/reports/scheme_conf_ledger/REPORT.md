@@ -1,8 +1,8 @@
 # Palimpsest report: `examples.conf_submission:MlKemThenHybrid`
 
 * Submission type: **scheme** (leaderboard: confidentiality schemes)
-* Track: confidentiality, pack `ledger-jp`; set: dev (seed 2026); 60 scenarios
-* Palimpsest 0.6.0, report format 1; implementations {'ml-kem-768': 'pqclean', 'ml-dsa-65': 'pqclean'}
+* Track: confidentiality, pack `ledger-jp`; set: dev (seed 2026, first 60); 60 scenarios
+* Palimpsest 0.7.0, report format 1; implementations {'ml-kem-768': 'pqclean', 'ml-dsa-65': 'pqclean'}
 
 ## Scores
 
@@ -35,6 +35,18 @@ Paired comparison with each reference (exact sign test over scenarios):
 * vs `c3_xwing_combiner`: **tie (not distinguishable)** (exposed_share: differ in 3, p = 0.25)
 * vs `c4_policy_migrate`: **better** (exposed_share: differ in 34, p = 7.66e-07)
 * vs `c5_mlkem_rewrap`: **tie (not distinguishable)** (exposed_share: differ in 0, p = 1)
+
+## Stress test: every break year, no prior (544 scenarios, stress sets 1; see STRESS.md)
+
+| entry | safe from (quantum) | safe from (ML-KEM flaw) | safe from (both) | grid mean q / f / b | GRI-weighted opt. / pess. | supervisory: baseline / adverse / sev. adverse / ML-KEM flaw | time to crypto-swap med. / worst |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| c3_xwing_combiner | any (from 2028) | any (from 2028) | 2050 | 0.00 / 0.00 / 0.51 | 0.000 / 0.000 | 0.00 / 0.00 / 0.67 / 0.00 | 0 y / 0 y |
+| c4_policy_migrate | 2040 | any (from 2028) | 2050 | 0.09 / 0.00 / 0.51 | 0.154 / 0.101 | 0.00 / 0.15 / 1.00 / 0.00 | 0 y / 9 y |
+| c1_x25519_rewrap | 2050 | any (from 2028) | 2050 | 0.24 / 0.00 / 0.51 | 0.293 / 0.297 | 0.37 / 0.34 / 1.00 / 0.00 | 1 y / 14 y |
+| c5_mlkem_rewrap | any (from 2028) | 2050 | 2050 | 0.00 / 0.24 / 0.51 | 0.000 / 0.000 | 0.00 / 0.00 / 0.67 / 0.35 | 0 y / 0 y |
+| **example_mlkem_then_hybrid** | any (from 2028) | 2050 | 2050 | 0.00 / 0.24 / 0.51 | 0.000 / 0.000 | 0.00 / 0.00 / 0.67 / 0.35 | 0 y / 0 y |
+| c0_x25519 | 2050 | any (from 2028) | 2050 | 0.51 / 0.00 / 0.51 | 0.743 / 0.592 | 0.60 / 0.93 / 1.00 / 0.00 | never / never |
+| c2_mlkem | any (from 2028) | 2050 | 2050 | 0.00 / 0.51 / 0.51 | 0.000 / 0.000 | 0.00 / 0.00 / 0.67 / 0.98 | 0 y / 0 y |
 
 ## Diagnosis and suggestions
 

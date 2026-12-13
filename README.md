@@ -9,7 +9,7 @@ tags:
 - evidence-records
 ---
 
-# Palimpsest — v0.6.1 (preview)
+# Palimpsest — v0.7.0 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -23,14 +23,45 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 (canonical from 0.6.0). The Hugging Face dataset `quodvis/palimpsest` carries the same content and is updated
 with each release.
 
+## What it measures, in terms you already know (0.7.0)
+
+**An executable Mosca inequality.** Mosca's rule for post-quantum migration says: if X (how long data must stay
+secret) plus Y (how long migration takes) exceeds Z (time until a quantum computer breaks today's public-key
+cryptography), the data is already at risk. The confidentiality track runs exactly that question year by year
+with real encryption: X comes from the scenario pack, Y from what the scheme or agent does, Z from the scenario.
+Where a closed form exists the simulator reproduces it exactly (`tests/test_mosca.py`, 94 cases).
+
+**No guess about when anything breaks.** Since 0.7.0 the confidentiality track is reported on stress sets
+(`palimpsest/stress.py`, `STRESS.md`) that are built the way established evaluations avoid the same problem:
+
+| Borrowed from | What it does there | What it does here |
+| --- | --- | --- |
+| ImageNet-C (Hendrycks and Dietterich, 2019) | Every corruption at every severity; scores averaged over severities | Every break year 2028-2056 for three break families (quantum computer, ML-KEM flaw, both), three warning leads, two re-wrap capacities, two adversaries: 540 scenarios per pack |
+| Federal Reserve stress tests | Published baseline and severely adverse scenarios, "not forecasts" | Four named supervisory scenarios (baseline, adverse, severely adverse, ML-KEM flaw) |
+| Mosca's inequality | X + Y > Z, then worry | Headline **safe from**: the earliest break year from which nothing is exposed in any condition |
+| Global Risk Institute Quantum Threat Timeline (26 experts) | Probability of a quantum computer within 10 / 15 years | The only probability used, and only as a secondary number: a published Weibull fit (Shaw 2026) for the quantum family |
+| CAGE Challenge / CybORG (autonomous cyber defence) | A blue agent against scripted red agents; scripted baselines | The agent track: an agent operates the archive against scripted adversaries; scripted baseline agents |
+| PQC readiness assessments | Mean time to crypto-swap (MTTC) | **Time to crypto-swap**: years from learning that a KEM in use will break to the last record moved |
+
+What still comes from the maintainer: the domain numbers of the packs (how long content stays sensitive), the
+grid itself (which years, leads, capacities and adversaries are tried) and the adversary's rules. The integrity
+track and the older development sets still draw break years from the maintainer's priors; they are kept for
+comparison and will move to the same design.
+
+Not measured here: whether ML-KEM itself is secure, how fast libraries are, how much of an organisation's code
+hard-codes its cryptography or is covered by a cryptographic bill of materials (CBOM), or how networks handle
+larger handshakes. Those are other evaluations; this one compares archive schemes and operating decisions under
+the same breaks.
+
 ## Status: read this first
 
 > **Research preview.** Do not use these results for procurement, compliance or clinical decisions. Break years
-> are simulated, scenario priors are the author's assumptions, and no scheme here has been reviewed by a
+> are simulated (the confidentiality track is reported over every break year with no prior since 0.7.0; the
+> integrity track still uses the author's priors), and no scheme here has been reviewed by a
 > cryptographer or certified against any standard. The medical pack is one example scenario: it encodes a
 > statutory retention period and nothing else, and has not been validated for clinical use.
 
-This is a **v0.6.1 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.7.0 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |

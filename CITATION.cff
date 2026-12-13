@@ -12,7 +12,7 @@ authors:
   - given-names: Sayoko
     family-names: Akiike
     affiliation: QUODVIS
-version: 0.6.1
+version: 0.7.0
 date-released: 2026-12-14
 license: Apache-2.0
 doi: 10.5281/zenodo.25158851

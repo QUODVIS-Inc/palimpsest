@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0
+* **Stress sets for the confidentiality track** (`palimpsest/stress.py`, `STRESS.md`): no prior on when a KEM breaks. Every break year 2028-2056 (every second year) for three break families (quantum computer breaks X25519; cryptanalytic flaw breaks ML-KEM-768; both), three warning leads, two re-wrap capacities and two adversaries (standard; strong: every transfer, a backup copy every year), 540 scenarios per pack, plus four named supervisory scenarios. Design borrowed from ImageNet-C (every severity) and the Federal Reserve's stress tests (named scenarios that are not forecasts).
+* Headline numbers: **safe from** (earliest break year with no exposure in any condition: Mosca's X + Y > Z read for Z), grid means, and an optional expectation under a published prior only: the Weibull fit (Shaw 2026, arXiv 2610.09029) to the Global Risk Institute Quantum Threat Timeline Report 2025, for the quantum family. The policy date follows NIST IR 8547 (final, October 2026): new records move in 2031.
+* **Mosca oracle tests** (`tests/test_mosca.py`, 94 cases): with transfers recorded and no backups, the simulator's exposure equals the closed form, and some record is exposed exactly when X + Y > Z.
+* New metric **time to crypto-swap** (MTTC in PQC readiness assessments): years from learning that a KEM in use will break to the first year no stored record uses it.
+* `ConfScenario.transit_capture` overrides the pack's value (the strong adversary). Report cards take `--stress` (confidentiality) and add a stress-test section; references are read from `results/stress_<pack>.json`.
+* README: what the benchmark measures, mapped to Mosca's inequality, ImageNet-C, Federal Reserve stress tests, the GRI survey, CAGE Challenge and PQC readiness metrics, and what it does not measure.
+* Scripted baseline agents equal their mirror schemes on every stress number (checked on all three packs). Earlier sets and results are unchanged.
+
 ## 0.6.1
 * Archived on Zenodo: DOI 10.5281/zenodo.25162970.
 * **First AI model on the agent leaderboard**: Qwen2.5-1.5B-Instruct (Q4_K_M GGUF, llama.cpp, CPU only), first 10 development scenarios of each pack, 900 decisions, 0 invalid. Not distinguishable from `hybrid-from-start` on any pack; better than `legacy` on medical-jp and llm-ops and than `follow-policy` on medical-jp (paired sign test). Entry, reports and full decision logs in `leaderboard/agents/`; `scripts/agents_leaderboard.py` lists entries from there.
