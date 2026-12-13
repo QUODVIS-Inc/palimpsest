@@ -17,6 +17,7 @@ Period-independent metrics (see metrics()): everything is measured relative to t
 in the scenario, over windows of W years after it (W = 10 and 30), plus time to first failure.
 """
 import json
+import os
 import random
 import statistics
 
@@ -195,8 +196,12 @@ def main(argv=None):
     ap.add_argument("--attack", choices=["all", "earliest"], default=None)
     ap.add_argument("--out", default="results/run.json")
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--mldsa", choices=["pqclean", "openssl"], default=None,
+                    help="ML-DSA-65 implementation (palimpsest.impls); outcomes must not depend on it")
     a = ap.parse_args(argv)
 
+    if a.mldsa:
+        os.environ["PALIMPSEST_MLDSA"] = a.mldsa
     extra = [load_plugin(p, a.sandbox) for p in a.plugin]
     schemes = a.schemes or list(SCHEMES)
     for e in extra:
@@ -249,7 +254,8 @@ def main(argv=None):
         from dataclasses import asdict
         from . import __version__
         from .schema import RESULT_SCHEMA, SCENARIO_SCHEMA, API_VERSION
-        json.dump({"version": __version__, "track": "integrity", "result_schema": RESULT_SCHEMA,
+        json.dump({"version": __version__, "track": "integrity",
+                   "implementations": {"ml-dsa-65": os.environ.get("PALIMPSEST_MLDSA", "pqclean"), "ml-kem-768": None}, "result_schema": RESULT_SCHEMA,
                    "scenario_schema": SCENARIO_SCHEMA, "api_version": API_VERSION, "args": args,
                    "scenarios": [asdict(sc) for sc in scs], "cells": cells}, f)
     print("wrote", a.out, len(cells), "cells")
