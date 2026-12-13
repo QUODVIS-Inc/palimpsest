@@ -45,10 +45,10 @@ def test_no_break_no_exposure():
 
 def test_hybrid_needs_both_breaks():
     only_mlkem = sc({X25519: None, MLKEM: 5}, backup_years=(3,))
-    assert run_one(only_mlkem, "c3_xwing")["metrics"]["exposed_share"] == 0
+    assert run_one(only_mlkem, "c3_xwing_combiner")["metrics"]["exposed_share"] == 0
     assert run_one(only_mlkem, "c2_mlkem")["metrics"]["exposed_share"] > 0
     only_x = sc({X25519: 5, MLKEM: None}, backup_years=(3,))
-    assert run_one(only_x, "c3_xwing")["metrics"]["exposed_share"] == 0
+    assert run_one(only_x, "c3_xwing_combiner")["metrics"]["exposed_share"] == 0
     assert run_one(only_x, "c0_x25519")["metrics"]["exposed_share"] > 0
 
 
