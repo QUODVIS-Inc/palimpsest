@@ -7,10 +7,9 @@ tags:
 - digital-signatures
 - simulation
 - evidence-records
-- healthcare
 ---
 
-# Palimpsest — v0.4.0 (preview)
+# Palimpsest — v0.4.1 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -20,7 +19,12 @@ A small, deterministic **simulation testbed** (a benchmark in the making) for on
 
 ## Status: read this first
 
-This is a **v0.4.0 preview** of a testbed, not yet a benchmark in the usual sense.
+> **Research preview.** Do not use these results for procurement, compliance or clinical decisions. Break years
+> are simulated, scenario priors are the author's assumptions, and no scheme here has been reviewed by a
+> cryptographer or certified against any standard. The medical pack is one example scenario: it encodes a
+> statutory retention period and nothing else, and has not been validated for clinical use.
+
+This is a **v0.4.1 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -97,7 +101,7 @@ it stops being sensitive (pack). Six reference schemes:
 | `c0_x25519` | X25519 | never |
 | `c1_x25519_rewrap` | X25519 | on warning of the X25519 break: new records X-Wing, stored ones re-wrapped (capacity-limited) |
 | `c2_mlkem` | ML-KEM-768 | never |
-| `c3_xwing` | X-Wing (X25519 + ML-KEM-768) | never |
+| `c3_xwing_combiner` | X25519 + ML-KEM-768 with the X-Wing combiner (not interoperable X-Wing, see below) | never |
 | `c4_policy_migrate` | X25519 | from a policy year (2030, 2035 or 2040): new records X-Wing, stored ones re-wrapped |
 | `c5_mlkem_rewrap` | ML-KEM-768 | on warning of an ML-KEM break: re-wrap to X-Wing |
 
@@ -109,8 +113,9 @@ breaks in 35% (years 8–45, cryptanalysis), independently. Results: `RESULTS_CO
 What it shows, within its assumptions: re-wrapping helps only copies taken after the re-wrap; everything recorded
 in transit before migration stays exposed, which is why `c1` and `c4` lose to schemes that start with ML-KEM or a
 hybrid. Hybrid and ML-KEM alone differ only when ML-KEM breaks first, which the random sets contain too rarely to
-separate them with confidence (see `QUALITY.md`). The X-Wing implementation follows the draft's combiner and
-ciphertext layout but not its key generation, so it is not interoperable with X-Wing libraries.
+separate them with confidence (see `QUALITY.md`). The hybrid uses the draft's combiner and ciphertext layout but not its
+key generation, so it is not X-Wing as specified and does not interoperate with X-Wing libraries; the scheme name
+says "combiner" for that reason.
 
 ## Formats and versions
 
