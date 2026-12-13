@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+* **First AI model on the agent leaderboard**: Qwen2.5-1.5B-Instruct (Q4_K_M GGUF, llama.cpp, CPU only), first 10 development scenarios of each pack, 900 decisions, 0 invalid. Not distinguishable from `hybrid-from-start` on any pack; better than `legacy` on medical-jp and llm-ops and than `follow-policy` on medical-jp (paired sign test). Entry, reports and full decision logs in `leaderboard/agents/`; `scripts/agents_leaderboard.py` lists entries from there.
+* LLM prompt version 2: the rationale is limited to 15 words (decision time about halved on CPU). Observation fields that are fixed for a scenario now come first, so that servers with prompt caching reuse the prefix; same content, agent API unchanged, scripted agents give identical results.
+* Reports of agents record the agent API version, the LLM prompt version and the scenario subset.
+* Found by this run: decisions of a local model at temperature 0 are not exactly reproducible (18 of 30 identical in one rerun scenario, 30 of 30 in the other; outcomes identical). Listed LLM entries therefore state their reproducibility check.
+
 ## 0.6.0
 * **Report card** (`palimpsest/evaluate.py`): `python -m palimpsest.evaluate scheme|agent ...` writes `REPORT.md` and `report.json` (report format 1) with scores and 95% intervals, placement and paired sign tests against the reference entries, a diagnosis tied to `WEAKNESSES.md` (W1-W8) and to confidentiality checks (K1-K3, A1, G1) with the evidence behind each finding, suggestions, and the limits of the evaluation. Integrity references are read from `results/dev.json` when it matches the arguments. Examples in `examples/` and `examples/reports/`.
 * **Agent track** (`palimpsest/agents.py`, agent API 1): an AI model or any program operates the confidentiality archive year by year (observation in, action out) and is scored by the same environment as schemes. Built-in OpenAI-compatible LLM adapter (temperature 0, no history, key from `PALIMPSEST_LLM_API_KEY`), four scripted baseline agents that reproduce `c0`, `c1`, `c3` and `c4` exactly, containment of invalid or crashing agents, and `LEADERBOARD_AGENTS.md` (`scripts/agents_leaderboard.py`). No LLM result is listed yet.

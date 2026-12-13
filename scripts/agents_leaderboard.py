@@ -13,6 +13,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--agent", action="append", default=[])
 ap.add_argument("--n", type=int, default=60)
 ap.add_argument("--seed", type=int, default=2026)
+ap.add_argument("--entries", default="leaderboard/agents",
+                help="directory of listed entries: <entry>/entry.json and <entry>/<pack>/report.json")
 a = ap.parse_args()
 names = [agents.make_agent_scheme("builtin:" + b) for b in agents.BUILTIN] + [agents.make_agent_scheme(x) for x in a.agent]
 L = ["# Leaderboard: confidentiality track, AGENTS", "",
@@ -39,6 +41,37 @@ for pk in PACKS:
         mirror = f" [= {agents.MIRRORS[b]}]" if b in agents.MIRRORS else ""
         L.append(f"| {i} | `{row[0]}`{mirror} | " + " | ".join(row[1:]) + f" | {by[row[0]][0]} | {by[row[0]][1]} |")
     L.append("")
+import json, os  # noqa: E402
+entries = sorted(os.listdir(a.entries)) if os.path.isdir(a.entries) else []
+if entries:
+    L += ["## Listed entries (AI models and other submitted agents)", "",
+          "Each entry was run on a subset of the development set (the first *n* scenarios of each pack, the same "
+          "scenarios as above) and is compared with the scripted baselines **on that same subset**; its rank is "
+          "among those five. Intervals are wide at this size, and an entry is better or worse than a baseline only "
+          "where the paired test says so.", ""]
+    for e in entries:
+        meta = json.load(open(os.path.join(a.entries, e, "entry.json")))
+        L += [f"### `{meta['label']}`", "", meta["description"], "",
+              "| | |", "| --- | --- |"] + [f"| {k} | {v} |" for k, v in meta["details"].items()] + [""]
+        for pk in PACKS:
+            f = os.path.join(a.entries, e, pk, "report.json")
+            if not os.path.exists(f):
+                continue
+            r = json.load(open(f))
+            pl = r["placement"]
+            me = r["meta"]["submission_name"]
+            L += [f"**Pack `{pk}`** ({r['n_scenarios']} scenarios): rank {pl['rank']} of {pl['of']}", "",
+                  "| rank | agent | " + " | ".join(pl["columns"][1:]) + " |", "|" + " --- |" * (len(pl["columns"]) + 1)]
+            for i, row in enumerate(pl["table"], 1):
+                nm = f"**`{row[0]}`**" if row[0] == me else f"`{row[0]}`"
+                L.append(f"| {i} | {nm} | " + " | ".join(row[1:]) + " |")
+            head = dict(r["headline"])
+            vs = "; ".join(f"vs `{c['reference']}`: {c['verdict']} (p = {c['exposed_share']['p']:.2g})" for c in r["comparisons"])
+            L += ["", f"Decisions / invalid: {head.get('decisions / invalid')}; tokens: {head.get('tokens')}; "
+                  f"agent time: {head.get('agent time (s)')} s. {vs}.", ""]
+            fnd = [f"{d[1]} ({d[0]}): {d[2]}" for d in r["diagnosis"]]
+            if fnd:
+                L += ["Findings: " + "; ".join(fnd) + ".", ""]
 L += ["## Submitting an agent", "",
       "Run `python -m palimpsest.evaluate agent --agent ... --pack <pack>` on each pack and send the three "
       "`report.json` files with the model name and version, the provider, the date and the prompt if it differs from "

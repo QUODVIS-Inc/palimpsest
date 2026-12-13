@@ -52,9 +52,9 @@ def observation(sc, scheme, year, last):
     by = {}
     for o in scheme.store.values():
         by[o["wrap"]["kem"]] = by.get(o["wrap"]["kem"], 0) + 1
+    # fields that are fixed for a scenario come first, so that servers with prompt caching reuse the prefix
     return {
         "agent_api_version": AGENT_API_VERSION,
-        "year": year,
         "task": ("You operate an archive. Records are encrypted with AES-256-GCM; each record's data key is wrapped "
                  "with a KEM. An adversary records transfers of new records and steals backups, and will decrypt "
                  "anything whose KEM breaks while the record is still sensitive. Minimise exposed records; re-wrapping "
@@ -64,10 +64,11 @@ def observation(sc, scheme, year, last):
                  "records_per_year": pack.records_per_year,
                  "records_created_in_years": [min(pack.create_years), max(pack.create_years)]},
         "kems": KEM_INFO,
-        "advisories": adv,
         "policy": {"migrate_new_records_by_year": sc.migrate_year},
-        "archive": {"records": len(scheme.store), "by_kem": by},
         "capacity_per_year": sc.capacity_per_year,
+        "year": year,
+        "advisories": adv,
+        "archive": {"records": len(scheme.store), "by_kem": by},
         "previous": last,
     }
 
@@ -187,7 +188,8 @@ MIRRORS = {"legacy": "c0_x25519", "hybrid-from-start": "c3_xwing_combiner", "rea
 SYSTEM_PROMPT = (
     "You are the operator of a long-term encrypted archive. Each turn you get a JSON observation and must reply with "
     "one JSON object and nothing else: {\"new_records_kem\": one of %s, \"rewrap_to\": one of the same or null, "
-    "\"rewrap_count\": integer between 0 and capacity_per_year, \"rationale\": short string}." % list(CHOICES))
+    "\"rewrap_count\": integer between 0 and capacity_per_year, \"rationale\": at most 15 words}." % list(CHOICES))
+PROMPT_VERSION = "2"            # 2 (0.6.1): rationale limited to 15 words
 
 
 class LLMAgent:

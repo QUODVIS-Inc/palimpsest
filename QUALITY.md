@@ -153,8 +153,11 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
   report ranks it below every time-bound reference with p < 1e-12 and diagnoses W1 with the scenarios; on a
   reasonable confidentiality scheme its findings are marked "minor (within noise)" because it ties the best
   reference (`examples/reports/`).
-* **Not done.** No AI model has been run: the adapter is tested with a fake transport only. Before an LLM entry is
-  listed, run-to-run variance at temperature 0 and prompt sensitivity need to be measured.
+* **First model run (0.6.1).** A local Qwen2.5-1.5B-Instruct ran through the real HTTP adapter (900 decisions,
+  0 invalid). Run-to-run variance at temperature 0 was measured on two scenarios: decisions identical in 30 of 30
+  and 18 of 30, outcomes identical in both. Exact reproducibility of LLM entries is therefore not claimed; with
+  10 scenarios per pack no entry can be separated from the best baseline unless it differs in many scenarios.
+  Prompt sensitivity has not been measured.
 
 ## Still weak (BetterBench-style gaps)
 

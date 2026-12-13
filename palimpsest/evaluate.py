@@ -302,7 +302,9 @@ def write(out, meta, card):
          f"* Submission type: **{meta['kind']}** ({'leaderboard: ' + meta['leaderboard']})",
          f"* Track: {meta['track']}" + (f", pack `{meta['pack']}`" if meta.get("pack") else "") + f"; set: {meta['set']}; "
          f"{card['n_scenarios']} scenarios",
-         f"* Palimpsest {meta['version']}, report format {REPORT_VERSION}; implementations {meta['implementations']}", "",
+         f"* Palimpsest {meta['version']}, report format {REPORT_VERSION}; implementations {meta['implementations']}"
+         + (f"; agent API {meta['agent_api_version']}" if meta.get("agent_api_version") else "")
+         + (f", LLM prompt version {meta['prompt_version']}" if meta.get("prompt_version") else ""), "",
          "## Scores", "", "| metric | value |", "| --- | --- |"]
     L += [f"| {a} | {b} |" for a, b in card["headline"]]
     pl = card["placement"]
@@ -391,8 +393,13 @@ def eval_conf(a, kind):
               open(os.path.join(a.out, "run.json"), "w"), default=lambda b: b.hex() if isinstance(b, bytes) else str(b))
     card = conf_card(cells, name, refs, kind)
     meta = {"submission": label, "submission_name": name, "kind": kind, "leaderboard": board,
-            "track": "confidentiality", "pack": a.pack, "set": f"dev (seed {a.seed})", "version": __version__,
-            "implementations": _impls()}
+            "track": "confidentiality", "pack": a.pack, "set": f"dev (seed {a.seed}, first {a.n_scenarios})",
+            "version": __version__, "implementations": _impls()}
+    if kind == "agent":
+        from .agents import AGENT_API_VERSION, PROMPT_VERSION
+        meta["agent_api_version"] = AGENT_API_VERSION
+        if a.agent == "llm":
+            meta["prompt_version"] = PROMPT_VERSION
     return write(a.out, meta, card)
 
 

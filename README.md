@@ -9,7 +9,7 @@ tags:
 - evidence-records
 ---
 
-# Palimpsest — v0.6.0 (preview)
+# Palimpsest — v0.6.1 (preview)
 
 A palimpsest is a manuscript scraped clean and written over. That is the attack this testbed is built around: once a signature algorithm or hash function breaks, stored records can be rewritten and then protected again by whoever re-signs them.
 
@@ -30,7 +30,7 @@ with each release.
 > cryptographer or certified against any standard. The medical pack is one example scenario: it encodes a
 > statutory retention period and nothing else, and has not been validated for clinical use.
 
-This is a **v0.6.0 preview** of a testbed, not yet a benchmark in the usual sense.
+This is a **v0.6.1 preview** of a testbed, not yet a benchmark in the usual sense.
 
 | Question a reviewer would ask | Answer today |
 | --- | --- |
@@ -38,7 +38,7 @@ This is a **v0.6.0 preview** of a testbed, not yet a benchmark in the usual sens
 | Do the baselines include standard implementations? | Partly. `ers_rfc4998` follows the structure and verification order of RFC 4998 (read from the RFC text); its hash-tree logic is checked against 44 real evidence records and agrees with the BSI ERVerifyTool on 18 of 18 test files (see *Conformance*). `lta_per_record` imitates PAdES-LTA document timestamps. `ers_rfc4998` writes its evidence as a DER evidence record with RFC 3161 tokens, and the BSI ERVerifyTool reads it and agrees with the scheme's verdict (see *Conformance*); `lta_per_record` is not byte-compatible with any standard format, and no other implementation was run against it. |
 | Is the result a finding or a consequence of the rules? | Largely a consequence. Schemes whose verifier binds renewal to time are safe in this model because the model gives the adversary no way around that rule. See *What the numbers say*. |
 | Has a cryptographer or a preservation-service practitioner reviewed it? | No. Reviews and issues are very welcome. |
-| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner, a report card for every submission and separate leaderboards for schemes and agents (below). No submission has been received, and no AI model has been evaluated yet. The 0.2 held-out set has been run on the six reference schemes and its seed is revealed (below, `LEADERBOARD_HELDOUT.md`); the 0.3 held-out set is sealed and has not been run. |
+| Are there third-party submissions or a held-out set in use? | The mechanism exists, including a sandboxed runner, a report card for every submission and separate leaderboards for schemes and agents (below). No third-party submission has been received. One AI model has been evaluated by the maintainer: a small open-weight model run locally (`LEADERBOARD_AGENTS.md`). The 0.2 held-out set has been run on the six reference schemes and its seed is revealed (below, `LEADERBOARD_HELDOUT.md`); the 0.3 held-out set is sealed and has not been run. |
 
 Close prior work, which this does not replace: RFC 4998 / RFC 6283 (evidence record syntax), ETSI TS 119 511 / 119 512 (preservation service requirements and protocols), BSI TR-03125, IETF individual drafts on post-quantum evidence records, and the ELSA long-term storage evaluation (which uses an electronic-health-record scenario). What this adds is a runnable comparison under an explicit break timeline with a third-party verifier and measured costs. It is not the first of anything.
 
@@ -96,6 +96,8 @@ python -m palimpsest.evaluate agent --agent examples.agent_submission:Cautious -
 PALIMPSEST_LLM_API_KEY=... python -m palimpsest.evaluate agent --agent llm \
     --llm-model <model> --llm-base-url <https://.../v1> --pack ledger-jp --n-scenarios 20
 ```
+
+**First AI model (0.6.1).** Qwen2.5-1.5B-Instruct (4-bit, llama.cpp on two CPU cores, no API) ran 900 decisions on the first 10 scenarios of each pack with no invalid action. It picked the hybrid KEM 95% of the time and is not distinguishable from the `hybrid-from-start` baseline on any pack; its few deviations (X25519 alone, or ML-KEM-768 alone even after ML-KEM-768's break was announced) raise its chance of any exposure. Decisions were not exactly reproducible at temperature 0 (outcomes were). Details, decision logs and the model file's hash are in `LEADERBOARD_AGENTS.md` and `leaderboard/agents/`. To run a local model yourself, start any OpenAI-compatible server (llama.cpp `llama-server`, vLLM, Ollama) and pass `--llm-base-url http://127.0.0.1:8080/v1`.
 
 Example reports are in `examples/reports/`. To submit, open the matching issue template on GitHub (`CONTRIBUTING.md`). The agent only sees what an operator would know in that year
 (announced advisories, the policy date, the archive's contents, its capacity); break years are hidden until

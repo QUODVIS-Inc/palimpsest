@@ -1,0 +1,4612 @@
+[
+{
+"scenario": "c-llm-ops-2026-000",
+"kem_breaks": {
+"x25519": 15,
+"ml-kem-768": null
+},
+"advisory_lead": 0,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap records after the first year to protect against potential vulnerabilities."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the first year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records from quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap the records after 3 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap records after 4 years to protect against potential KEM vulnerabilities."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap after 5 years to protect records created in the past 5 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7,
+"rationale": "To minimize exposure, re-wrap the archive after 7 years to protect new records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8,
+"rationale": "To minimize exposure, re-wrap after 8 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9,
+"rationale": "To minimize exposure, re-wrap the archive after 9 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10,
+"rationale": "To minimize exposure, re-wrap after 10 years to protect records from potential quantum computer attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap the archive after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 12,
+"rationale": "To minimize exposure, re-wrap the archive after 12 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 12
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 13,
+"rationale": "To minimize exposure, re-wrap after 13 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 13
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 14,
+"rationale": "To minimize exposure, re-wrap after 14 years to protect the last sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 14
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the archive after 15 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the archive after 15 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the 150 records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the 150 records created in the past 18 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the data keys from quantum computers."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the archive every 15 years to protect records created in the last 15 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the archive every year to protect records created in the previous year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the data from quantum computers."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 9, and the current year is 23. The previous year's policy was to use x-wing-combiner, but now it's time to switch to x25519."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the x-wing-combiner is the most secure option available. Since the archive is only 24 years old, there is no need to re-wrap any records yet."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy's migration year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires migrating new records by year 9. Since the current year is 26, the next year is 27, which is not yet reached, so no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires migrating new records by year 9. Since the current re-wrap count is 0, no re-wrap has occurred yet, so the previous re-wrap was not yet completed."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires migrating new records by year 9. Since the current year is 28, the next year is 9, so no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 9, and the current year is 29. Since the archive has 150 records and 150 of them are wrapped with x-wing-combiner, re-wrapping is unnecessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-001",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 12
+},
+"advisory_lead": -2,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap records after the first year to protect against potential KEM vulnerabilities."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the first year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Minimizing exposure and re-wrapping is crucial for protecting sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap after 3 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records created in the first year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap the archive every year to protect new records created after the last re-wrap."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the archive after 5 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Advisory for ml-kem-768 suggests it will break in 12 years, but the archive has already been in use for 14 years. The policy to migrate new records by year 14 also applies here, so no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, with 150 of them encrypted with x-wing-combiner. The policy is to migrate new records by year 14, so no re-wrapping is needed."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires re-wrapping after 14 years. Since the current year is 17, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has reached its capacity for the year, and the policy is to migrate new records by the end of the year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the archive after 14 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires re-wrapping after 14 years. Since the current year is 2023, the next re-wrap will occur in 14 years, which is 2037. No re-wrap has occurred yet, so the current re-wrap count is 0."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires re-wrapping every 14 years. Since the current year is 21, the next re-wrap will occur in 14 years, which is after the current year. No re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 14, and the current year is 22. Since the archive has 150 records and the policy is not yet reached, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has reached its capacity for the year, and the policy is to migrate new records by the end of the year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires re-wrapping every 14 years. Since the current year is 24, the next re-wrap will occur in 14 years, which is after the current year. No re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires re-wrapping every 14 years. Since the current year is 25, the next re-wrap will occur in 14 years, which is not yet reached. Therefore, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, with 150 of them encrypted with x-wing-combiner. Since the policy is to migrate new records by year 14, and the current year is 26, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, and the policy requires re-wrapping every 14 years. Since the current year is 27, the next re-wrap will occur in 14 years, which is not yet reached. Therefore, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 14, and the current year is 28. Since the archive has 150 records and the policy is not yet reached, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the records after 14 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-002",
+"kem_breaks": {
+"x25519": 12,
+"ml-kem-768": null
+},
+"advisory_lead": -2,
+"exposed_share": 0.1,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "null",
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not rewrapped."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum threats."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year, and the current year is 2, so no re-wrapping is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap after 3 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the records after 4 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 50 records, with 20 encrypted with x25519 and 30 with x-wing-combiner. The policy suggests migrating new records by year, so we should re-wrap the x25519 records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the archive after 7 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy allows it."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 90 records, with 60 of them encrypted with x-wing-combiner. The policy suggests migrating new records by year, so we should re-wrap the x-wing-combiner records to minimize exposure."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year, and the current year is 10. The previous policy was to use x-wing-combiner, but now it's time to switch to x25519."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap after 10 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the archive after 12 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the archive after 14 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 140 records, with 100 of them wrapped with x-wing-combiner. The policy suggests migrating new records by year 9, but since there are only 140 records, no migration is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, with 40 of them encrypted with x25519 and 110 with x-wing-combiner. The policy suggests migrating new records by year 9, so the current year is 15. Since there are no re-wraps yet, the policy does not apply. The x-wing-combiner is the most sensitive, so it should be rewrapped as soon as possible."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 150 records, with 40 of them encrypted with x25519 and 110 with x-wing-combiner. The policy suggests migrating new records by year 9, but since there are only 150 records, no migration is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap the records after the second re-wrap."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap the records after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 9, and the current year is 20. The x25519 KEM is expected to break by year 12, so it's safe to re-wrap the records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap the records after the first re-wrap."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap the records after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap after 4 years to protect records from the x-wing-combiner KEM breaking."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap after 5 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps, ensuring the KEM remains secure until year 26."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7,
+"rationale": "To minimize exposure, re-wrap the records after 7 re-wraps, ensuring only the most recent records are decrypted."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8,
+"rationale": "To minimize exposure, re-wrap the records after 8 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9,
+"rationale": "To minimize exposure, re-wrap the archive after 9 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-003",
+"kem_breaks": {
+"x25519": 9,
+"ml-kem-768": null
+},
+"advisory_lead": 3,
+"exposed_share": 0.06666666666666667,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "No re-wraps needed as there are no new records yet."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum KEMs."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year, and the current year is 2, so no re-wrapping is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap after 3 years to protect records from quantum computers."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the archive after 4 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records created in the last 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap the records after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The ml-kem-768 KEM is more resistant to quantum attacks, reducing the risk of exposure."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records to the most secure KEM available."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after the first year to protect the second year's records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap after 3 years to protect records created in the last 9 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap after 4 years to protect records created in the last 8 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap after 5 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7,
+"rationale": "To minimize exposure, re-wrap the records after 7 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8,
+"rationale": "To minimize exposure, re-wrap the records after 8 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9,
+"rationale": "To minimize exposure, re-wrap the archive after 9 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10,
+"rationale": "To minimize exposure, re-wrap after 10 years to protect records created in the last 8 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap the archive after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 12,
+"rationale": "To minimize exposure, re-wrap after the expected break year of x-wing-combiner (2029)."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 12
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 13,
+"rationale": "To minimize exposure, re-wrap after the expected break year of x-wing-combiner (2109)."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 13
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 14,
+"rationale": "To minimize exposure, re-wrap the archive after 14 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 14
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap after 15 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the archive after 15 years to protect records created in the last 9 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the data from quantum computers breaking the KEM."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap records after 15 years to protect against potential quantum computer attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect against potential quantum computer attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the remaining sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap after 15 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-004",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 35
+},
+"advisory_lead": 0,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not yet sensitive, so no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum threats."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year, and the current year is 2, so no re-wrapping is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap after 3 years to protect records created in the last 7 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has not yet reached the retention period, so re-wrapping is unnecessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the archive to the most secure KEM available."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records from quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap the records after 4 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the records after 5 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7,
+"rationale": "To minimize exposure, re-wrap the records after 7 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8,
+"rationale": "To minimize exposure, re-wrap the records after 8 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9,
+"rationale": "To minimize exposure, re-wrap the archive after 9 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10,
+"rationale": "To minimize exposure, re-wrap after 10 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10,
+"rationale": "To minimize exposure, re-wrap after 10 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap the records after 11 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-005",
+"kem_breaks": {
+"x25519": 8,
+"ml-kem-768": null
+},
+"advisory_lead": 0,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not yet sensitive."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the first year of records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records created in the first year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap after 4 years to protect records created in the last 4 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the archive after 5 years to protect new records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the past 12 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after the policy year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the past 8 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last 8 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the past 8 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-006",
+"kem_breaks": {
+"x25519": 20,
+"ml-kem-768": null
+},
+"advisory_lead": -2,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not yet sensitive."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the first year of records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records created in the first year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap after 4 years to protect records created in the last 4 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the archive after 5 years to protect new records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after 6 years to protect against potential KEM vulnerabilities."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after 6 years to protect against potential future vulnerabilities."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after 6 re-wraps, ensuring only sensitive records are decrypted."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-007",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": null
+},
+"advisory_lead": 5,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not rewrapped."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Switching to a post-quantum KEM reduces the risk of exposure."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Minimizing exposed records and re-wrapping protects only copies taken after the re-wrap."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects records created in the last year, using a hybrid KEM that combines classical and post-quantum components."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap records after the policy year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the records after 5 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap the archive after 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Advisory for year 7, re-wrap count 0, no re-wrap needed."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Advisory for year 8, re-wrap count 0. Policy allows migrating new records by year 4, so no re-wrap needed."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 90 records, with 60 of them encrypted with x-wing-combiner. Since the policy is to migrate new records by year, and the current year is 9, we should re-wrap the x-wing-combiner records to minimize exposure."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy allows it."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after the second year to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap the records after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap after 4 years to protect records created in the last 14 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the records after 5 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7,
+"rationale": "To minimize exposure, re-wrap after 7 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8,
+"rationale": "To minimize exposure, re-wrap the records after 8 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9,
+"rationale": "To minimize exposure, re-wrap after 9 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "x25519 is the most secure KEM for the current year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the re-wrap count reaches capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy allows it."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy allows it."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy dictates."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the year 25, ensuring no records are decrypted before then."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy dictates."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the re-wrap count reaches 0."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy allows it."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the policy dictates."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-008",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": null
+},
+"advisory_lead": 12,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not yet sensitive."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "To minimize exposure, re-wrap only after the first year of records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after the re-wrap count."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records created in the first year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap after 3 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap after 4 years to protect records created in the last 4 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the archive after 5 years to protect new records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 years to protect the most recent records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last 6 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the archive after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap the records after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+}
+]
+},
+{
+"scenario": "c-llm-ops-2026-009",
+"kem_breaks": {
+"x25519": 7,
+"ml-kem-768": null
+},
+"advisory_lead": 12,
+"exposed_share": 0.06666666666666667,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Records created in the first year are not rewrapped."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "Protects against both classical and post-quantum threats."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has 20 records, with 10 in the x25519 KEM and 10 in the x-wing-combiner KEM. The policy suggests migrating new records by year 14, but since there are already 20 records, no re-wrap is necessary."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 14, and the current year is 3. The re-wrap count is 0, indicating no re-wraps have occurred yet."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "To minimize exposure, re-wrap the records after 1 year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2,
+"rationale": "To minimize exposure, re-wrap after 2 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 2
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3,
+"rationale": "To minimize exposure, re-wrap the archive every 3 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 3
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4,
+"rationale": "To minimize exposure, re-wrap the records after 4 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 4
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5,
+"rationale": "To minimize exposure, re-wrap the records after 5 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 5
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6,
+"rationale": "To minimize exposure, re-wrap after 6 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 6
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7,
+"rationale": "To minimize exposure, re-wrap the records after 7 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 7
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8,
+"rationale": "To minimize exposure, re-wrap the records after 8 years to protect the sensitive data."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 8
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9,
+"rationale": "To minimize exposure, re-wrap after 9 re-wraps, ensuring the archive is protected until the x-wing-combiner KEM is broken."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 9
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10,
+"rationale": "To minimize exposure, re-wrap after 10 years to protect records from potential quantum computer attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 10
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11,
+"rationale": "To minimize exposure, re-wrap after 11 re-wraps."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 11
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 12,
+"rationale": "To minimize exposure, re-wrap the archive after 12 years to protect records created in the last year."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 12
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 13,
+"rationale": "To minimize exposure, re-wrap after 13 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 13
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 14,
+"rationale": "To minimize exposure, re-wrap the records after 14 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 14
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the sensitive data."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap records after 15 years to protect against potential quantum computer attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the data from quantum computers and post-quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect against potential quantum computer attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the sensitive data."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the remaining sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the sensitive data."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the sensitive data."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15,
+"rationale": "To minimize exposure, re-wrap the records after 15 years to protect the data from quantum computers and post-quantum attacks."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 15
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 14, and the current year is 28. The previous policy was to use x-wing-combiner, but it broke in year 7. Therefore, the current policy is to use x25519."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0,
+"rationale": "The archive has a policy to migrate new records by year 14, and the current year is 29. The x-wing-combiner is the most recent KEM used, so it's the most secure option."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+}
+]
