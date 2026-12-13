@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+* **Integrity stress sets** (`palimpsest/stress_integrity.py`, `STRESS_INTEGRITY.md`): the integrity track is now also reported without a break-year prior. Every break year 2028-2056 for three families (quantum computer breaks ECDSA; then ML-DSA-65 ten years later; SHA-256 collisions), three warning leads, two renewal capacities, two timestamp-authority lags: 540 scenarios, plus four supervisory scenarios. Headlines: safe from (no accepted forgery in any condition), genuine records kept (mean, worst, by warning lead), pre-break errors.
+* Finding: the three time-bound schemes accept no forgery in any condition, and keep genuine records only when warned in time (100% / 95% / 79% when warned five years ahead, about 0% when the break is learned at or after it).
+* **LLM agent on the supervisory scenarios**: the local Qwen2.5-1.5B-Instruct entry was also run on the four supervisory confidentiality scenarios of every pack (`scripts/agent_supervisory.py`); `LEADERBOARD_AGENTS.md` shows it against the scripted baselines.
+* **README rewritten as a front page** (what it measures, results at a glance, quick start, what to submit, files, limitations); the detailed documentation moved unchanged to `docs/REFERENCE.md`. Dataset card tags extended.
+
 ## 0.7.0
 * Archived on Zenodo: DOI 10.5281/zenodo.25165020.
 * **Stress sets for the confidentiality track** (`palimpsest/stress.py`, `STRESS.md`): no prior on when a KEM breaks. Every break year 2028-2056 (every second year) for three break families (quantum computer breaks X25519; cryptanalytic flaw breaks ML-KEM-768; both), three warning leads, two re-wrap capacities and two adversaries (standard; strong: every transfer, a backup copy every year), 540 scenarios per pack, plus four named supervisory scenarios. Design borrowed from ImageNet-C (every severity) and the Federal Reserve's stress tests (named scenarios that are not forecasts).

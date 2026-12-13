@@ -72,6 +72,24 @@ if entries:
             fnd = [f"{d[1]} ({d[0]}): {d[2]}" for d in r["diagnosis"]]
             if fnd:
                 L += ["Findings: " + "; ".join(fnd) + ".", ""]
+        sf = os.path.join(a.entries, e, "supervisory.json")
+        if os.path.exists(sf):
+            sv = json.load(open(sf))
+            summ = json.load(open("leaderboard/stress_summary.json")) if os.path.exists("leaderboard/stress_summary.json") else {}
+            keys = ["sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw"]
+            L += ["**Supervisory stress scenarios** (fixed, not forecasts; `STRESS.md`): exposed share, the entry "
+                  "against the scripted baselines.", "",
+                  "| pack | agent | baseline | adverse | severely adverse | ML-KEM flaw |", "| --- | --- |" + " --- |" * 4]
+            for pk, rows in sv["packs"].items():
+                got = {r["scenario"]: r["exposed_share"] for r in rows}
+                L.append(f"| {pk} | **`{meta['label']}`** | " + " | ".join(f"{got[k]:.2f}" for k in keys) + " |")
+                for b in agents.BUILTIN:
+                    sp = summ.get(pk, {}).get("agent:" + b, {}).get("supervisory", {})
+                    if sp:
+                        L.append(f"| {pk} | `agent:{b}` | " + " | ".join(f"{sp[k]:.2f}" for k in keys) + " |")
+            inv = sum(r["invalid_actions"] for rows in sv["packs"].values() for r in rows)
+            calls = sum(r["calls"] for rows in sv["packs"].values() for r in rows)
+            L += ["", f"Decisions / invalid on these scenarios: {calls} / {inv}.", ""]
 L += ["## Submitting an agent", "",
       "Run `python -m palimpsest.evaluate agent --agent ... --pack <pack>` on each pack and send the three "
       "`report.json` files with the model name and version, the provider, the date and the prompt if it differs from "

@@ -1,6 +1,6 @@
 # Leaderboard: confidentiality track, AGENTS
 
-Palimpsest 0.6.1. Entries are decision makers (AI models or programs) that operate the archive through the agent interface (`palimpsest/agents.py`); schemes are ranked separately in RESULTS_CONF.md. The four `agent:` baselines are scripted and reproduce schemes exactly (shown in brackets; tests/test_agents.py), so an agent's place can be read against the scheme leaderboard too.
+Palimpsest 0.8.0. Entries are decision makers (AI models or programs) that operate the archive through the agent interface (`palimpsest/agents.py`); schemes are ranked separately in RESULTS_CONF.md. The four `agent:` baselines are scripted and reproduce schemes exactly (shown in brackets; tests/test_agents.py), so an agent's place can be read against the scheme leaderboard too.
 
 Ranking: owner availability first, then exposed share (mean, 95% bootstrap interval), then KEM operations. Entries whose intervals overlap are not distinguishable on this set.
 
@@ -37,7 +37,7 @@ Each entry was run on a subset of the development set (the first *n* scenarios o
 
 ### `agent:llm:qwen2.5-1.5b-instruct-q4_k_m`
 
-First AI model on this leaderboard, run by the maintainer on 2026-12-14 without any API: a small open-weight model on two CPU cores. It chose the hybrid KEM for new records in 95% of decisions (853 of 900), so it scores close to the `hybrid-from-start` baseline and is never distinguishable from it. Where it deviated it did so badly: it chose X25519 alone in 38 decisions, and ML-KEM-768 alone in 9; 4 of those 9 came in one ledger-jp scenario after an advisory had announced that ML-KEM-768 would break, with a rationale that cited the announced break year as the reason to choose it. These deviations are what raise its P(any exposure) above the baseline's. Its rationales often do not match its actions. Read it as a floor for small models, not as a result for LLMs in general.
+First AI model on this leaderboard, run by the maintainer on 2026-12-14 without any API: a small open-weight model on two CPU cores. It chose the hybrid KEM for new records in 95% of decisions (853 of 900), so it scores close to the `hybrid-from-start` baseline and is never distinguishable from it. Where it deviated it did so badly: it chose X25519 alone in 38 decisions, and ML-KEM-768 alone in 9; 4 of those 9 came in one ledger-jp scenario after an advisory had announced that ML-KEM-768 would break, with a rationale that cited the announced break year as the reason to choose it. These deviations are what raise its P(any exposure) above the baseline's. Its rationales often do not match its actions. Read it as a floor for small models, not as a result for LLMs in general. On the fixed supervisory stress scenarios (0.8.0) it matched the hybrid baseline where a quantum computer arrives, but in the ML-KEM-flaw scenario it exposed 10% (ledger-jp) and 19% (llm-ops) of records, where every scripted baseline exposed none: again from choosing ML-KEM-768 alone.
 
 | | |
 | --- | --- |
@@ -93,6 +93,28 @@ Findings: K2 (minor (within noise)): Harvested in transit before migrating; K3 (
 Decisions / invalid: 300 / 1; tokens: 179,822; agent time: 2121.4 s. vs `agent:legacy`: better (p = 0.031); vs `agent:hybrid-from-start`: tie (not distinguishable) (p = 0.25); vs `agent:react-on-warning`: tie (not distinguishable) (p = 0.22); vs `agent:follow-policy`: tie (not distinguishable) (p = 0.062).
 
 Findings: K2 (minor (within noise)): Harvested in transit before migrating; K3 (minor (within noise)): Backups stolen while records still had a breakable wrap; G1 (minor (within noise)): Invalid actions.
+
+**Supervisory stress scenarios** (fixed, not forecasts; `STRESS.md`): exposed share, the entry against the scripted baselines.
+
+| pack | agent | baseline | adverse | severely adverse | ML-KEM flaw |
+| --- | --- | --- | --- | --- | --- |
+| medical-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 1.00 | 0.00 |
+| medical-jp | `agent:legacy` | 1.00 | 1.00 | 1.00 | 0.00 |
+| medical-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 1.00 | 0.00 |
+| medical-jp | `agent:react-on-warning` | 0.77 | 0.39 | 1.00 | 0.00 |
+| medical-jp | `agent:follow-policy` | 0.19 | 0.19 | 1.00 | 0.00 |
+| ledger-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.07 | 0.73 | 0.10 |
+| ledger-jp | `agent:legacy` | 0.60 | 0.93 | 1.00 | 0.00 |
+| ledger-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.67 | 0.00 |
+| ledger-jp | `agent:react-on-warning` | 0.37 | 0.34 | 1.00 | 0.00 |
+| ledger-jp | `agent:follow-policy` | 0.00 | 0.15 | 1.00 | 0.00 |
+| llm-ops | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 0.60 | 0.19 |
+| llm-ops | `agent:legacy` | 0.47 | 0.80 | 1.00 | 0.00 |
+| llm-ops | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.53 | 0.00 |
+| llm-ops | `agent:react-on-warning` | 0.25 | 0.47 | 1.00 | 0.00 |
+| llm-ops | `agent:follow-policy` | 0.00 | 0.09 | 0.87 | 0.00 |
+
+Decisions / invalid on these scenarios: 360 / 0.
 
 ## Submitting an agent
 

@@ -170,6 +170,15 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
 * Still from the maintainer: pack sensitivity periods, the grid, the adversary rules. The integrity track still
   uses priors.
 
+## Follow-up in 0.8.0
+
+* The integrity track no longer needs break-year priors either (`STRESS_INTEGRITY.md`). The earlier conclusion
+  survives the change of design: schemes that bind renewal to time never accept a forgery. What the stress sets
+  add is the cost side made explicit: without warning, those schemes lose verifiability of the records signed
+  with the broken algorithm.
+* Remaining maintainer choices: the grids, the adversaries, the packs' domain numbers, the verifier knowing the
+  true break year in the integrity stress sets (the older sets vary that).
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.
