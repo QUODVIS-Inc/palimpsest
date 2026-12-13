@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+* Scheme `c3_xwing` renamed `c3_xwing_combiner`: it uses the X-Wing combiner and ciphertext layout but not the draft's key generation, so it is not interoperable X-Wing. Results unchanged apart from the name.
+* README: a research-preview notice at the top (not for procurement, compliance or clinical decisions); the `healthcare` tag is removed, the medical pack being one example scenario.
+
 ## 0.4.0
 * **Confidentiality track** (`palimpsest/conf.py`): harvest now, decrypt later. Data keys wrapped with X25519, ML-KEM-768 (FIPS 203, PQClean via `pqcrypto`) or X-Wing (X25519 + ML-KEM-768, combiner and ciphertext layout of draft-connolly-cfrg-xwing-kem-11); records encrypted with AES-256-GCM. The adversary records transfers and steals backups, and decrypts for real once a KEM breaks. Six reference schemes (`c0` to `c5`), metrics exposed share by channel, owner availability, wrap bytes and KEM operations. Development sets of 60 scenarios and six named scenarios per pack; `RESULTS_CONF.md` via `palimpsest/report_conf.py`.
 * **Scenario packs** (`palimpsest/packs.py`): `medical-jp`, `ledger-jp`, `llm-ops`, with retention periods and their legal sources where they exist and sensitivity periods marked as assumptions. Used by the confidentiality track; the integrity track does not read packs yet.
