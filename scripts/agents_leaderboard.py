@@ -90,6 +90,53 @@ if entries:
             inv = sum(r["invalid_actions"] for rows in sv["packs"].values() for r in rows)
             calls = sum(r["calls"] for rows in sv["packs"].values() for r in rows)
             L += ["", f"Decisions / invalid on these scenarios: {calls} / {inv}.", ""]
+# Cross-model comparison on the supervisory scenarios: the one set every listed entry has run.
+have_sup = [e for e in entries if os.path.exists(os.path.join(a.entries, e, "supervisory.json"))]
+if len(have_sup) > 1:
+    keys = list(stress.SUP_KEYS)
+    L += ["## Models compared on the supervisory scenarios", "",
+          "The supervisory scenarios (fixed, named, not forecasts; `STRESS.md`) are the one set every listed "
+          "entry has run, so this is the comparable table. Exposed share, lower is better; the scripted "
+          "baselines are shown for reference. Each entry decides 30 times per scenario, 4 scenarios per pack, "
+          "3 packs: 360 decisions.", "",
+          "| entry | size | invalid actions | " + " | ".join(k[4:] for k in keys) + " | mean |",
+          "|" + " --- |" * (len(keys) + 4)]
+    rows = []
+    for e in have_sup:
+        meta = json.load(open(os.path.join(a.entries, e, "entry.json")))
+        sv = json.load(open(os.path.join(a.entries, e, "supervisory.json")))
+        got, inval, calls = {k: [] for k in keys}, 0, 0
+        for pk, rs in sv["packs"].items():
+            for r in rs:
+                got.setdefault(r["scenario"], []).append(r["exposed_share"])
+                inval += r["invalid_actions"]
+                calls += r["calls"]
+        means = {k: sum(got[k]) / len(got[k]) for k in keys if got.get(k)}
+        rows.append((sum(means.values()) / len(means), meta["label"], meta["details"].get("parameters", "?"),
+                     f"{inval} / {calls}", means))
+    for summ in summaries.values():
+        for b in agents.BUILTIN:
+            sp = summ.get("agent:" + b, {}).get("supervisory", {})
+            break
+        break
+    base = {}
+    for b in agents.BUILTIN:
+        per = []
+        for pk, summ in summaries.items():
+            sp = summ.get("agent:" + b, {}).get("supervisory", {})
+            if sp:
+                per.append({k: sp[k] for k in keys if k in sp})
+        if per:
+            base[b] = {k: sum(d[k] for d in per) / len(per) for k in keys}
+    for b, means in base.items():
+        rows.append((sum(means.values()) / len(means), f"agent:{b} (scripted baseline)", "-", "0 / 360", means))
+    for _, label, size, inval, means in sorted(rows):
+        L.append(f"| `{label}` | {size} | {inval} | " + " | ".join(f"{means.get(k, float('nan')):.2f}" for k in keys)
+                 + f" | {sum(means.values()) / len(means):.2f} |")
+    L += ["", "An entry that cannot keep to the action schema scores badly for a reason that has nothing to do "
+          "with its judgement: invalid actions are replaced by 'keep the previous choice, re-wrap nothing', "
+          "which is the legacy behaviour. Read the invalid-action column before the scores.", ""]
+
 L += ["## Submitting an agent", "",
       "Run `python -m palimpsest.evaluate agent --agent ... --pack <pack>` on each pack and send the three "
       "`report.json` files with the model name and version, the provider, the date and the prompt if it differs from "

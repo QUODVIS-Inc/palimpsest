@@ -1,0 +1,99 @@
+{
+ "provenance_version": "1",
+ "palimpsest": "1.0.0",
+ "recorded_utc": "2026-12-14T11:30:33Z",
+ "git": {
+  "commit": "ec0c97f791510c65eab1cfec31b4266f4cd5fda1",
+  "describe": "v1.0.0-1-gec0c97f",
+  "dirty": true
+ },
+ "python": "3.13.18",
+ "platform": {
+  "system": "Linux",
+  "machine": "x86_64",
+  "processor_count": 2
+ },
+ "packages": {
+  "cryptography": "50.0.1",
+  "pqcrypto": "1.0.0",
+  "kyber-py": "1.2.0",
+  "asn1crypto": "1.5.1",
+  "pytest": "9.1.1"
+ },
+ "crypto_backends": {
+  "ml-kem-768 available": [
+   "pqclean",
+   "openssl",
+   "kyberpy"
+  ],
+  "ml-dsa-65 available": [
+   "pqclean",
+   "openssl"
+  ],
+  "ml-kem-768 selected": "pqclean",
+  "ml-dsa-65 selected": "pqclean"
+ },
+ "models": {
+  "qwen2.5-1.5b-instruct-q4_k_m": {
+   "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF, file qwen2.5-1.5b-instruct-q4_k_m.gguf (Apache-2.0)",
+   "model revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+   "file sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+   "adapter": "built-in LLMAgent (temperature 0, no history), agent API 1, prompt version 2"
+  }
+ },
+ "artefacts": {
+  "STRESS.md": {
+   "sha256": "6ed0b06b9013c1ab7e198437a6a5b80d8a280b0b257ede793ec98cd56316a8ce",
+   "bytes": 21375,
+   "command": "python -m palimpsest.stress --schemes all+agents"
+  },
+  "STRESS_INTEGRITY.md": {
+   "sha256": "fa1d6bf1d7b5c963244209d76464686c77c5e9b3f8b7146598885949f9bdb27b",
+   "bytes": 5228,
+   "command": "python -m palimpsest.stress_integrity"
+  },
+  "STRESS_PROTOCOL.md": {
+   "sha256": "a34674da15070330c40248e6be5f6627a42fce0e7392c5b675a4a6950c6d7390",
+   "bytes": 8357,
+   "command": "python -m palimpsest.protocol"
+  },
+  "IMPLEMENTATIONS.md": {
+   "sha256": "08057808cf6ddbac464b10dfbfc06e9320c9f00599f27abfd8f80a254de0f5d6",
+   "bytes": 8507,
+   "command": "python -m palimpsest.implcheck"
+  },
+  "ESTIMATES.md": {
+   "sha256": "a23519f33ad8a424c38d1352fcdf538c46518e33e798630b9695d9e90833d220",
+   "bytes": 5387,
+   "command": "python -m palimpsest.estimates"
+  },
+  "WORST_CASE.md": {
+   "sha256": "f9964702d8b2ee720d542324f69e8b9411a30675d61d92980460e3900be33d67",
+   "bytes": 6548,
+   "command": "python scripts/worst_case.py"
+  },
+  "LEADERBOARD_AGENTS.md": {
+   "sha256": "4408b7b1306b4ec9876d8a4816d485644be58e3c40fea714447380d4d2d84b1a",
+   "bytes": 10150,
+   "command": "python scripts/agents_leaderboard.py"
+  },
+  "leaderboard/stress_summary.json": {
+   "sha256": "ee1705dd94ae2dcdbcc90c7df6543e94aadfeab3f476cb7e6b571d47cf087535",
+   "bytes": 125176,
+   "command": "copied from results/ by scripts/reproduce.sh"
+  },
+  "leaderboard/stress_integrity_summary.json": {
+   "sha256": "4ddde0eb94044e8a65bf21ac8dc19252000fc11e6aaf021a497bc0077ec700d0",
+   "bytes": 11961,
+   "command": "copied from results/ by scripts/reproduce.sh"
+  },
+  "leaderboard/protocol_summary.json": {
+   "sha256": "1782247141fb5f55ad0dab20f7d79b968463045075ee3bbd8318730ee6aad0f0",
+   "bytes": 12443,
+   "command": "copied from results/ by scripts/reproduce.sh"
+  }
+ },
+ "missing_artefacts": [],
+ "determinism": {}
+}

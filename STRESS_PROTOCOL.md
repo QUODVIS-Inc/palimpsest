@@ -18,7 +18,7 @@ Every combination of loss (0.0, 0.001, 0.003, 0.01, 0.03, 0.05, 0.1, 0.2), round
 | `ml-kem-768` (KEM) | 1,184 B | 1,088 B |
 | `x-wing-combiner` (KEM) | 1,216 B | 1,120 B |
 | `x-wing` (KEM) | 1,216 B | 1,120 B |
-| `ecdsa-p256` (signature) | 91 B | 70 B |
+| `ecdsa-p256` (signature) | 91 B | 72 B |
 | `ml-dsa-65` (signature) | 1,952 B | 3,309 B |
 | `slh-dsa-sha2-128f` (signature) | 32 B | 17,088 B |
 
@@ -26,73 +26,73 @@ Every combination of loss (0.0, 0.001, 0.003, 0.01, 0.03, 0.05, 0.1, 0.2), round
 
 | config | loss tolerance (first try) | loss tolerance (at all) | first try (mean) | handshake | packets | extra round trips | median ms (clean / mean) | legacy peer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `classical` | 0.3% | 20% | 0.82 | 2,406 B | 6 | 0 | 130 / 274 | unaffected |
-| `full-pq-cached-cert` | 0.3% | 20% | 0.79 | 3,386 B | 7 | 0 | 130 / 304 | fails |
-| `hybrid-kem` | 0.3% | 20% | 0.77 | 4,678 B | 10 | 0 | 130 / 347 | fails |
-| `hybrid-kem-fallback` | 0.3% | 20% | 0.77 | 4,678 B | 10 | 0 | 130 / 347 | downgrades 100% |
-| `pq-kem-only` | 0.3% | 20% | 0.76 | 4,614 B | 10 | 0 | 130 / 363 | fails |
-| `full-pq` | 0.1% | 10% | 0.59 | 18,117 B | 35 | 3 | 274 / 1154 | fails |
-| `full-pq-slh-dsa` | 0.0% | 3% | 0.48 | 43,755 B | 83 | 7 | 477 / 2308 | fails |
+| `classical` | 0.3% | 20% | 0.82 | 2,412 B | 6 | 0 | 130 / 274 | unaffected |
+| `full-pq-cached-cert` | 0.3% | 20% | 0.79 | 3,386 B | 7 | 0 | 130 / 274 | fails |
+| `hybrid-kem` | 0.3% | 10% | 0.77 | 4,684 B | 10 | 0 | 130 / 361 | fails |
+| `pq-kem-only` | 0.3% | 20% | 0.77 | 4,620 B | 10 | 0 | 130 / 347 | fails |
+| `hybrid-kem-fallback` | 0.3% | 20% | 0.77 | 4,684 B | 10 | 0 | 130 / 376 | downgrades 100% |
+| `full-pq` | 0.1% | 10% | 0.59 | 18,117 B | 35 | 3 | 274 / 1141 | fails |
+| `full-pq-slh-dsa` | 0.0% | 5% | 0.48 | 43,755 B | 83 | 7 | 477 / 2322 | fails |
 
 **Handshakes that need no retransmission, by loss** (peer supports post-quantum; mean over round-trip times and MTUs). Retransmission hides most loss from the success rate and charges it as a second of delay instead, so this is where a larger handshake is paid for:
 
 | config | 0% | 0.1% | 0.3% | 1% | 3% | 5% | 10% | 20% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `classical` | 1.00 | 0.99 | 0.98 | 0.95 | 0.87 | 0.79 | 0.62 | 0.36 |
-| `full-pq-cached-cert` | 1.00 | 1.00 | 0.99 | 0.94 | 0.84 | 0.74 | 0.55 | 0.28 |
-| `hybrid-kem` | 1.00 | 0.99 | 0.98 | 0.94 | 0.81 | 0.70 | 0.50 | 0.22 |
-| `hybrid-kem-fallback` | 1.00 | 0.99 | 0.98 | 0.94 | 0.80 | 0.71 | 0.49 | 0.23 |
-| `pq-kem-only` | 1.00 | 0.99 | 0.98 | 0.93 | 0.81 | 0.69 | 0.48 | 0.23 |
-| `full-pq` | 1.00 | 0.98 | 0.94 | 0.81 | 0.51 | 0.34 | 0.14 | 0.02 |
-| `full-pq-slh-dsa` | 1.00 | 0.95 | 0.86 | 0.61 | 0.26 | 0.13 | 0.02 | 0.00 |
+| `classical` | 1.00 | 1.00 | 0.98 | 0.96 | 0.88 | 0.79 | 0.63 | 0.35 |
+| `full-pq-cached-cert` | 1.00 | 0.99 | 0.99 | 0.95 | 0.83 | 0.74 | 0.56 | 0.30 |
+| `hybrid-kem` | 1.00 | 0.99 | 0.98 | 0.93 | 0.81 | 0.69 | 0.51 | 0.24 |
+| `pq-kem-only` | 1.00 | 0.99 | 0.98 | 0.94 | 0.81 | 0.71 | 0.49 | 0.22 |
+| `hybrid-kem-fallback` | 1.00 | 0.99 | 0.98 | 0.93 | 0.81 | 0.70 | 0.48 | 0.23 |
+| `full-pq` | 1.00 | 0.97 | 0.94 | 0.80 | 0.52 | 0.35 | 0.12 | 0.02 |
+| `full-pq-slh-dsa` | 1.00 | 0.95 | 0.86 | 0.61 | 0.25 | 0.11 | 0.01 | 0.00 |
 
 **Success rate (completed at all, within 10 s) by loss:**
 
 | config | 0% | 0.1% | 0.3% | 1% | 3% | 5% | 10% | 20% |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `classical` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 |
-| `full-pq-cached-cert` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.98 |
-| `hybrid-kem` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 |
-| `hybrid-kem-fallback` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 |
+| `full-pq-cached-cert` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 |
+| `hybrid-kem` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.98 |
 | `pq-kem-only` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.98 |
-| `full-pq` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 | 0.87 |
-| `full-pq-slh-dsa` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 | 0.89 | 0.52 |
+| `hybrid-kem-fallback` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.98 |
+| `full-pq` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 | 0.88 |
+| `full-pq-slh-dsa` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.99 | 0.89 | 0.51 |
 
 **No retransmission needed, by MTU** (peer supports post-quantum; a smaller MTU means more packets for the same handshake):
 
 | config | 1500 B | 1280 B | 576 B |
 | --- | --- | --- | --- |
 | `classical` | 0.84 | 0.84 | 0.79 |
-| `full-pq-cached-cert` | 0.81 | 0.81 | 0.76 |
-| `hybrid-kem` | 0.81 | 0.79 | 0.71 |
-| `hybrid-kem-fallback` | 0.81 | 0.78 | 0.70 |
-| `pq-kem-only` | 0.81 | 0.78 | 0.70 |
-| `full-pq` | 0.64 | 0.63 | 0.51 |
-| `full-pq-slh-dsa` | 0.53 | 0.51 | 0.40 |
+| `full-pq-cached-cert` | 0.80 | 0.81 | 0.77 |
+| `hybrid-kem` | 0.82 | 0.78 | 0.71 |
+| `pq-kem-only` | 0.81 | 0.78 | 0.71 |
+| `hybrid-kem-fallback` | 0.81 | 0.79 | 0.70 |
+| `full-pq` | 0.64 | 0.62 | 0.51 |
+| `full-pq-slh-dsa` | 0.52 | 0.50 | 0.40 |
 
 **What decides the outcome** (share of the variance of the first-try rate explained by each factor alone):
 
 | config | loss | rtt_ms | mtu | peer_pq |
 | --- | --- | --- | --- | --- |
-| `classical` | 97% | 0% | 1% | 0% |
-| `full-pq-cached-cert` | 8% | 0% | 0% | 84% |
-| `hybrid-kem` | 9% | 0% | 0% | 80% |
-| `hybrid-kem-fallback` | 93% | 0% | 2% | 1% |
+| `classical` | 96% | 0% | 1% | 0% |
+| `full-pq-cached-cert` | 8% | 0% | 0% | 85% |
+| `hybrid-kem` | 9% | 0% | 0% | 81% |
 | `pq-kem-only` | 9% | 0% | 0% | 80% |
-| `full-pq` | 21% | 0% | 1% | 55% |
-| `full-pq-slh-dsa` | 28% | 0% | 1% | 41% |
+| `hybrid-kem-fallback` | 93% | 0% | 2% | 1% |
+| `full-pq` | 22% | 0% | 1% | 55% |
+| `full-pq-slh-dsa` | 29% | 0% | 0% | 40% |
 
 **Supervisory scenarios** (fixed, not forecasts): share needing no retransmission, median ms.
 
 | config | clean-datacentre | mobile | constrained-link | legacy-peer |
 | --- | --- | --- | --- | --- |
-| `classical` | 1.00, 15 ms | 0.90, 300 ms | 0.72, 75 ms | 0.97, 75 ms |
-| `full-pq-cached-cert` | 1.00, 15 ms | 0.88, 300 ms | 0.62, 75 ms | 0.00 |
-| `hybrid-kem` | 1.00, 15 ms | 0.85, 300 ms | 0.61, 75 ms | 0.00 |
-| `hybrid-kem-fallback` | 1.00, 15 ms | 0.88, 300 ms | 0.58, 75 ms | 0.95, 75 ms, downgraded |
-| `pq-kem-only` | 1.00, 15 ms | 0.85, 300 ms | 0.60, 75 ms | 0.00 |
-| `full-pq` | 1.00, 25 ms | 0.54, 500 ms | 0.17, 1275 ms | 0.00 |
-| `full-pq-slh-dsa` | 1.00, 35 ms | 0.37, 1800 ms | 0.02, 4575 ms | 0.00 |
+| `classical` | 1.00, 15 ms | 0.88, 300 ms | 0.73, 75 ms | 0.95, 75 ms |
+| `full-pq-cached-cert` | 1.00, 15 ms | 0.84, 300 ms | 0.68, 75 ms | 0.00 |
+| `hybrid-kem` | 1.00, 15 ms | 0.89, 300 ms | 0.59, 75 ms | 0.00 |
+| `pq-kem-only` | 1.00, 15 ms | 0.86, 300 ms | 0.62, 75 ms | 0.00 |
+| `hybrid-kem-fallback` | 1.00, 15 ms | 0.85, 300 ms | 0.60, 75 ms | 0.98, 75 ms, downgraded |
+| `full-pq` | 1.00, 25 ms | 0.60, 500 ms | 0.14, 1275 ms | 0.00 |
+| `full-pq-slh-dsa` | 1.00, 35 ms | 0.33, 1800 ms | 0.01, 4600 ms | 0.00 |
 
 ## Configs
 

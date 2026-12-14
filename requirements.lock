@@ -1,0 +1,7 @@
+asn1crypto==1.5.1
+cffconvert==2.0.0
+cryptography==50.0.1
+kyber-py==1.2.0
+pqcrypto==1.0.0
+pytest==9.1.1
+PyYAML==6.0.3

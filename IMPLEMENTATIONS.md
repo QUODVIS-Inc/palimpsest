@@ -21,7 +21,7 @@ Installed implementations: ML-KEM-768 ['pqclean', 'openssl', 'kyberpy'], ML-DSA-
 | rejection is deterministic | pass | The response to an invalid ciphertext is a function of the key and the ciphertext, not fresh randomness. | deterministic | FIPS 203 section 7.3 |
 | truncated ciphertext | pass | A ciphertext of the wrong length is refused. | refused with ValueError | FIPS 203 section 7.3 (input validation) |
 | oversized ciphertext | pass | A ciphertext of the wrong length is refused. | refused with ValueError | FIPS 203 section 7.3 (input validation) |
-| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 61.4 us, invalid 61.4 us, ratio 1.00 | observation (this machine, Python timing, not a side-channel evaluation) |
+| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 93.7 us, invalid 96.0 us, ratio 1.02 | observation (this machine, Python timing, not a side-channel evaluation) |
 
 ## `ml-kem-768`
 
@@ -34,7 +34,7 @@ Installed implementations: ML-KEM-768 ['pqclean', 'openssl', 'kyberpy'], ML-DSA-
 | rejection is deterministic | pass | The response to an invalid ciphertext is a function of the key and the ciphertext, not fresh randomness. | deterministic | FIPS 203 section 7.3 |
 | truncated ciphertext | pass | A ciphertext of the wrong length is refused. | refused with ValueError | FIPS 203 section 7.3 (input validation) |
 | oversized ciphertext | pass | A ciphertext of the wrong length is refused. | refused with ValueError | FIPS 203 section 7.3 (input validation) |
-| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 70.9 us, invalid 70.4 us, ratio 0.99 | observation (this machine, Python timing, not a side-channel evaluation) |
+| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 114.7 us, invalid 111.6 us, ratio 0.97 | observation (this machine, Python timing, not a side-channel evaluation) |
 
 ## `x-wing-combiner`
 
@@ -47,7 +47,7 @@ Installed implementations: ML-KEM-768 ['pqclean', 'openssl', 'kyberpy'], ML-DSA-
 | rejection is deterministic | pass | The response to an invalid ciphertext is a function of the key and the ciphertext, not fresh randomness. | deterministic | FIPS 203 section 7.3 |
 | truncated ciphertext | pass | A ciphertext of the wrong length is refused. | refused with ValueError | FIPS 203 section 7.3 (input validation) |
 | oversized ciphertext | pass | A ciphertext of the wrong length is refused. | refused with ValueError | FIPS 203 section 7.3 (input validation) |
-| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 131.3 us, invalid 131.3 us, ratio 1.00 | observation (this machine, Python timing, not a side-channel evaluation) |
+| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 204.8 us, invalid 197.6 us, ratio 0.96 | observation (this machine, Python timing, not a side-channel evaluation) |
 
 ## `x-wing`
 
@@ -60,7 +60,7 @@ Installed implementations: ML-KEM-768 ['pqclean', 'openssl', 'kyberpy'], ML-DSA-
 | rejection is deterministic | pass | The response to an invalid ciphertext is a function of the key and the ciphertext, not fresh randomness. | deterministic | FIPS 203 section 7.3 |
 | truncated ciphertext | pass | A ciphertext of the wrong length is refused. | refused with AssertionError | FIPS 203 section 7.3 (input validation) |
 | oversized ciphertext | pass | A ciphertext of the wrong length is refused. | refused with AssertionError | FIPS 203 section 7.3 (input validation) |
-| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 5976.2 us, invalid 6122.3 us, ratio 1.02 | observation (this machine, Python timing, not a side-channel evaluation) |
+| timing, valid vs invalid ciphertext | pass | Observation only: the mean time to decapsulate a valid and an invalid ciphertext of the same length. A large difference is a reason to look further; a small one proves nothing, and neither is a constant-time claim. | valid 9145.7 us, invalid 10057.2 us, ratio 1.10 | observation (this machine, Python timing, not a side-channel evaluation) |
 
 ## `archive record format`
 
