@@ -26,7 +26,7 @@ from .algs import ECDSA, MLDSA
 from .model import H1, Scenario
 from .runner import run_cell
 from .schemes import SCHEMES
-from .stress import factor_importance
+from .core import factor_importance, threshold
 
 STRESS_VERSION = "1"
 YEAR0 = 2026
@@ -128,13 +128,7 @@ def summarize(run_data):
         r = {"safe_from": {}, "forgery_rate": {}, "kept_mean": {}, "kept_worst": {}, "curve_forgery": {}}
         for fam in FAMILIES:
             r["curve_forgery"][fam] = {z: sum(fa[s][(fam, z)]) / len(fa[s][(fam, z)]) for z in Z_GRID}
-            safe = None
-            for z in reversed(Z_GRID):
-                if max(fa[s][(fam, z)]) == 0:
-                    safe = z
-                else:
-                    break
-            r["safe_from"][fam] = safe
+            r["safe_from"][fam] = threshold({z: max(fa[s][(fam, z)]) for z in Z_GRID}, Z_GRID)
             allfa = [v for z in Z_GRID for v in fa[s][(fam, z)]]
             allk = [v for z in Z_GRID for v in kept[s][(fam, z)]]
             r["forgery_rate"][fam] = sum(allfa) / len(allfa)

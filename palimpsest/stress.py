@@ -29,7 +29,8 @@ import multiprocessing as mp
 import os
 from collections import defaultdict
 
-from . import __version__
+from . import __version__, core
+from .core import factor_importance
 from .conf import CONF_SCHEMES, HALF_LIVES, MLKEM, X25519, X_GRID, ConfScenario, run_one
 from .packs import PACKS
 
@@ -150,33 +151,12 @@ def _parse(name):
 
 
 def _safe(worst_by_z):
-    safe = None
-    for z in reversed(Z_GRID):
-        if worst_by_z[z] == 0:
-            safe = z
-        else:
-            break
-    return safe                                   # None: exposes something even for a break in 2056
+    """Earliest break year from which nothing is exposed in any condition (core.threshold on the year axis)."""
+    return core.threshold(worst_by_z, Z_GRID)
 
 
 def _xget(d, x):
     return d[x] if x in d else d[str(x)]          # JSON turns the keys into strings
-
-
-def factor_importance(rows, factors, key="y"):
-    """Share of the variance of `key` explained by each factor alone (main effect; on a full factorial grid this is
-    the first-order Sobol index). Rows are dicts. Returns {factor: share}; all zero if nothing varies."""
-    ys = [r[key] for r in rows]
-    mean = sum(ys) / len(ys)
-    tot = sum((y - mean) ** 2 for y in ys) / len(ys)
-    out = {}
-    for f in factors:
-        groups = defaultdict(list)
-        for r in rows:
-            groups[r[f]].append(r[key])
-        between = sum(len(g) * (sum(g) / len(g) - mean) ** 2 for g in groups.values()) / len(ys)
-        out[f] = between / tot if tot > 0 else 0.0
-    return out
 
 
 def summarize(run_data):
@@ -201,7 +181,7 @@ def summarize(run_data):
         r = {"curve": {}, "worst": {}, "safe_from": {}, "grid_mean": {}, "safe_from_by_adversary": {}}
         for fam in FAMILIES:
             F = [q for q in R if q["family"] == fam]
-            r["curve"][fam] = {z: _mean([q["y"] for q in F if q["z"] == z]) for z in Z_GRID}
+            r["curve"][fam] = {z: core.mean([q["y"] for q in F if q["z"] == z]) for z in Z_GRID}
             r["worst"][fam] = {z: max(q["y"] for q in F if q["z"] == z) for z in Z_GRID}
             r["safe_from"][fam] = _safe(r["worst"][fam])
             r["grid_mean"][fam] = sum(r["curve"][fam].values()) / len(Z_GRID)
@@ -214,9 +194,9 @@ def summarize(run_data):
                 Fq = [q for q in R if q["family"] == "crqc"]
                 r["by_sensitivity"][x] = {
                     "safe_from_quantum": _safe({z: max(_xget(q["x"], x) for q in Fq if q["z"] == z) for z in Z_GRID}),
-                    "grid_mean_all": _mean([_xget(q["x"], x) for q in R])}
+                    "grid_mean_all": core.mean([_xget(q["x"], x) for q in R])}
         if all(q["harm"] for q in R):
-            r["harm_grid_mean"] = {h: _mean([_xget(q["harm"], h) for q in R]) for h in HALF_LIVES}
+            r["harm_grid_mean"] = {h: core.mean([_xget(q["harm"], h) for q in R]) for h in HALF_LIVES}
         r["factor_importance"] = factor_importance(R, FACTORS)
         r["time_to_crypto_swap"] = {}
         for fam in FAMILIES:
@@ -235,8 +215,6 @@ def summarize(run_data):
     return out
 
 
-def _mean(v):
-    return sum(v) / len(v)
 
 
 def year(z):

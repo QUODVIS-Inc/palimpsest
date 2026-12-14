@@ -21,44 +21,10 @@ import os
 import random
 from collections import defaultdict
 
-from . import __version__
+from . import __version__, core
+from .core import boot, fmt, paired_p, wilson
 
 REPORT_VERSION = "1"
-
-
-# ------------------------------------------------------------------ statistics
-def wilson(k, n, z=1.96):
-    if n == 0:
-        return (0.0, 0.0, 0.0)
-    p = k / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (p, max(0.0, c - h), min(1.0, c + h))
-
-
-def boot(xs, B=2000, seed=0):
-    if not xs:
-        return (0.0, 0.0, 0.0)
-    rng = random.Random(seed)
-    n = len(xs)
-    ms = sorted(sum(xs[rng.randrange(n)] for _ in range(n)) / n for _ in range(B))
-    return (sum(xs) / n, ms[int(0.025 * B)], ms[int(0.975 * B) - 1])
-
-
-def paired_p(a, b):
-    """Two-sided exact sign test on paired values (no SciPy needed). Returns (n_differing, p)."""
-    d = [x - y for x, y in zip(a, b) if x != y]
-    n = len(d)
-    if n == 0:
-        return 0, 1.0
-    k = sum(1 for v in d if v > 0)
-    tail = sum(math.comb(n, i) for i in range(0, min(k, n - k) + 1)) / 2 ** n
-    return n, min(1.0, 2 * tail)
-
-
-def fmt(ci, p=2):
-    return f"{ci[0]:.{p}f} [{ci[1]:.{p}f}, {ci[2]:.{p}f}]"
 
 
 # ------------------------------------------------------------------ integrity track
@@ -298,47 +264,22 @@ def write(out, meta, card):
     os.makedirs(out, exist_ok=True)
     json.dump({"report_version": REPORT_VERSION, "meta": meta, **card}, open(os.path.join(out, "report.json"), "w"),
               indent=1, default=str)
-    L = [f"# Palimpsest report: `{meta['submission']}`", "",
-         f"* Submission type: **{meta['kind']}** ({'leaderboard: ' + meta['leaderboard']})",
-         f"* Track: {meta['track']}" + (f", pack `{meta['pack']}`" if meta.get("pack") else "") + f"; set: {meta['set']}; "
-         f"{card['n_scenarios']} scenarios",
-         f"* Palimpsest {meta['version']}, report format {REPORT_VERSION}; implementations {meta['implementations']}"
-         + (f"; agent API {meta['agent_api_version']}" if meta.get("agent_api_version") else "")
-         + (f", LLM prompt version {meta['prompt_version']}" if meta.get("prompt_version") else ""), "",
-         "## Scores", "", "| metric | value |", "| --- | --- |"]
-    L += [f"| {a} | {b} |" for a, b in card["headline"]]
-    pl = card["placement"]
-    L += ["", f"## Placement: {pl['rank']} of {pl['of']} (with the reference entries)", "",
-          "| " + " | ".join(pl["columns"]) + " |", "|" + " --- |" * len(pl["columns"])]
-    L += ["| " + " | ".join((f"**{r[0]}**" if r[0] == meta["submission_name"] else r[0],) + tuple(r[1:])) + " |"
-          for r in pl["table"]]
-    L += ["", "Paired comparison with each reference (exact sign test over scenarios):", ""]
-    for c in card["comparisons"]:
-        tests = "; ".join(f"{k}: differ in {v['differ']}, p = {v['p']:.3g}" for k, v in c.items() if isinstance(v, dict))
-        L.append(f"* vs `{c['reference']}`: **{c['verdict']}** ({tests})")
+    sections = []
     if card.get("stress"):
         st = card["stress"]
-        L += ["", f"## Stress test: every break year, no prior ({st['n_scenarios']} scenarios, stress sets "
-              f"{st['stress_version']}; see STRESS.md)", "",
-              "| " + " | ".join(st["columns"]) + " |", "|" + " --- |" * len(st["columns"])]
-        L += ["| " + " | ".join((f"**{r[0]}**" if r[0] == meta["submission_name"] else r[0],) + tuple(r[1:])) + " |"
-              for r in st["rows"]]
+        sections.append({"title": f"Stress test: every break year, no prior ({st['n_scenarios']} scenarios, stress "
+                                  f"sets {st['stress_version']}; see STRESS.md)",
+                         "columns": st["columns"], "rows": st["rows"]})
     if card.get("worst_case"):
         w = card["worst_case"]
-        L += ["", f"## Worst case found beyond the grid ({w['result']['evaluations']} evaluations, seed "
-              f"{w['result']['seed']})", "",
-              ("No condition was found in which the entry does worse than the best reference. "
-               if w["result"]["regret"] <= 0 else f"Regret {w['result']['regret']:.2f}: ") + w["description"] + "."]
-    L += ["", "## Diagnosis and suggestions", ""]
-    if not card["diagnosis"]:
-        L.append("No weakness found beyond what the reference entries share.")
-    for sev, code, title, evid, fix in card["diagnosis"]:
-        L += [f"### [{sev}] {code}: {title}", "", f"* Evidence: {evid}", f"* Suggestion: {fix}", ""]
-    L += ["## Evidence (scenarios behind the numbers)", ""]
-    for k, rows in card["evidence"].items():
-        L.append(f"**{k.replace('_', ' ')}**: {len(rows)} shown")
-        L += [f"* `{json.dumps(r, default=str)}`" for r in rows] + [""]
-    L += ["## Limits of this evaluation", ""] + [f"* {x}" for x in card["limits"]] + [""]
+        sections.append({"title": f"Worst case found beyond the grid ({w['result']['evaluations']} evaluations, "
+                                  f"seed {w['result']['seed']})",
+                         "text": ("No condition was found in which the entry does worse than the best reference. "
+                                  if w["result"]["regret"] <= 0 else f"Regret {w['result']['regret']:.2f}: ")
+                                 + w["description"] + "."})
+    card = dict(card, sections=sections,
+                evidence={k: [json.dumps(r, default=str) for r in rows] for k, rows in card["evidence"].items()})
+    L = core.write_card(meta, card, REPORT_VERSION)
     open(os.path.join(out, "REPORT.md"), "w").write("\n".join(L))
     return os.path.join(out, "REPORT.md")
 

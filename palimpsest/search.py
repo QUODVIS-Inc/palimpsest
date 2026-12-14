@@ -14,6 +14,7 @@ import json
 import math
 import random
 
+from . import core
 from .algs import ECDSA, MLDSA
 from .conf import CONF_SCHEMES, MLKEM, X25519, ConfScenario, run_one
 from .model import H1, Scenario
@@ -130,7 +131,6 @@ def _int_eval(entry, refs, p, i, n=60, k=3):
 
 # ---------------------------------------------------------------- search
 def search(track, entry, pack=None, budget=150, seed=0, refs=None):
-    rng = random.Random(seed)
     if track == "confidentiality":
         refs = [r for r in (refs or CONF_REFS) if r != entry]
         sample, neigh = _conf_sample, _conf_neighbour
@@ -139,21 +139,8 @@ def search(track, entry, pack=None, budget=150, seed=0, refs=None):
         refs = [r for r in (refs or INT_REFS) if r != entry]
         sample, neigh = _int_sample, _int_neighbour
         ev = lambda p, i: _int_eval(entry, refs, p, i)
-    n_random = max(1, int(budget * 0.6))
-    best = None
-    tried = 0
-    for i in range(n_random):
-        r = ev(sample(rng), i)
-        tried += 1
-        if best is None or r["regret"] > best["regret"]:
-            best = r
-    for i in range(n_random, budget):                # hill climbing from the worst condition found
-        r = ev(neigh(best["params"], rng), i)
-        tried += 1
-        if r["regret"] > best["regret"]:
-            best = r
-    best.update({"track": track, "entry_name": entry, "pack": pack,
-                 "evaluations": tried, "seed": seed, "references": refs})
+    best = core.optimize(sample, neigh, ev, budget=budget, seed=seed)
+    best.update({"track": track, "entry_name": entry, "pack": pack, "references": refs})
     return best
 
 
