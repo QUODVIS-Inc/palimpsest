@@ -1,0 +1,4339 @@
+[
+{
+"scenario": "c-ledger-jp-2026-000",
+"kem_breaks": {
+"x25519": 17,
+"ml-kem-768": null
+},
+"advisory_lead": -2,
+"exposed_share": 0.36,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect new records."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-001",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 32
+},
+"advisory_lead": 12,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"new_records_kem": "x-wing-combiner",
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-002",
+"kem_breaks": {
+"x25519": 9,
+"ml-kem-768": 23
+},
+"advisory_lead": 2,
+"exposed_share": 1.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519",
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519",
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-003",
+"kem_breaks": {
+"x25519": 9,
+"ml-kem-768": null
+},
+"advisory_lead": -4,
+"exposed_share": 0.5266666666666666,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-004",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 37
+},
+"advisory_lead": 2,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect new records."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-005",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 40
+},
+"advisory_lead": 8,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect new records."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect new records."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-006",
+"kem_breaks": {
+"x25519": 7,
+"ml-kem-768": 16
+},
+"advisory_lead": 0,
+"exposed_share": 0.5733333333333334,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519",
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519",
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"new_records_kem": "x25519"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-007",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 36
+},
+"advisory_lead": 5,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping sensitive records after the re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-008",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": null
+},
+"advisory_lead": -2,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect new records."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+},
+{
+"scenario": "c-ledger-jp-2026-009",
+"kem_breaks": {
+"x25519": null,
+"ml-kem-768": 36
+},
+"advisory_lead": 5,
+"exposed_share": 0.0,
+"decisions": [
+{
+"year": 0,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 1,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 2,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 3,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 4,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 5,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 6,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 7,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 8,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 9,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 10,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 11,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 12,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 13,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 14,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 15,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only stolen backups"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 16,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 17,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 18,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 19,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 20,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 21,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 22,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 23,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 24,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 25,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records and protect only copies taken after re-wrap."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 26,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 27,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 28,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+},
+{
+"year": 29,
+"action": {
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": false,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 0
+}
+}
+]
+}
+]
