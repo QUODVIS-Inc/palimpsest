@@ -158,7 +158,7 @@ suggestions, the evidence scenarios and the limits. To submit, open the matching
 
 ## Citation
 
-Archived on Zenodo. All versions: DOI [10.5281/zenodo.25158851](https://doi.org/10.5281/zenodo.25158851) (resolves to the latest); version 0.8.0: DOI [10.5281/zenodo.25167047](https://doi.org/10.5281/zenodo.25167047); version 0.7.0: DOI [10.5281/zenodo.25165020](https://doi.org/10.5281/zenodo.25165020); version 0.6.1: DOI [10.5281/zenodo.25162970](https://doi.org/10.5281/zenodo.25162970); version 0.6.0: DOI [10.5281/zenodo.25158852](https://doi.org/10.5281/zenodo.25158852). See `CITATION.cff` (GitHub shows a "Cite this repository" button). Cite the version you used.
+Archived on Zenodo. All versions: DOI [10.5281/zenodo.25158851](https://doi.org/10.5281/zenodo.25158851) (resolves to the latest); version 0.9.0: DOI [10.5281/zenodo.25186017](https://doi.org/10.5281/zenodo.25186017); version 0.8.0: DOI [10.5281/zenodo.25167047](https://doi.org/10.5281/zenodo.25167047); version 0.7.0: DOI [10.5281/zenodo.25165020](https://doi.org/10.5281/zenodo.25165020); version 0.6.1: DOI [10.5281/zenodo.25162970](https://doi.org/10.5281/zenodo.25162970); version 0.6.0: DOI [10.5281/zenodo.25158852](https://doi.org/10.5281/zenodo.25158852). See `CITATION.cff` (GitHub shows a "Cite this repository" button). Cite the version you used.
 
 ## License
 

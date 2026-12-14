@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.9.0
+* Archived on Zenodo: DOI 10.5281/zenodo.25186017.
 * **No single choice of how long content stays sensitive.** Every run records the first year each record's plaintext is recovered, so exposure is reported for sensitivity periods of 1, 2, 5, 10, 20, 50 and 100 years at once (`exposed_by_x`), and as a harm measure with no cut-off: the value left when the plaintext is recovered, for value half-lives of 2, 10 and 50 years (`harm_by_half_life`). Mosca's X + Y > Z with X and Z both varied.
 * **Two more adversaries** in the confidentiality stress sets, which now hold every entry to the worst of four: *adaptive* (copies the archive in the years, chosen with insider knowledge of that entry's state, when most records are protected by a single algorithm) and *downgrade* (25% of transfers fall back to X25519 because the peer has no post-quantum support). New supervisory scenario `sup-fallback`. 1080 scenarios per pack.
 * Finding: the downgrade adversary defeats even the hybrid scheme, because the transfer itself fell back; no other adversary changes any "safe from" year. The adaptive adversary is at least as damaging as any fixed backup year, by test.
