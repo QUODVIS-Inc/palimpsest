@@ -1,0 +1,13 @@
+{
+ "label": "agent:llm:smollm2-1.7b-instruct-q4_k_m",
+ "description": "A different family at almost the same size as Qwen2.5-1.5B, which is why it is here: it isolates the family from the size. It kept to the action schema perfectly (0 invalid actions in 450 decisions) and still scored worse than Qwen2.5-1.5B on every supervisory scenario. The reason is visible in its decisions: it chose plain X25519 — the option a quantum computer breaks — in 391 of 450 decisions, the hybrid in 2. Schema compliance and judgement are separate abilities, and this entry has the first without the second.",
+ "details": {
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF, file smollm2-1.7b-instruct-q4_k_m.gguf (apache-2.0)",
+  "parameters": "1.7B",
+  "model revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+  "file sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+  "adapter": "built-in LLMAgent (temperature 0, no history), agent API 1, prompt version 2",
+  "run by": "the maintainer, 2026-12-14, with no API access"
+ }
+}

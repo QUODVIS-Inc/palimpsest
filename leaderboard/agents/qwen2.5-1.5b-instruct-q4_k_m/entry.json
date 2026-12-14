@@ -11,6 +11,8 @@
   "invalid actions": "0 of 900",
   "time": "about 7 s per decision, 35 to 38 minutes per pack",
   "reproducibility": "not exact: rerunning 2 ledger-jp scenarios gave identical decisions in one (30 of 30) and 18 of 30 in the other (a different decision at one year changes every later observation); outcomes were identical in both. Probably floating-point differences with prompt caching.",
-  "decision log": "decisions.json in each pack folder (every action and rationale)"
+  "decision log": "decisions.json in each pack folder (every action and rationale)",
+  "parameters": "1.5B",
+  "run by": "the maintainer, 2026-12-14, with no API access"
  }
 }

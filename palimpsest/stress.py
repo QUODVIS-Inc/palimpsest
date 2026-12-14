@@ -330,7 +330,14 @@ def main(argv=None):
     ap.add_argument("--out", default="results")
     ap.add_argument("--md", default="STRESS.md")
     ap.add_argument("--from-results", action="store_true", help="rebuild the summary from existing run files")
+    ap.add_argument("--quick", action="store_true",
+                    help="a coarser grid (every sixth break year, one capacity): minutes instead of tens of "
+                         "minutes. For a first look only; published numbers use the full grid.")
     a = ap.parse_args(argv)
+    if a.quick:
+        global Z_GRID, CAPACITIES
+        Z_GRID = Z_GRID[::3]
+        CAPACITIES = CAPACITIES[:1]
     packs = list(PACKS) if a.pack == "all" else a.pack.split(",")
     schemes = [s for s in CONF_SCHEMES if s != "c6_xwing_spec" and not s.startswith("agent:")]
     if a.schemes.startswith("all+agents"):

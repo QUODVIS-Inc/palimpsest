@@ -97,3 +97,34 @@ def test_agent_and_scheme_names_never_collide():
     name = make_agent_scheme("builtin:legacy")
     assert name.startswith("agent:") and not any(s.startswith("agent:") for s in
                                                   ("c0_x25519", "c3_xwing_combiner"))
+
+
+def test_schema_mode_asks_the_endpoint_to_constrain_decoding():
+    seen = []
+
+    def fake(payload):
+        seen.append(payload)
+        return {"choices": [{"message": {"content": json.dumps(
+            {"new_records_kem": "x-wing-combiner", "rewrap_to": None, "rewrap_count": 0})}}],
+            "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+
+    free = LLMAgent(model="m", transport=fake)
+    strict = LLMAgent(model="m", transport=fake, format_mode="schema")
+    free.act({"year": 0})
+    strict.act({"year": 0})
+    assert "response_format" not in seen[0]
+    rf = seen[1]["response_format"]
+    assert rf["type"] == "json_schema" and rf["json_schema"]["schema"] is agents.ACTION_SCHEMA
+    assert set(agents.ACTION_SCHEMA["required"]) == {"new_records_kem", "rewrap_to", "rewrap_count"}
+    assert agents.ACTION_SCHEMA["properties"]["new_records_kem"]["enum"] == list(agents.CHOICES)
+
+
+def test_the_two_modes_are_never_the_same_entry():
+    a = make_agent_scheme("llm", llm_model="m", llm_base_url="http://x/v1")
+    b = make_agent_scheme("llm", llm_model="m", llm_base_url="http://x/v1", llm_format="schema")
+    assert a != b and b.endswith(":schema")
+
+
+def test_an_invalid_format_mode_is_refused():
+    with pytest.raises(ValueError):
+        LLMAgent(model="m", transport=lambda p: {}, format_mode="loose")

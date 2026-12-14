@@ -1,0 +1,14 @@
+{
+ "label": "agent:llm:qwen2.5-0.5b-instruct-q4_k_m",
+ "description": "The smallest model tried, and the one that shows where the floor is: it mostly cannot produce a valid action at all. In 156 of 450 supervisory decisions and 507 of 900 development decisions it omitted the required `new_records_kem` field, emitting only the re-wrap fields, so the action was replaced by the fallback (keep the previous choice, re-wrap nothing) — which is the legacy behaviour, and that is most of why it is exposed. Its rationales are fluent and often correct about the mechanics ('re-wrap protects only copies taken after the re-wrap'), which makes it a clean example of a model that understands the brief and cannot follow the schema. Read its scores as a measurement of schema compliance, not of judgement.",
+ "details": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF, file qwen2.5-0.5b-instruct-q4_k_m.gguf (apache-2.0)",
+  "parameters": "0.5B",
+  "model revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "file sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+  "adapter": "built-in LLMAgent (temperature 0, no history), agent API 1, prompt version 2",
+  "run by": "the maintainer, 2026-12-14, with no API access",
+  "note": "Scores are dominated by invalid actions; it is listed to mark the lower bound, not as a judgement result."
+ }
+}

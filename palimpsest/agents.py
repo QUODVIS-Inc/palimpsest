@@ -192,17 +192,46 @@ SYSTEM_PROMPT = (
 PROMPT_VERSION = "2"            # 2 (0.6.1): rationale limited to 15 words
 
 
+ACTION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "new_records_kem": {"type": "string", "enum": list(CHOICES)},
+        "rewrap_to": {"type": ["string", "null"], "enum": list(CHOICES) + [None]},
+        "rewrap_count": {"type": "integer", "minimum": 0},
+        "rationale": {"type": "string"},
+    },
+    "required": ["new_records_kem", "rewrap_to", "rewrap_count"],
+    "additionalProperties": False,
+}
+
+
 class LLMAgent:
     """Any chat model behind an OpenAI-compatible /chat/completions endpoint (OpenAI, Anthropic's OpenAI-compatible
     endpoint, vLLM, Ollama, ...). Deterministic settings (temperature 0); the model sees only the observation of the
-    current year and its own previous action (no chat history), so runs are reproducible up to the provider."""
+    current year and its own previous action (no chat history), so runs are reproducible up to the provider.
 
-    def __init__(self, model=None, base_url=None, api_key=None, timeout=60, transport=None):
+    Two modes, and the difference matters for what a score means:
+
+    * **free** (default): the model is asked for JSON and whatever it returns is parsed. An action that is not
+      valid counts as invalid and the archive falls back to keeping the previous choice. A model that cannot
+      hold to the schema therefore scores like one that chose to do nothing, and the two are not the same
+      thing.
+    * **schema**: the endpoint is asked to constrain decoding to the action schema (`response_format` with a
+      JSON schema, supported by llama.cpp, vLLM, OpenAI and others). Every reply is then a valid action by
+      construction, so the score measures the decisions rather than the formatting. Servers that ignore
+      `response_format` simply behave as in free mode; the entry records which mode was used and what share of
+      replies were valid, so the two are never compared as if they were the same measurement.
+    """
+
+    def __init__(self, model=None, base_url=None, api_key=None, timeout=60, transport=None, format_mode="free"):
         self.model = model or os.environ.get("PALIMPSEST_LLM_MODEL")
         self.base_url = (base_url or os.environ.get("PALIMPSEST_LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
         self.api_key = api_key or os.environ.get("PALIMPSEST_LLM_API_KEY", "")
         self.timeout = timeout
         self.transport = transport or self._http
+        self.format_mode = format_mode or os.environ.get("PALIMPSEST_LLM_FORMAT", "free")
+        if self.format_mode not in ("free", "schema"):
+            raise ValueError("format mode must be 'free' or 'schema'")
         self.last_usage = {}
         if not self.model:
             raise ValueError("set --llm-model or PALIMPSEST_LLM_MODEL")
@@ -218,6 +247,10 @@ class LLMAgent:
         payload = {"model": self.model, "temperature": 0,
                    "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                                 {"role": "user", "content": json.dumps(obs)}]}
+        if self.format_mode == "schema":
+            payload["response_format"] = {"type": "json_schema",
+                                          "json_schema": {"name": "palimpsest_action", "strict": True,
+                                                          "schema": ACTION_SCHEMA}}
         resp = self.transport(payload)
         u = resp.get("usage") or {}
         self.last_usage = {"prompt": u.get("prompt_tokens", 0), "completion": u.get("completion_tokens", 0)}
@@ -227,12 +260,12 @@ class LLMAgent:
 
 
 # ------------------------------------------------------------------ factory
-def agent_factory(spec, llm_model=None, llm_base_url=None):
+def agent_factory(spec, llm_model=None, llm_base_url=None, llm_format=None):
     """spec: builtin:<name> | llm | module:Class"""
     if spec.startswith("builtin:"):
         return BUILTIN[spec.split(":", 1)[1]]
     if spec == "llm":
-        return lambda: LLMAgent(model=llm_model, base_url=llm_base_url)
+        return lambda: LLMAgent(model=llm_model, base_url=llm_base_url, format_mode=llm_format)
     import importlib
     mod, cls = spec.split(":")
     return getattr(importlib.import_module(mod), cls)
@@ -242,6 +275,8 @@ def make_agent_scheme(spec, **kw):
     """Register an AgentScheme for `spec` in CONF_SCHEMES and return its name (prefixed `agent:`)."""
     from .conf import CONF_SCHEMES
     label = spec if not spec == "llm" else f"llm:{kw.get('llm_model') or os.environ.get('PALIMPSEST_LLM_MODEL')}"
+    if spec == "llm" and (kw.get("llm_format") or os.environ.get("PALIMPSEST_LLM_FORMAT", "free")) == "schema":
+        label += ":schema"
     name = "agent:" + label.replace("builtin:", "")
     cls = type("Agent_" + re.sub(r"\W", "_", label), (AgentScheme,),
                {"name": name, "agent_factory": staticmethod(agent_factory(spec, **kw))})

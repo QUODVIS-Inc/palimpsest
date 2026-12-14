@@ -208,7 +208,14 @@ def main(argv=None):
     ap.add_argument("--out", default="results/stress_integrity.json")
     ap.add_argument("--md", default="STRESS_INTEGRITY.md")
     ap.add_argument("--from-results", action="store_true")
+    ap.add_argument("--quick", action="store_true",
+                    help="a coarser grid and fewer records: minutes instead of tens of minutes. For a first "
+                         "look only; published numbers use the full grid.")
     a = ap.parse_args(argv)
+    if a.quick:
+        global Z_GRID, CAPACITIES, TSA_LAGS, N_RECORDS, K_ATTACKED
+        Z_GRID, CAPACITIES, TSA_LAGS = Z_GRID[::3], CAPACITIES[:1], TSA_LAGS[:1]
+        N_RECORDS, K_ATTACKED = 40, 2
     if a.from_results:
         d = json.load(open(a.out))
     else:

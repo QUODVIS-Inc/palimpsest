@@ -114,17 +114,21 @@ none.
 
 ## Quick start
 
+Times below are for two CPU cores, which is what the maintainer has; they divide roughly by the number of
+cores you give them. Add `--quick` to either stress command for a coarser grid that finishes in a couple of
+minutes — for a first look only, since the published numbers use the full grid.
+
 ```bash
 pip install -e ".[test]"
 python -m pytest -q                                    # all tests, about 90 seconds
-python -m palimpsest.stress                            # confidentiality stress sets -> STRESS.md (about 20 min)
-python -m palimpsest.stress_integrity                  # integrity stress sets -> STRESS_INTEGRITY.md (about 40 min)
+python -m palimpsest.stress [--quick]                  # confidentiality stress sets -> STRESS.md (20 min, or 90 s)
+python -m palimpsest.stress_integrity [--quick]        # integrity stress sets -> STRESS_INTEGRITY.md (40 min, or 2 min)
 python -m palimpsest.protocol                          # protocol stress sets -> STRESS_PROTOCOL.md (seconds)
 python -m palimpsest.implcheck                         # implementation checks -> IMPLEMENTATIONS.md
 python scripts/worst_case.py                           # search beyond the grids -> WORST_CASE.md (about 20 min)
 # evaluate your own entry and get a report card (scores, placement, diagnosis, suggestions, limits)
 python -m palimpsest.evaluate scheme  --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid --stress --search 80
-python -m palimpsest.evaluate agent   --agent llm --llm-model <model> --llm-base-url http://127.0.0.1:8080/v1 --pack ledger-jp
+python -m palimpsest.evaluate agent   --agent llm --llm-model <model> --llm-base-url http://127.0.0.1:8080/v1 --pack ledger-jp --llm-format schema
 python -m palimpsest.evaluate config  --track protocol --plugin examples.protocol_submission:ShortChain
 ```
 
@@ -152,8 +156,8 @@ suggestions, the evidence scenarios and the limits. To submit, open the matching
 | `IMPLEMENTATIONS.md`, `ESTIMATES.md` | Implementation checks; published security estimates and what is done with them |
 | `LEADERBOARD_AGENTS.md`, `leaderboard/` | Agent entries with reports and full decision logs; summaries as JSON |
 | `WEAKNESSES.md` | Eight failure patterns (W1-W8) with conditions and what helps |
-| `QUALITY.md`, `SENSITIVITY.md` | Self-audit, mutation testing, sensitivity and power |
-| `RESULTS*.md`, `LEADERBOARD*.md` | Earlier development and held-out sets (break years drawn from the maintainer's priors; kept for comparison) |
+| `QUALITY.md`, `docs/legacy/SENSITIVITY.md` | Self-audit, mutation testing, sensitivity and power |
+| `docs/legacy/` | Results from versions 0.3-0.6, when break years came from the maintainer's priors; kept for continuity, superseded by the stress sets |
 | `docs/REFERENCE.md` | Model, schemes, sets, metrics, conformance, related work |
 | `palimpsest/core.py`, `palimpsest/tracks.py` | The shared engine, and the registry of what can be submitted |
 

@@ -28,7 +28,7 @@ environment, and are ranked on **separate leaderboards**, so a scheme never comp
 | Interface | `palimpsest.api` (integrity) or `palimpsest.conf.ConfScheme` (confidentiality) | `act(observation) -> action` (`palimpsest/agents.py`, agent API 1) |
 | Tracks | Integrity and confidentiality | Confidentiality only (an integrity agent track is not built yet) |
 | Command | `python -m palimpsest.evaluate scheme --track ... --plugin mod:Class` | `python -m palimpsest.evaluate agent --agent llm --llm-model M` or `--agent mod:Class` |
-| Leaderboard | `LEADERBOARD*.md` (integrity), `RESULTS_CONF.md` (confidentiality) | `LEADERBOARD_AGENTS.md` |
+| Leaderboard | `LEADERBOARD*.md` (integrity), `docs/legacy/RESULTS_CONF.md` (confidentiality) | `LEADERBOARD_AGENTS.md` |
 | Compared with | Reference schemes | Scripted baseline agents, each equal to a reference scheme |
 | Extra numbers | — | Decisions, invalid actions, tokens, time |
 
@@ -86,15 +86,15 @@ python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60
 python -m palimpsest.runner --set named3 --n 150 --k 5 --out results/named3.json   # 0.3 realistic conditions, about 1 min
 python -m palimpsest.runner --set dev3 --n 150 --k 5 --out results/dev3.json       # 60 scenarios with outages, policy offsets, load; about 3 min
 python -m palimpsest.runner --set legal --n 150 --k 5 --out results/legal.json      # verifier policy from published dates (NIST, BSI, EU); about 6 min
-python -m palimpsest.report_legal results/legal.json RESULTS_LEGAL.md
-python -m palimpsest.report results/named.json results/dev.json results/primitives.json RESULTS.md
+python -m palimpsest.report_legal results/legal.json docs/legacy/RESULTS_LEGAL.md
+python -m palimpsest.report results/named.json results/dev.json results/primitives.json docs/legacy/RESULTS.md
 python -m palimpsest.primitives                                           # speed/size of the primitives on your machine
 python -m palimpsest.conf --pack medical-jp --set dev --out results/conf_dev_medical-jp.json   # confidentiality track, seconds
 python -m palimpsest.conf --pack medical-jp --set named --out results/conf_named_medical-jp.json
-python -m palimpsest.report_conf results/conf_dev_*.json results/conf_named_*.json -o RESULTS_CONF.md
+python -m palimpsest.report_conf results/conf_dev_*.json results/conf_named_*.json -o docs/legacy/RESULTS_CONF.md
 python -m palimpsest.schema results/*.json                                # check run files against the versioned format
 python quality/audit.py                                                   # benchmark self-audit, see QUALITY.md
-python quality/sensitivity.py priors && python quality/sensitivity.py scale && python quality/sensitivity.py report   # SENSITIVITY.md, about 1.5 h on 2 cores
+python quality/sensitivity.py priors && python quality/sensitivity.py scale && python quality/sensitivity.py report   # docs/legacy/SENSITIVITY.md, about 1.5 h on 2 cores
 python -I conformance/openssl_ts_check.py                                 # our RFC 3161 tokens checked by openssl ts -verify
 python -I conformance/xwing_vectors.py <clone of draft-connolly-cfrg-xwing-kem>/spec/test-vectors.json
 pip install asn1crypto && python conformance/ers_vectors.py <clone of BSI ERVerifyTool>   # real evidence records
@@ -128,7 +128,7 @@ themselves are still all written here; no third-party scheme has been submitted.
 
 ## Sensitivity to the priors and larger sets
 
-`SENSITIVITY.md` (from `quality/sensitivity.py`) changes each prior of the generators on its own and reruns.
+`docs/legacy/SENSITIVITY.md` (from `quality/sensitivity.py`) changes each prior of the generators on its own and reruns.
 Integrity: the time-bound schemes had no false accept under any of ten priors; only the order among the top three
 moves. Confidentiality: starting with a hybrid KEM was best or tied for best under all 30 prior settings; below the top,
 the order depends on the assumed quantum timeline. Larger sets: at 200 integrity scenarios, two of the three pairs
@@ -157,12 +157,12 @@ it stops being sensitive (pack). Six reference schemes:
 Metrics: exposed share (and by channel: transit, backup), probability of any exposure, owner availability
 (the archive can still decrypt every record; catches broken re-wrapping), wrap bytes and KEM operations per record.
 Scenarios: X25519 breaks in years 6–20 in 75% of scenarios (a quantum computer) and never in the rest; ML-KEM-768
-breaks in 35% (years 8–45, cryptanalysis), independently. Results: `RESULTS_CONF.md`.
+breaks in 35% (years 8–45, cryptanalysis), independently. Results: `docs/legacy/RESULTS_CONF.md`.
 
 What it shows, within its assumptions: re-wrapping helps only copies taken after the re-wrap; everything recorded
 in transit before migration stays exposed, which is why `c1` and `c4` lose to schemes that start with ML-KEM or a
 hybrid. Hybrid and ML-KEM alone differ only when ML-KEM breaks first; the 60-scenario sets contain that too rarely to
-separate them, the 500-scenario sets do (`SENSITIVITY.md`). The hybrid uses the draft's combiner and ciphertext layout but not its
+separate them, the 500-scenario sets do (`docs/legacy/SENSITIVITY.md`). The hybrid uses the draft's combiner and ciphertext layout but not its
 key generation, so it is not X-Wing as specified and does not interoperate with X-Wing libraries; the scheme name
 says "combiner" for that reason. `c6_xwing_spec` is X-Wing as specified; both give identical outcomes.
 
@@ -237,18 +237,18 @@ python -m palimpsest.runner --set dev --plugin mymodule:MyScheme
 
 ```bash
 python -m palimpsest.runner --set dev --n 150 --k 5 --plugin mymodule:MyScheme --sandbox path/to/folder --out results/mine.json
-python -m palimpsest.leaderboard results/dev.json results/mine.json -o LEADERBOARD.md
+python -m palimpsest.leaderboard results/dev.json results/mine.json -o docs/legacy/LEADERBOARD.md
 ```
 
 `--sandbox` runs the submitted class in a separate Linux process with no network, with only the system's `/usr`, this package and the submission folder visible (read-only) plus a small scratch disk, no capabilities, a memory limit and a time limit per call (`PALIMPSEST_CALL_TIMEOUT`, default 300 s). Only plain data (bytes, numbers, strings, lists, dicts) crosses the pipe, nothing is unpickled. Signing, verification and hashing are done by the harness, which holds the keys. `verify` runs in a second fresh process that never sees the operator's state. A submission that crashes, times out or sends malformed data fails that cell; it is listed last in the leaderboard, not ranked. Needs Linux with unprivileged user namespaces (`unshare`, `setpriv`); tests skip otherwise.
 
-What this does not give you: protection from kernel bugs, a cap on the number of processes a submission starts, or protection from timing side channels. Read code before you run it on a machine that holds secrets, and run held-out evaluations on a machine that holds none (the held-out seed must never be on disk where a submission can read it; inside the sandbox it is not mounted). `LEADERBOARD.md` ranks the reference schemes on the development set; the held-out run has not been done.
+What this does not give you: protection from kernel bugs, a cap on the number of processes a submission starts, or protection from timing side channels. Read code before you run it on a machine that holds secrets, and run held-out evaluations on a machine that holds none (the held-out seed must never be on disk where a submission can read it; inside the sandbox it is not mounted). `docs/legacy/LEADERBOARD.md` ranks the reference schemes on the development set; the held-out run has not been done.
 
 ## Scenario sets
 
 * **Named** (hand-written, 8 scenarios × advisory leads −3, 0, +2, +10): `std` (ECDSA 15), `early` (ECDSA 8), `pq-first` (ML-DSA 12, ECDSA 25), `pq-flaw` (ECDSA 12, ML-DSA 20), `double-early` (both at 4), `hash-only` (SHA-256 collisions from 10), `sig+hash` (collisions from 8, ECDSA 15), `tsa-slow` (ECDSA 15, TSA 4 years behind).
 * **Development set**: 60 seeded random scenarios (`palimpsest/scenarios.py`, seed 2026). Everyone can run and tune against it.
-* **Held-out set, 0.2** (60 scenarios, same generator as the development set): the seed string was `48119cc3ec818d941c1f3e71f2892ae1`. Its SHA-256 is `HELDOUT_COMMITMENT` in `palimpsest/scenarios.py` (`869d60619a988208c777f7e7e08b319f834a91b2b20163c9ec410fcf57bf6a40`), so anyone can check it and regenerate the scenarios with `--set heldout --heldout-seed <string>`. It has been run on the six reference schemes (`LEADERBOARD_HELDOUT.md`; the raw run file is not uploaded, regenerate it with the command above, outcomes are deterministic). A revealed set is a development set from now on.
+* **Held-out set, 0.2** (60 scenarios, same generator as the development set): the seed string was `48119cc3ec818d941c1f3e71f2892ae1`. Its SHA-256 is `HELDOUT_COMMITMENT` in `palimpsest/scenarios.py` (`869d60619a988208c777f7e7e08b319f834a91b2b20163c9ec410fcf57bf6a40`), so anyone can check it and regenerate the scenarios with `--set heldout --heldout-seed <string>`. It has been run on the six reference schemes (`docs/legacy/LEADERBOARD_HELDOUT.md`; the raw run file is not uploaded, regenerate it with the command above, outcomes are deterministic). A revealed set is a development set from now on.
 * **Named 0.3** (`--set named3`): `outage-in-renewal`, `outage-late`, `heavy-load`, `legal-early+5`, `policy-lag-5`, `hash-policy-lag-5`, each at advisory leads -3, 0, +2, +10.
 * **Development set 0.3** (`--set dev3`): 60 seeded scenarios (`generate_v3`, seed 2027) with TSA outages in about 40% of scenarios, verifier margin from -5 to +5 and capacity 5 to 300.
 * **Held-out set, 0.3**: sealed. Only the SHA-256 of the seed string is published, `HELDOUT3_COMMITMENT = a03abd1d06a396ae5e323e3a4a26a36ce4bab344e3b25eb78cb45642ac240bb4`. It has not been run by anyone. A submitter sends code, the maintainers run it, `--sandbox` isolates it (see *Running someone else's scheme*) but is not a guarantee: read the code and run it on a machine without secrets.
@@ -266,11 +266,11 @@ All are measured **relative to the first break** in a scenario, so they do not d
 * Signing operations per record, signing seconds, evidence bytes (first checked year and year 50).
 * `pre_far`, `pre_frr`: failures before the first break. They must be zero; the runs report them.
 
-Aggregates over scenarios carry 95% bootstrap intervals (Wilson for proportions). Everything for 0.2 is in `RESULTS.md` and for 0.3 in `RESULTS_V3.md`, generated by `palimpsest.report` from the run files. The raw run files (`results/v0_2_named.json`, `results/v0_2_dev.json`) are not in this repository copy yet; regenerate them with the commands above (outcomes are deterministic, timings are not).
+Aggregates over scenarios carry 95% bootstrap intervals (Wilson for proportions). Everything for 0.2 is in `docs/legacy/RESULTS.md` and for 0.3 in `docs/legacy/RESULTS_V3.md`, generated by `palimpsest.report` from the run files. The raw run files (`results/v0_2_named.json`, `results/v0_2_dev.json`) are not in this repository copy yet; regenerate them with the commands above (outcomes are deterministic, timings are not).
 
 ## What the numbers say
 
-Statements about the model, not about the real world. Numbers: development set, 60 scenarios (`RESULTS.md` has the intervals).
+Statements about the model, not about the real world. Numbers: development set, 60 scenarios (`docs/legacy/RESULTS.md` has the intervals).
 
 1. A scheme that keeps only the original signature is either unsafe (`s0_lenient`: false accepts in 99% of post-break years) or unavailable (`s0_strict`: 99% of genuine claims rejected).
 2. Re-signing without time information (`s3_naive_resign`) accepted a rewritten record in 65% of scenarios (95% interval 52–76%), also when the trigger was a hash collision, because the new layer certifies whatever sits in storage. If the operator renews before the break, the rewrite fails; if after, it succeeds.
@@ -280,7 +280,7 @@ Statements about the model, not about the real world. Numbers: development set, 
 
 ## What the 0.3 conditions show
 
-Statements about the model (`RESULTS_V3.md`, `LEADERBOARD_V3_DEV.md`; 60 development scenarios unless noted).
+Statements about the model (`docs/legacy/RESULTS_V3.md`, `docs/legacy/LEADERBOARD_V3_DEV.md`; 60 development scenarios unless noted).
 
 1. **The verifier's policy date decides safety.** When the verifier deprecates an algorithm later than its true break (margin < 0), the time-bound schemes accept forgeries too: `s3t_resign_timed`, `lta_per_record` and `ers_rfc4998` each had a false accept in 15 of 17 such scenarios and in none of 43 scenarios with margin >= 0 (Wilson 95% upper bound 8%). The mechanism: the adversary rewrites the stored year-0 record at the break, the honest operator then renews the rewritten record, and the late policy still counts that renewal as in time. With margin 0, the same renewal comes too late. This is a consequence of the rule, not a flaw found in a standard.
 2. **An early (legal) deprecation date costs availability.** With margin +5 and advisory lead 2, genuine claims are rejected for years before the break, because the verifier gives up before the operator has renewed (`pre_frr` in the run files; the named scenario `legal-early+5`).
@@ -290,7 +290,7 @@ Statements about the model (`RESULTS_V3.md`, `LEADERBOARD_V3_DEV.md`; 60 develop
 
 ## What the policy dates show
 
-Statements about the model (`RESULTS_LEGAL.md`). The dates are guidance and roadmaps, not statutes; none of them is a retention rule for medical records. They are the milestones published as of December 2026 by these bodies (the table in `RESULTS_LEGAL.md` lists each one and the profile it maps to):
+Statements about the model (`docs/legacy/RESULTS_LEGAL.md`). The dates are guidance and roadmaps, not statutes; none of them is a retention rule for medical records. They are the milestones published as of December 2026 by these bodies (the table in `docs/legacy/RESULTS_LEGAL.md` lists each one and the profile it maps to):
 
 | jurisdiction | milestones used | ECDSA rejected from |
 | --- | --- | --- |

@@ -451,7 +451,8 @@ def eval_conf(a, kind):
         label, board = a.plugin, "confidentiality schemes"
     else:
         from . import agents
-        name = agents.make_agent_scheme(a.agent, llm_model=a.llm_model, llm_base_url=a.llm_base_url)
+        name = agents.make_agent_scheme(a.agent, llm_model=a.llm_model, llm_base_url=a.llm_base_url,
+                                        llm_format=getattr(a, "llm_format", None))
         refs = []
         for b in agents.BUILTIN:
             n = agents.make_agent_scheme("builtin:" + b)
@@ -483,6 +484,7 @@ def eval_conf(a, kind):
         meta["agent_api_version"] = AGENT_API_VERSION
         if a.agent == "llm":
             meta["prompt_version"] = PROMPT_VERSION
+            meta["format_mode"] = getattr(a, "llm_format", "free")
     return write(a.out, meta, card)
 
 
@@ -506,6 +508,9 @@ def main(argv=None):
     g.add_argument("--agent", required=True, help="builtin:<name> | llm | module:Class")
     g.add_argument("--llm-model", default=None)
     g.add_argument("--llm-base-url", default=None)
+    g.add_argument("--llm-format", choices=["free", "schema"], default="free",
+                   help="schema: ask the endpoint to constrain decoding to the action schema, so that format "
+                        "failures stop masking the quality of the decisions")
     for p in (s, g):
         p.add_argument("--pack", default="ledger-jp", help="confidentiality pack")
         p.add_argument("--n-scenarios", type=int, default=60)

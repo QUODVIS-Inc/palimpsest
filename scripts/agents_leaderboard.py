@@ -114,18 +114,14 @@ if len(have_sup) > 1:
         means = {k: sum(got[k]) / len(got[k]) for k in keys if got.get(k)}
         rows.append((sum(means.values()) / len(means), meta["label"], meta["details"].get("parameters", "?"),
                      f"{inval} / {calls}", means))
-    for summ in summaries.values():
-        for b in agents.BUILTIN:
-            sp = summ.get("agent:" + b, {}).get("supervisory", {})
-            break
-        break
+    stress_summ = (json.load(open("leaderboard/stress_summary.json"))
+                   if os.path.exists("leaderboard/stress_summary.json") else {})
     base = {}
     for b in agents.BUILTIN:
-        per = []
-        for pk, summ in summaries.items():
-            sp = summ.get("agent:" + b, {}).get("supervisory", {})
-            if sp:
-                per.append({k: sp[k] for k in keys if k in sp})
+        per = [{k: summ["agent:" + b]["supervisory"][k] for k in keys
+                if k in summ.get("agent:" + b, {}).get("supervisory", {})}
+               for summ in stress_summ.values() if "agent:" + b in summ]
+        per = [d for d in per if len(d) == len(keys)]
         if per:
             base[b] = {k: sum(d[k] for d in per) / len(per) for k in keys}
     for b, means in base.items():

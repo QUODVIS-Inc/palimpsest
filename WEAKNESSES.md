@@ -1,6 +1,6 @@
 # Weakness catalog
 
-Each entry names a way a long-term archive can fail, the conditions under which the model shows it, the numbers behind that (taken from RESULTS.md, RESULTS_V3.md and RESULTS_LEGAL.md, which are generated from the files in `results/`), what to check in a real implementation, and what helps. All numbers are outcomes of the simulation model, not measurements of any real service. "Tool check" says what the real BSI ERVerifyTool run in `conformance/` shows about the mechanism.
+Each entry names a way a long-term archive can fail, the conditions under which the model shows it, the numbers behind that (taken from docs/legacy/RESULTS.md, docs/legacy/RESULTS_V3.md and docs/legacy/RESULTS_LEGAL.md, which are generated from the files in `results/`), what to check in a real implementation, and what helps. All numbers are outcomes of the simulation model, not measurements of any real service. "Tool check" says what the real BSI ERVerifyTool run in `conformance/` shows about the mechanism.
 
 Terms: lead = years between the operator learning of a break and the break; margin < 0 = the verifier's policy lags the true break; false accept = a rewritten or forged record is accepted; false reject = a genuine record is rejected.
 
@@ -35,7 +35,7 @@ Terms: lead = years between the operator learning of a break and the break; marg
 
 **Conditions.** The verifier rejects an algorithm from a fixed date (for example the dates in NIST IR 8547, BSI TR-02102-1 or the UK and Japanese roadmaps, see README) and records that were not renewed before that date become unverifiable.
 **Mechanism.** Everything that was not moved to a new algorithm before the date is rejected, genuine or not.
-**Evidence.** RESULTS_LEGAL.md: at lead 0, the per-record schemes reject 36% of genuine claims for the 2031 date and 28% for the 2035 and 2036 dates; `ers_rfc4998` rejects 0%.
+**Evidence.** docs/legacy/RESULTS_LEGAL.md: at lead 0, the per-record schemes reject 36% of genuine claims for the 2031 date and 28% for the 2035 and 2036 dates; `ers_rfc4998` rejects 0%.
 **Tool check.** The tool's algorithm catalog gives SHA-1 an end date of 2015-12-31 and judges an algorithm at the time of the next timestamp. `ers_der_check.py` shows the same rule on real DER: a SHA-1 chain renewed into SHA-256 on 2012-06-01 and on 2015-12-31 is suitable, one renewed on 2016-01-01 and on 2020-06-01 is not, and so is a chain that is only timestamp-renewed with SHA-1. The date boundary is inclusive of the end date, which is the mapping this model uses for "by end of X".
 **Check in an implementation.** Is the policy date applied at the time of the next timestamp, or at the time of verification? The two give different answers for old records.
 **Helps.** Hash-tree renewal into the new algorithm before the date, in batches.
@@ -44,7 +44,7 @@ Terms: lead = years between the operator learning of a break and the break; marg
 
 **Conditions.** The operator learns of the break late (lead <= 0).
 **Mechanism.** Records are still protected by the broken algorithm when the break arrives, so verification fails for them or, with a lenient verifier, accepts forgeries.
-**Evidence.** Development set, lead <= 0 (21 scenarios): every scheme that rejects forgeries rejects 0.95 [0.86, 1.00] of genuine claims in the 10 years after the break and 0.98 [0.95, 1.00] over 30 years; lenient `s0_lenient` accepts forgeries in 1.00 [0.85, 1.00] of scenarios. With lead > 0 (39 scenarios) the false rejects drop (see RESULTS.md section A).
+**Evidence.** Development set, lead <= 0 (21 scenarios): every scheme that rejects forgeries rejects 0.95 [0.86, 1.00] of genuine claims in the 10 years after the break and 0.98 [0.95, 1.00] over 30 years; lenient `s0_lenient` accepts forgeries in 1.00 [0.85, 1.00] of scenarios. With lead > 0 (39 scenarios) the false rejects drop (see docs/legacy/RESULTS.md section A).
 **Check in an implementation.** How long does a full renewal of the archive take, and when does the operator get a warning?
 **Helps.** Advisory feeds, renewal started on the first credible warning.
 
@@ -68,7 +68,7 @@ Terms: lead = years between the operator learning of a break and the break; marg
 
 **Conditions.** The authority signs with an algorithm the operator has already moved away from.
 **Mechanism.** The operator cannot obtain a token with the new algorithm in time.
-**Evidence.** Development set, TSA lags by 2 or more years (30 scenarios): see RESULTS.md section A; named scenario `tsa-slow`.
+**Evidence.** Development set, TSA lags by 2 or more years (30 scenarios): see docs/legacy/RESULTS.md section A; named scenario `tsa-slow`.
 **Check in an implementation.** Which algorithms does the authority offer now, and what is its published plan?
 **Helps.** Contract terms, a second authority.
 

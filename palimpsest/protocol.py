@@ -386,11 +386,13 @@ def main(argv=None):
     ap.add_argument("--out", default="results/protocol.json")
     ap.add_argument("--md", default="STRESS_PROTOCOL.md")
     ap.add_argument("--from-results", action="store_true")
+    ap.add_argument("--attempts", type=int, default=len(GRID_SEEDS),
+                    help="handshake attempts per condition (fewer is faster and noisier)")
     a = ap.parse_args(argv)
     if a.from_results:
         d = json.load(open(a.out))
     else:
-        d = run(REFERENCE)
+        d = run(REFERENCE, seeds=range(a.attempts))
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         json.dump(d, open(a.out, "w"), default=str)
     summ = summarize(d)

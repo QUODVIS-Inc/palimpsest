@@ -51,7 +51,7 @@ def named_table(cells):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+")
-    ap.add_argument("-o", "--out", default="RESULTS_CONF.md")
+    ap.add_argument("-o", "--out", default="docs/legacy/RESULTS_CONF.md")
     a = ap.parse_args(argv)
     runs = [json.load(open(p)) for p in a.runs]
     L = ["# Confidentiality track: results", "",

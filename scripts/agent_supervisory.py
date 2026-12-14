@@ -16,10 +16,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--agent", required=True)
 ap.add_argument("--llm-model")
 ap.add_argument("--llm-base-url")
+ap.add_argument("--llm-format", choices=["free", "schema"], default="free")
 ap.add_argument("--entry", required=True)
 a = ap.parse_args()
-name = agents.make_agent_scheme(a.agent, llm_model=a.llm_model, llm_base_url=a.llm_base_url)
-out = {"version": __version__, "stress_version": stress.STRESS_VERSION, "agent": name, "packs": {}}
+name = agents.make_agent_scheme(a.agent, llm_model=a.llm_model, llm_base_url=a.llm_base_url,
+                               llm_format=a.llm_format)
+out = {"version": __version__, "stress_version": stress.STRESS_VERSION, "agent": name,
+       "format_mode": a.llm_format, "packs": {}}
 for p in PACKS:
     rows = []
     for sc in stress.supervisory(p):

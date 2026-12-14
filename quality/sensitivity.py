@@ -217,7 +217,7 @@ def report():
             L.append(f"* {label}: exposed share ML-KEM alone {s['c2_mlkem'][0]:.3f}, X-Wing combiner "
                      f"{s['c3_xwing_combiner'][0]:.3f}; differ in {n} scenarios; Wilcoxon p = {p:.3g}")
         L.append("")
-    open("SENSITIVITY.md", "w").write("\n".join(L))
+    open("docs/legacy/SENSITIVITY.md", "w").write("\n".join(L))
     print("wrote SENSITIVITY.md")
 
 

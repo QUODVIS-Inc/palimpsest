@@ -86,7 +86,7 @@ def render(rows, sig):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+")
-    ap.add_argument("-o", "--out", default="LEADERBOARD.md")
+    ap.add_argument("-o", "--out", default="docs/legacy/LEADERBOARD.md")
     a = ap.parse_args(argv)
     cells, sig = load_cells(a.runs)
     open(a.out, "w").write(render(rank(cells), sig))

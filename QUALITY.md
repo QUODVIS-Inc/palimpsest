@@ -132,7 +132,7 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
 * **External agreement** now also covers the primitives and token format: three ML-KEM and two ML-DSA code bases
   interoperate and give identical outcomes; X-Wing as specified matches the draft's test vectors; OpenSSL verifies
   the RFC 3161 tokens (32 of 32). See the README, *Independent implementations*.
-* **Priors**: `SENSITIVITY.md`. The integrity safety result holds under every prior tried; the confidentiality order
+* **Priors**: `docs/legacy/SENSITIVITY.md`. The integrity safety result holds under every prior tried; the confidentiality order
   below the top depends on the assumed quantum timeline, and this is now stated rather than hidden.
 * **Power**: two of the three unseparated integrity pairs separate at 200 scenarios; hybrid versus ML-KEM alone
   separates at 500 scenarios in every pack. `ers_rfc4998` and `s3t_resign_timed` remain a tie.
