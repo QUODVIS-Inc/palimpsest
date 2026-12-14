@@ -80,7 +80,7 @@ Two kinds of numbers are kept apart: **security outcomes** come from the simulat
 
 ```bash
 pip install -e .[test]
-python -m pytest -q                                                       # 223 tests, about 2 min
+python -m pytest -q                                                       # 257 tests, about 90 s
 python -m palimpsest.runner --set named --out results/named.json          # 8 scenarios x 4 leads x 6 schemes, about 5 min on 2 cores
 python -m palimpsest.runner --set dev --n 150 --k 5 --out results/dev.json  # 60 random scenarios, about 3 min
 python -m palimpsest.runner --set named3 --n 150 --k 5 --out results/named3.json   # 0.3 realistic conditions, about 1 min

@@ -129,9 +129,62 @@ def _int_eval(entry, refs, p, i, n=60, k=3):
             "params": p}
 
 
+# ---------------------------------------------------------------- protocol
+PROTO_BOUNDS = {"loss": (0.0, 0.30), "rtt_ms": (5, 400), "mtu": (400, 1500), "p_legacy": 0.3, "cwnd": (2, 20)}
+PROTO_ATTEMPTS = 60
+
+
+def _proto_sample(rng):
+    b = PROTO_BOUNDS
+    return {"loss": round(rng.uniform(*b["loss"]), 3), "rtt_ms": rng.randint(*b["rtt_ms"]),
+            "mtu": rng.randint(*b["mtu"]), "peer_pq": rng.random() > b["p_legacy"],
+            "cwnd": rng.randint(*b["cwnd"])}
+
+
+def _proto_neighbour(p, rng):
+    q = dict(p)
+    k = rng.choice(list(q))
+    if k == "loss":
+        q[k] = round(max(0.0, min(0.30, q[k] + rng.choice((-0.05, -0.01, 0.01, 0.05)))), 3)
+    elif k == "peer_pq":
+        q[k] = not q[k]
+    elif k == "cwnd":
+        q[k] = max(2, min(20, q[k] + rng.choice((-2, -1, 1, 2))))
+    else:
+        lo, hi = PROTO_BOUNDS[k]
+        q[k] = max(lo, min(hi, int(q[k] * rng.choice((0.6, 0.85, 1.2, 1.6)))))
+    return q
+
+
+def _proto_eval(entry, refs, p, i):
+    from . import protocol as P
+    cond = {k: p[k] for k in ("loss", "rtt_ms", "mtu", "peer_pq")}
+    by_name = {c.name: c for c in P.REFERENCE}
+    by_name[entry.name if hasattr(entry, "name") else entry] = entry if hasattr(entry, "name") else by_name[entry]
+    old_cwnd = P.INITCWND
+    P.INITCWND = p["cwnd"]
+    try:
+        def score(cfg):
+            rs = [P.handshake(cfg, cond, s) for s in range(PROTO_ATTEMPTS)]
+            return sum(1 for r in rs if r["ok"] and r["ms"] <= r["clean_ms"] + 1e-9) / len(rs)
+        mine = score(by_name[entry.name if hasattr(entry, "name") else entry])
+        ref = {r: score(by_name[r]) for r in refs}
+    finally:
+        P.INITCWND = old_cwnd
+    best = max(ref, key=lambda r: (ref[r], r))
+    return {"regret": ref[best] - mine, "entry": mine, "best_reference": best, "reference_value": ref[best],
+            "params": p}
+
+
 # ---------------------------------------------------------------- search
 def search(track, entry, pack=None, budget=150, seed=0, refs=None):
-    if track == "confidentiality":
+    if track == "protocol":
+        from . import protocol as P
+        name = entry.name if hasattr(entry, "name") else entry
+        refs = [c.name for c in P.REFERENCE if c.name != name]
+        sample, neigh = _proto_sample, _proto_neighbour
+        ev = lambda p, i: _proto_eval(entry, refs, p, i)
+    elif track == "confidentiality":
         refs = [r for r in (refs or CONF_REFS) if r != entry]
         sample, neigh = _conf_sample, _conf_neighbour
         ev = lambda p, i: _conf_eval(entry, refs, pack, p, i)
@@ -140,12 +193,18 @@ def search(track, entry, pack=None, budget=150, seed=0, refs=None):
         sample, neigh = _int_sample, _int_neighbour
         ev = lambda p, i: _int_eval(entry, refs, p, i)
     best = core.optimize(sample, neigh, ev, budget=budget, seed=seed)
-    best.update({"track": track, "entry_name": entry, "pack": pack, "references": refs})
+    best.update({"track": track, "entry_name": entry.name if hasattr(entry, "name") else entry,
+                 "pack": pack, "references": refs})
     return best
 
 
 def describe(r):
     p = r["params"]
+    if r["track"] == "protocol":
+        return (f"{p['loss']:.1%} packet loss, {p['rtt_ms']} ms round trip, MTU {p['mtu']} B, peer "
+                f"{'supports' if p['peer_pq'] else 'has no'} post-quantum, initial congestion window {p['cwnd']}: "
+                f"{r['entry']:.2f} of handshakes need no retransmission, against {r['reference_value']:.2f} for "
+                f"{r['best_reference']}")
     if r["track"] == "confidentiality":
         yrs = lambda v: "never" if v is None else str(2026 + v)
         return (f"X25519 broken {yrs(p['x25519_break'])}, ML-KEM-768 broken {yrs(p['mlkem_break'])}, warning "
@@ -163,7 +222,7 @@ def describe(r):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--track", choices=["confidentiality", "integrity"], required=True)
+    ap.add_argument("--track", choices=["confidentiality", "integrity", "protocol"], required=True)
     ap.add_argument("--entry", required=True)
     ap.add_argument("--pack", default="ledger-jp")
     ap.add_argument("--budget", type=int, default=150)

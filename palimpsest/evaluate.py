@@ -285,6 +285,94 @@ def write(out, meta, card):
 
 
 # ------------------------------------------------------------------ commands
+def protocol_card(summ, name, refs):
+    """Report card for a protocol config: thresholds, what it costs, and what it does with a legacy peer."""
+    from . import protocol as P
+    r = summ[name]
+    pct = lambda v: f"below {min(l for l in P.LOSS if l > 0):.1%}" if v is None else (
+        f"{v:.1%}" if v < 0.01 else f"{v:.0%}")
+    order = sorted(summ, key=lambda c: (-summ[c]["first_try_rate_mean"], summ[c]["median_ms_mean"], c))
+    head = [("loss tolerance (first try)", pct(r["loss_tolerance_first_try"])),
+            ("loss tolerance (completes at all)", pct(r["loss_tolerance"])),
+            ("handshakes needing no retransmission", f"{r['first_try_rate_mean']:.2f}"),
+            ("handshake bytes / packets", f"{r['handshake_bytes']:,} / {r['packets']}"),
+            ("extra round trips (congestion window)", str(r["extra_round_trips"])),
+            ("median ms, clean link / over the grid", f"{r['median_ms_clean']:.0f} / {r['median_ms_mean']:.0f}"),
+            ("with a peer that has no post-quantum support",
+             "fails" if r["fails_with_legacy_peer"] else
+             (f"downgrades {r['downgrade_rate_legacy_peer']:.0%} of connections"
+              if r["downgrade_rate_legacy_peer"] > 0 else "unaffected"))]
+    diag = []
+    base = summ.get("classical")
+    if base and r["packets"] > base["packets"]:
+        diag.append(("cost", "P1", "Larger handshake than the classical baseline",
+                     f"{r['handshake_bytes']:,} bytes in {r['packets']} packets, against "
+                     f"{base['handshake_bytes']:,} in {base['packets']}",
+                     "Most of a post-quantum handshake is the certificate chain: suppressing or caching "
+                     "intermediate certificates, or using a shorter chain, recovers most of it "
+                     "(`full-pq-cached-cert` in STRESS_PROTOCOL.md)."))
+    if r["extra_round_trips"] > 0:
+        diag.append(("improvable", "P2", "Server flight does not fit in the initial congestion window",
+                     f"{r['extra_round_trips']} extra round trip(s); {r['median_ms_clean']:.0f} ms even on a clean "
+                     f"link against {base['median_ms_clean']:.0f} ms for the classical baseline" if base else "",
+                     f"The server may send {P.INITCWND} packets before the first acknowledgement (RFC 6928). "
+                     "Shrink the flight, or raise the initial window where the deployment allows it."))
+    if r["fails_with_legacy_peer"]:
+        diag.append(("by design", "P3", "No connection to a peer without post-quantum support",
+                     "every attempt against such a peer fails",
+                     "This is the safe choice: the alternative, falling back, protects the session only as well "
+                     "as what it falls back to. Decide it deliberately; `STRESS.md` shows what a downgraded "
+                     "transfer costs an archive."))
+    elif r["downgrade_rate_legacy_peer"] > 0:
+        diag.append(("critical", "P4", "Falls back to classical cryptography",
+                     f"{r['downgrade_rate_legacy_peer']:.0%} of connections to a legacy peer are downgraded",
+                     "A downgraded session has no post-quantum protection at all, and the ciphertext can be "
+                     "recorded today: in the confidentiality track the downgrade adversary defeats even a hybrid "
+                     "archive. Count how often this happens in production before relying on the fallback."))
+    lim = [f"{r['n_conditions']} conditions, {r['attempts']} attempts each. Sizes are measured from the real "
+           "implementations; the network is a model (independent loss, one bottleneck, no middlebox, no QUIC, no "
+           "resumption).",
+           "Loss tolerance is read off a fixed ladder of loss rates, so the true threshold lies between two rungs.",
+           "Fixed overheads (TLS records, certificate fields) are estimates applied equally to every config.",
+           "A real stack has to be measured on a testbed (Open Quantum Safe and similar) before any deployment "
+           "conclusion."]
+    return {"headline": head,
+            "placement": {"order": order, "rank": order.index(name) + 1, "of": len(order),
+                          "columns": ["config", "loss tolerance (first try)", "first try (mean)", "packets",
+                                      "median ms (clean)", "legacy peer"],
+                          "table": [[c, pct(summ[c]["loss_tolerance_first_try"]),
+                                     f"{summ[c]['first_try_rate_mean']:.2f}", summ[c]["packets"],
+                                     f"{summ[c]['median_ms_clean']:.0f}",
+                                     "fails" if summ[c]["fails_with_legacy_peer"] else
+                                     (f"downgrades {summ[c]['downgrade_rate_legacy_peer']:.0%}"
+                                      if summ[c]["downgrade_rate_legacy_peer"] > 0 else "unaffected")]
+                                    for c in order]},
+            "comparisons": [], "evidence": {}, "diagnosis": diag, "limits": lim,
+            "n_scenarios": r["n_conditions"]}
+
+
+def eval_protocol(a):
+    from . import protocol as P
+    mod, _, cls = a.plugin.partition(":")
+    import importlib
+    obj = getattr(importlib.import_module(mod), cls)
+    cfg = obj() if isinstance(obj, type) else obj
+    if not isinstance(cfg, P.HandshakeConfig):
+        raise SystemExit("a protocol submission must be a palimpsest.protocol.HandshakeConfig")
+    d = P.run([cfg] + [c for c in P.REFERENCE if c.name != cfg.name], seeds=range(a.attempts))
+    summ = P.summarize(d)
+    n_cond = len(P.grid())
+    for v in summ.values():
+        v["n_conditions"], v["attempts"] = n_cond, a.attempts
+    os.makedirs(a.out, exist_ok=True)
+    json.dump(d, open(os.path.join(a.out, "run.json"), "w"), default=str)
+    card = protocol_card(summ, cfg.name, [c.name for c in P.REFERENCE])
+    meta = {"submission": a.plugin, "submission_name": cfg.name, "kind": "config",
+            "leaderboard": "protocol configs", "track": "protocol",
+            "set": f"protocol stress sets {P.PROTOCOL_VERSION}", "version": __version__, "implementations": _impls()}
+    return write(a.out, meta, card)
+
+
 def _impls():
     return {"ml-kem-768": os.environ.get("PALIMPSEST_MLKEM", "pqclean"), "ml-dsa-65": os.environ.get("PALIMPSEST_MLDSA", "pqclean")}
 
@@ -409,6 +497,11 @@ def main(argv=None):
     s.add_argument("--n", type=int, default=150)
     s.add_argument("--k", type=int, default=5)
     s.add_argument("--reference-cache", default="results/dev.json", help="integrity: run file with the references")
+    c = sub.add_parser("config", help="a handshake configuration (protocol track)")
+    c.add_argument("--track", choices=["protocol"], default="protocol")
+    c.add_argument("--plugin", required=True, help="module:Class or module:instance (palimpsest.protocol.HandshakeConfig)")
+    c.add_argument("--attempts", type=int, default=300, help="handshake attempts per condition")
+    c.add_argument("--out", default="report")
     g = sub.add_parser("agent", help="a decision maker (AI model or program) that operates the archive")
     g.add_argument("--agent", required=True, help="builtin:<name> | llm | module:Class")
     g.add_argument("--llm-model", default=None)
@@ -424,6 +517,10 @@ def main(argv=None):
         p.add_argument("--stress", action="store_true",
                        help="confidentiality: also run the stress sets (every break year, no prior; 544 scenarios)")
     a = ap.parse_args(argv)
+    if a.kind == "config":
+        path = eval_protocol(a)
+        print("wrote", path)
+        return
     if a.kind == "scheme" and a.track == "integrity":
         path = eval_integrity(a)
     else:

@@ -1,0 +1,37 @@
+name: Config submission
+description: Submit a handshake configuration (protocol track).
+title: "[config] "
+labels: ["submission", "config"]
+body:
+  - type: markdown
+    attributes:
+      value: "A **config** is a handshake configuration: which key exchange and certificate algorithms are offered, and what happens with a peer that cannot do them. For archive behaviour use **Scheme submission**; for a decision maker use **Agent submission**."
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin spec (module:Name returning a palimpsest.protocol.HandshakeConfig)
+    validations: {required: true}
+  - type: textarea
+    id: config
+    attributes:
+      label: The configuration
+      render: python
+    validations: {required: true}
+  - type: dropdown
+    id: fallback
+    attributes:
+      label: With a peer that has no post-quantum support, this configuration
+      options: ["refuses to connect", "falls back to classical cryptography", "is unaffected (classical anyway)"]
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes:
+      label: report.json from `python -m palimpsest.evaluate config --track protocol ...`
+      render: json
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Palimpsest version used
+      placeholder: "1.0.0"
+    validations: {required: true}

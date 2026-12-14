@@ -1,0 +1,527 @@
+{
+ "classical": {
+  "loss_tolerance": 0.2,
+  "loss_tolerance_first_try": 0.003,
+  "success_rate_mean": 0.9988888888888889,
+  "first_try_rate_mean": 0.8214351851851851,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9948148148148148,
+   "0.003": 0.9848148148148148,
+   "0.01": 0.9537037037037036,
+   "0.03": 0.8666666666666667,
+   "0.05": 0.7933333333333333,
+   "0.1": 0.6159259259259259,
+   "0.2": 0.3622222222222222
+  },
+  "first_try_by_mtu": {
+   "1500": 0.8356944444444444,
+   "1280": 0.8381944444444445,
+   "576": 0.7904166666666667
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 1.0,
+   "0.1": 0.9992592592592593,
+   "0.2": 0.9918518518518518
+  },
+  "success_by_mtu": {
+   "1500": 0.9988888888888888,
+   "1280": 0.9990277777777777,
+   "576": 0.9987499999999999
+  },
+  "median_ms_clean": 130.0,
+  "median_ms_mean": 274.375,
+  "handshake_bytes": 2406,
+  "packets": 6,
+  "extra_round_trips": 0,
+  "downgrade_rate_legacy_peer": 0.0,
+  "fails_with_legacy_peer": false,
+  "factor_importance": {
+   "loss": 0.9720878881984851,
+   "rtt_ms": 1.727375846030463e-05,
+   "mtu": 0.00964774778998286,
+   "peer_pq": 2.5203257885611522e-05
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 15.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.8966666666666666,
+    "median_ms": 300.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.72,
+    "median_ms": 75.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.97,
+    "median_ms": 75.0,
+    "downgraded": 0.0
+   }
+  }
+ },
+ "pq-kem-only": {
+  "loss_tolerance": 0.2,
+  "loss_tolerance_first_try": 0.003,
+  "success_rate_mean": 0.9977314814814816,
+  "first_try_rate_mean": 0.7644907407407407,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9914814814814815,
+   "0.003": 0.9762962962962963,
+   "0.01": 0.9325925925925925,
+   "0.03": 0.8125925925925926,
+   "0.05": 0.6948148148148149,
+   "0.1": 0.4781481481481482,
+   "0.2": 0.23000000000000004
+  },
+  "first_try_by_mtu": {
+   "1500": 0.8094444444444444,
+   "1280": 0.7840277777777778,
+   "576": 0.7000000000000001
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 1.0,
+   "0.1": 1.0,
+   "0.2": 0.9818518518518518
+  },
+  "success_by_mtu": {
+   "1500": 0.9987499999999999,
+   "1280": 0.9979166666666667,
+   "576": 0.9965277777777778
+  },
+  "median_ms_clean": 130.0,
+  "median_ms_mean": 362.6388888888889,
+  "handshake_bytes": 4614,
+  "packets": 10,
+  "extra_round_trips": 0,
+  "downgrade_rate_legacy_peer": 0.0,
+  "fails_with_legacy_peer": true,
+  "factor_importance": {
+   "loss": 0.09480095336591852,
+   "rtt_ms": 1.4346962626598446e-05,
+   "mtu": 0.002989071618622648,
+   "peer_pq": 0.7987174043885297
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 15.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.85,
+    "median_ms": 300.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.5966666666666667,
+    "median_ms": 75.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 0.0,
+    "first_try_rate": 0.0,
+    "median_ms": null,
+    "downgraded": 0.0
+   }
+  }
+ },
+ "hybrid-kem": {
+  "loss_tolerance": 0.2,
+  "loss_tolerance_first_try": 0.003,
+  "success_rate_mean": 0.9985185185185185,
+  "first_try_rate_mean": 0.7675462962962963,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9944444444444444,
+   "0.003": 0.98,
+   "0.01": 0.9407407407407408,
+   "0.03": 0.8070370370370371,
+   "0.05": 0.6966666666666667,
+   "0.1": 0.49666666666666665,
+   "0.2": 0.22481481481481483
+  },
+  "first_try_by_mtu": {
+   "1500": 0.8094444444444444,
+   "1280": 0.7869444444444444,
+   "576": 0.7062499999999999
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 1.0,
+   "0.1": 0.9996296296296295,
+   "0.2": 0.9885185185185185
+  },
+  "success_by_mtu": {
+   "1500": 0.9991666666666666,
+   "1280": 0.9979166666666667,
+   "576": 0.9984722222222223
+  },
+  "median_ms_clean": 130.0,
+  "median_ms_mean": 347.3611111111111,
+  "handshake_bytes": 4678,
+  "packets": 10,
+  "extra_round_trips": 0,
+  "downgrade_rate_legacy_peer": 0.0,
+  "fails_with_legacy_peer": true,
+  "factor_importance": {
+   "loss": 0.09434356923941996,
+   "rtt_ms": 1.7034520274676212e-05,
+   "mtu": 0.0026686851747593932,
+   "peer_pq": 0.8009174566503149
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 15.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.85,
+    "median_ms": 300.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.6066666666666667,
+    "median_ms": 75.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 0.0,
+    "first_try_rate": 0.0,
+    "median_ms": null,
+    "downgraded": 0.0
+   }
+  }
+ },
+ "hybrid-kem-fallback": {
+  "loss_tolerance": 0.2,
+  "loss_tolerance_first_try": 0.003,
+  "success_rate_mean": 0.9981018518518519,
+  "first_try_rate_mean": 0.7666666666666667,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9907407407407407,
+   "0.003": 0.9774074074074074,
+   "0.01": 0.9355555555555556,
+   "0.03": 0.8044444444444445,
+   "0.05": 0.7055555555555555,
+   "0.1": 0.49222222222222217,
+   "0.2": 0.22740740740740742
+  },
+  "first_try_by_mtu": {
+   "1500": 0.8137500000000001,
+   "1280": 0.7827777777777777,
+   "576": 0.7034722222222222
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 1.0,
+   "0.1": 0.9985185185185185,
+   "0.2": 0.9862962962962963
+  },
+  "success_by_mtu": {
+   "1500": 0.9987499999999999,
+   "1280": 0.9987499999999999,
+   "576": 0.9968055555555555
+  },
+  "median_ms_clean": 130.0,
+  "median_ms_mean": 347.3611111111111,
+  "handshake_bytes": 4678,
+  "packets": 10,
+  "extra_round_trips": 0,
+  "downgrade_rate_legacy_peer": 1.0,
+  "fails_with_legacy_peer": false,
+  "factor_importance": {
+   "loss": 0.9283962404361408,
+   "rtt_ms": 0.00027270947458395785,
+   "mtu": 0.021718663415471576,
+   "peer_pq": 0.01182593509624291
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 15.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.8766666666666667,
+    "median_ms": 300.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.58,
+    "median_ms": 75.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.95,
+    "median_ms": 75.0,
+    "downgraded": 1.0
+   }
+  }
+ },
+ "full-pq": {
+  "loss_tolerance": 0.1,
+  "loss_tolerance_first_try": 0.001,
+  "success_rate_mean": 0.982962962962963,
+  "first_try_rate_mean": 0.5916666666666667,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9759259259259259,
+   "0.003": 0.9429629629629629,
+   "0.01": 0.8092592592592592,
+   "0.03": 0.5074074074074074,
+   "0.05": 0.3403703703703704,
+   "0.1": 0.13629629629629628,
+   "0.2": 0.021111111111111112
+  },
+  "first_try_by_mtu": {
+   "1500": 0.6420833333333333,
+   "1280": 0.6251388888888889,
+   "576": 0.5077777777777778
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 0.9988888888888889,
+   "0.1": 0.991111111111111,
+   "0.2": 0.8737037037037036
+  },
+  "success_by_mtu": {
+   "1500": 0.9929166666666668,
+   "1280": 0.9909722222222221,
+   "576": 0.965
+  },
+  "median_ms_clean": 274.44444444444446,
+  "median_ms_mean": 1153.6805555555557,
+  "handshake_bytes": 18117,
+  "packets": 35,
+  "extra_round_trips": 3,
+  "downgrade_rate_legacy_peer": 0.0,
+  "fails_with_legacy_peer": true,
+  "factor_importance": {
+   "loss": 0.21414570637271646,
+   "rtt_ms": 3.0568529298254117e-06,
+   "mtu": 0.005614345652896011,
+   "peer_pq": 0.5510716314169011
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 25.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.54,
+    "median_ms": 500.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.17,
+    "median_ms": 1275.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 0.0,
+    "first_try_rate": 0.0,
+    "median_ms": null,
+    "downgraded": 0.0
+   }
+  }
+ },
+ "full-pq-cached-cert": {
+  "loss_tolerance": 0.2,
+  "loss_tolerance_first_try": 0.003,
+  "success_rate_mean": 0.997824074074074,
+  "first_try_rate_mean": 0.7917129629629629,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9955555555555556,
+   "0.003": 0.9859259259259259,
+   "0.01": 0.9440740740740741,
+   "0.03": 0.8362962962962963,
+   "0.05": 0.7444444444444445,
+   "0.1": 0.5455555555555556,
+   "0.2": 0.28185185185185185
+  },
+  "first_try_by_mtu": {
+   "1500": 0.8108333333333334,
+   "1280": 0.8069444444444445,
+   "576": 0.757361111111111
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 1.0,
+   "0.1": 0.9981481481481482,
+   "0.2": 0.9844444444444443
+  },
+  "success_by_mtu": {
+   "1500": 0.9991666666666666,
+   "1280": 0.9976388888888889,
+   "576": 0.9966666666666667
+  },
+  "median_ms_clean": 130.0,
+  "median_ms_mean": 303.8888888888889,
+  "handshake_bytes": 3386,
+  "packets": 7,
+  "extra_round_trips": 0,
+  "downgrade_rate_legacy_peer": 0.0,
+  "fails_with_legacy_peer": true,
+  "factor_importance": {
+   "loss": 0.0786964328917303,
+   "rtt_ms": 3.633798536480628e-05,
+   "mtu": 0.0007926405837133995,
+   "peer_pq": 0.8384750746378749
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 15.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.8766666666666667,
+    "median_ms": 300.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.6233333333333333,
+    "median_ms": 75.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 0.0,
+    "first_try_rate": 0.0,
+    "median_ms": null,
+    "downgraded": 0.0
+   }
+  }
+ },
+ "full-pq-slh-dsa": {
+  "loss_tolerance": 0.03,
+  "loss_tolerance_first_try": 0.0,
+  "success_rate_mean": 0.924675925925926,
+  "first_try_rate_mean": 0.47875,
+  "first_try_by_loss": {
+   "0.0": 1.0,
+   "0.001": 0.9544444444444444,
+   "0.003": 0.857037037037037,
+   "0.01": 0.6107407407407407,
+   "0.03": 0.26481481481481484,
+   "0.05": 0.1262962962962963,
+   "0.1": 0.015555555555555557,
+   "0.2": 0.0011111111111111111
+  },
+  "first_try_by_mtu": {
+   "1500": 0.5273611111111111,
+   "1280": 0.5066666666666667,
+   "576": 0.4022222222222222
+  },
+  "success_by_loss": {
+   "0.0": 1.0,
+   "0.001": 1.0,
+   "0.003": 1.0,
+   "0.01": 1.0,
+   "0.03": 1.0,
+   "0.05": 0.9914814814814815,
+   "0.1": 0.8896296296296295,
+   "0.2": 0.5162962962962963
+  },
+  "success_by_mtu": {
+   "1500": 0.9716666666666667,
+   "1280": 0.9586111111111112,
+   "576": 0.84375
+  },
+  "median_ms_clean": 476.6666666666667,
+  "median_ms_mean": 2308.472222222222,
+  "handshake_bytes": 43755,
+  "packets": 83,
+  "extra_round_trips": 7,
+  "downgrade_rate_legacy_peer": 0.0,
+  "fails_with_legacy_peer": true,
+  "factor_importance": {
+   "loss": 0.28427499289875796,
+   "rtt_ms": 1.1871671510296821e-05,
+   "mtu": 0.0053664326578455775,
+   "peer_pq": 0.4100492249886399
+  },
+  "supervisory": {
+   "sup-clean-datacentre": {
+    "success_rate": 1.0,
+    "first_try_rate": 1.0,
+    "median_ms": 35.0,
+    "downgraded": 0.0
+   },
+   "sup-mobile": {
+    "success_rate": 1.0,
+    "first_try_rate": 0.37,
+    "median_ms": 1800.0,
+    "downgraded": 0.0
+   },
+   "sup-constrained-link": {
+    "success_rate": 0.99,
+    "first_try_rate": 0.023333333333333334,
+    "median_ms": 4575.0,
+    "downgraded": 0.0
+   },
+   "sup-legacy-peer": {
+    "success_rate": 0.0,
+    "first_try_rate": 0.0,
+    "median_ms": null,
+    "downgraded": 0.0
+   }
+  }
+ }
+}

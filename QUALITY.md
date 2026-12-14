@@ -194,6 +194,23 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
 * Remaining maintainer choices: the grids, the bounds of the search's threat model, the adversary catalogue, the
   packs' traffic numbers, and the verifier knowing the true break year in the integrity stress sets.
 
+## Follow-up in 1.0.0
+
+* **One engine, three tracks.** The decisions that make the results trustworthy (every condition rather than a
+  guess, named scenarios that are not forecasts, worst case rather than average as the headline, variance shares,
+  regret against the best reference, intervals and paired tests) are implemented once in `palimpsest/core.py` and
+  tested there without cryptography. A new track cannot quietly adopt weaker ones.
+* **The boundary is now written down and enforced.** `ESTIMATES.md` records what others have published about how
+  hard these algorithms are, with cost models and links, and a test fails if any scenario generator imports it.
+  `IMPLEMENTATIONS.md` says plainly that side-channel and fault-injection resistance are not measured here.
+* **The protocol track is honest about its halves**: real measured sizes, modelled network, stated in the module,
+  the report and the README.
+* **Checks that can fail.** The implementation checks were run against a deliberately broken KEM in the test
+  suite and caught it on five of eight checks; the two that passed are the ones a consistent-but-insecure
+  implementation should pass.
+* Remaining: no external review, one author, modelled networks, and the grids and adversary catalogue are still
+  the maintainer's.
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.
