@@ -1,10 +1,10 @@
 {
  "provenance_version": "1",
  "palimpsest": "1.1.0",
- "recorded_utc": "2026-12-14T14:47:51Z",
+ "recorded_utc": "2026-12-14T14:55:42Z",
  "git": {
-  "commit": "96755deb8d0bb33b286b006f156de7ee7f5e3dde",
-  "describe": "v1.0.0-3-g96755de",
+  "commit": "719e1039432120b62a4a9d8f5e695a5550d81e73",
+  "describe": "v1.0.0-5-g719e103",
   "dirty": true
  },
  "python": "3.13.18",

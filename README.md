@@ -134,6 +134,7 @@ python -m palimpsest.stress_integrity [--quick]        # integrity stress sets -
 python -m palimpsest.protocol                          # protocol stress sets -> STRESS_PROTOCOL.md (seconds)
 python -m palimpsest.implcheck                         # implementation checks -> IMPLEMENTATIONS.md
 python scripts/worst_case.py                           # search beyond the grids -> WORST_CASE.md (about 20 min)
+bash scripts/reproduce.sh [--quick]                    # everything above, then record provenance
 # evaluate your own entry and get a report card (scores, placement, diagnosis, suggestions, limits)
 python -m palimpsest.evaluate scheme  --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid --stress --search 80
 python -m palimpsest.evaluate agent   --agent llm --llm-model <model> --llm-base-url http://127.0.0.1:8080/v1 --pack ledger-jp --llm-format schema

@@ -15,8 +15,8 @@ python -m palimpsest.provenance  # then diff provenance.json against this one
 | | |
 | --- | --- |
 | Palimpsest | 1.1.0 |
-| Commit | `96755deb8d0bb33b286b006f156de7ee7f5e3dde` (working tree dirty) |
-| Recorded | 2026-12-14T14:47:51Z |
+| Commit | `719e1039432120b62a4a9d8f5e695a5550d81e73` (working tree dirty) |
+| Recorded | 2026-12-14T14:55:42Z |
 | Python | 3.13.18 on Linux x86_64, 2 cores |
 | `cryptography` | 50.0.1 |
 | `pqcrypto` | 1.0.0 |
