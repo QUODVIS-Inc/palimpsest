@@ -108,9 +108,17 @@ at all, more than any network condition.
 reference scheme except the hybrid, a condition in which it does worse than some other scheme. For the hybrid it
 found none, in any pack. This is evidence, not a proof.
 
-**Agents.** The first AI model evaluated (Qwen2.5-1.5B-Instruct, local, no API) chose the hybrid in 95% of
-decisions; in the fixed ML-KEM-flaw scenario it exposed 10-19% of records where every scripted baseline exposed
-none.
+**Agents.** Three open-weight models were run locally on two CPU cores, with no API access, on the supervisory
+scenarios of every pack (450 decisions each). Mean exposed share, lower is better: `hybrid-from-start` baseline
+0.19, **Qwen2.5-1.5B 0.22**, `follow-policy` 0.30, `react-on-warning` 0.47, **SmolLM2-1.7B 0.68**, do-nothing
+baseline 0.70, **Qwen2.5-0.5B 0.71**. Size is not the whole story and compliance is not judgement: the 0.5B
+model emits 156 invalid actions, and SmolLM2 at 1.7B keeps to the schema perfectly and still picks plain
+X25519 — the option a quantum computer breaks — in 391 of 450 decisions. Rerunning the 0.5B with decoding
+**constrained to the action schema** (`--llm-format schema`) removed every invalid action and moved its score
+not at all (0.71 either way): forced to choose, it chose X25519 in 429 of 450 decisions, which is what the
+fallback had been choosing for it. The methodological fix confirmed the earlier reading rather than overturning
+it — worth stating because it could have gone the other way. The largest model tried here is about 2B, because a 3.8B model needed two minutes per decision on
+two cores; larger models are what external submissions are for.
 
 ## Quick start
 

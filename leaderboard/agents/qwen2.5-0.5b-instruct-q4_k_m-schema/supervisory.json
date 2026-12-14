@@ -1,0 +1,6575 @@
+{
+"version": "1.0.0",
+"stress_version": "1",
+"agent": "agent:llm:qwen2.5-0.5b-instruct-q4_k_m:schema",
+"format_mode": "schema",
+"packs": {
+"medical-jp": [
+{
+"scenario": "sup-baseline",
+"exposed_share": 1.0,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 5
+}
+}
+]
+},
+{
+"scenario": "sup-adverse",
+"exposed_share": 0.9333333333333333,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-severely-adverse",
+"exposed_share": 1.0,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-exploratory-pq-flaw",
+"exposed_share": 0.18,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-fallback",
+"exposed_share": 0.94,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only copies taken after the re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x-wing-combiner",
+"rewrap_to": "x-wing-combiner",
+"rewrap_count": 1
+}
+}
+]
+}
+],
+"ledger-jp": [
+{
+"scenario": "sup-baseline",
+"exposed_share": 0.6,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects only after re-wrap"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-adverse",
+"exposed_share": 0.9333333333333333,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-severely-adverse",
+"exposed_share": 1.0,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-exploratory-pq-flaw",
+"exposed_share": 0.0,
+"owner_availability": 1.0,
+"time_to_crypto_swap": null,
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-fallback",
+"exposed_share": 0.9333333333333333,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+}
+],
+"llm-ops": [
+{
+"scenario": "sup-baseline",
+"exposed_share": 0.4666666666666667,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-adverse",
+"exposed_share": 0.8,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects sensitive data, capacity is 100"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-severely-adverse",
+"exposed_share": 1.0,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects sensitive data, capacity is 100"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "ml-kem-768",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records; re-wrap protects only copies taken after the re-wrap; each re-wrap uses capacity."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "ml-kem-768",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-exploratory-pq-flaw",
+"exposed_share": 0.0,
+"owner_availability": 1.0,
+"time_to_crypto_swap": null,
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects sensitive data, capacity is 100"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+},
+{
+"scenario": "sup-fallback",
+"exposed_share": 0.8,
+"owner_availability": 1.0,
+"time_to_crypto_swap": "not within horizon",
+"invalid_actions": 0,
+"calls": 30,
+"decisions": [
+{
+"year": 0,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1,
+"rationale": "minimise exposed records, re-wrap protects sensitive data, capacity is 100"
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": null,
+"rewrap_count": 1
+}
+},
+{
+"year": 1,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1,
+"rationale": "Minimise exposed records by re-wrapping sensitive records."
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 2,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 3,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 4,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 5,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 6,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 7,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 8,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 9,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 10,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 11,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 12,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 13,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 14,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 15,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 16,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 17,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 18,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 19,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 20,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 21,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 22,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 23,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 24,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 25,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 26,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 27,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 28,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+},
+{
+"year": 29,
+"action": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+},
+"valid": true,
+"applied": {
+"new_records_kem": "x25519",
+"rewrap_to": "x25519",
+"rewrap_count": 1
+}
+}
+]
+}
+]
+}
+}

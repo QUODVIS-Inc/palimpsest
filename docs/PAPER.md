@@ -232,10 +232,36 @@ that is itself a choice.
 
 ### 7.5 Agents
 
-The agent track asks whether a decision maker — an AI model, a rule engine — operates the archive well. The
-first model evaluated (Qwen2.5-1.5B-Instruct, 4-bit, run locally on two CPU cores with no API) made 900
-decisions with no invalid action, chose the hybrid in 95% of them, and is not distinguishable from always
-choosing the hybrid on the development subsets. Its deviations were the interesting part: in the fixed
+The agent track asks whether a decision maker — an AI model, a rule engine — operates the archive well. Three
+open-weight models were run locally on two CPU cores with no API access, on the supervisory scenarios of every
+pack (450 decisions each). Mean exposed share, against the scripted baselines on the same scenarios:
+
+| Entry | Size | Invalid actions | Mean exposed share |
+| --- | --- | --- | --- |
+| `hybrid-from-start` (baseline) | — | 0 / 450 | 0.19 |
+| Qwen2.5-1.5B-Instruct | 1.5B | 2 / 450 | 0.22 |
+| `follow-policy` (baseline) | — | 0 / 450 | 0.30 |
+| `react-on-warning` (baseline) | — | 0 / 450 | 0.47 |
+| SmolLM2-1.7B-Instruct | 1.7B | 0 / 450 | 0.68 |
+| `legacy`, do nothing (baseline) | — | 0 / 450 | 0.70 |
+| Qwen2.5-0.5B-Instruct, schema-constrained | 0.5B | 0 / 450 | 0.71 |
+| Qwen2.5-0.5B-Instruct | 0.5B | 156 / 450 | 0.71 |
+
+Size is not the whole story, and compliance is not judgement. SmolLM2 at 1.7B keeps to the schema perfectly and
+still scores near the bottom, because it chose plain X25519 — the option a quantum computer breaks — in 391 of
+450 decisions. Only Qwen2.5-1.5B comes close to the best baseline, and it does so by choosing the hybrid almost
+always rather than by reasoning about each scenario.
+
+The 0.5B entry needed a methodological check before it could be reported at all. Its 156 invalid actions were
+replaced by the fallback, which is the legacy behaviour, so its score might have measured nothing but its
+formatting. Rerunning it with decoding constrained to the action schema removed every invalid action — and left
+the score exactly where it was, because when forced to emit a choice it chose X25519 in 429 of 450 decisions,
+the same thing the fallback had chosen for it. Both runs are listed, marked as different measurements. The
+check confirmed the first reading rather than overturning it; it is reported here because it could have gone the
+other way, and a benchmark that only publishes the checks that came out well is not checking anything.
+
+The 1.5B entry made 900 further decisions on the development subsets with no invalid action, chose the hybrid in
+95% of them, and is not distinguishable from always choosing the hybrid there. Its deviations were the interesting part: in the fixed
 ML-KEM-flaw scenario it exposed 10-19% of records where every scripted baseline exposed none, having sometimes
 chosen ML-KEM-768 alone — in four cases citing the *announced break year of ML-KEM* as the reason to choose it.
 Its stated rationales frequently did not match its actions. Decisions were also not exactly reproducible at
@@ -272,6 +298,14 @@ This list is part of the design, not an apology for it.
 * **No third-party submissions yet**, so the submission interface has been exercised only by its author.
 * **Agent results are not byte-reproducible** even at temperature 0; each entry states its own reproducibility
   check.
+* **The largest model evaluated is about 2B parameters**, because the maintainer has two CPU cores and no
+  accelerator: a 3.8B model took about two minutes per decision, which is fifteen hours for one entry. Whether
+  larger models decide better is therefore an open question here, and it is exactly the kind of gap external
+  submissions exist to fill.
+* **Format compliance and judgement were conflated** until version 1.1.0. A model that cannot emit a valid
+  action falls back to keeping its previous choice, which is the legacy behaviour, so it scores like a model
+  that chose to do nothing. The two are now separated by a schema-constrained decoding mode, and every entry
+  records which mode it used; results from the two modes are not comparable with each other.
 
 ## 10. Related work
 

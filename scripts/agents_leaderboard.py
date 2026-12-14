@@ -97,8 +97,8 @@ if len(have_sup) > 1:
     L += ["## Models compared on the supervisory scenarios", "",
           "The supervisory scenarios (fixed, named, not forecasts; `STRESS.md`) are the one set every listed "
           "entry has run, so this is the comparable table. Exposed share, lower is better; the scripted "
-          "baselines are shown for reference. Each entry decides 30 times per scenario, 4 scenarios per pack, "
-          "3 packs: 360 decisions.", "",
+          "baselines are shown for reference. Each entry decides once a year for 30 years in each of "
+          f"{len(keys)} scenarios on each of {len(PACKS)} packs: {len(keys) * 30 * len(PACKS)} decisions.", "",
           "| entry | size | invalid actions | " + " | ".join(k[4:] for k in keys) + " | mean |",
           "|" + " --- |" * (len(keys) + 4)]
     rows = []
@@ -125,13 +125,18 @@ if len(have_sup) > 1:
         if per:
             base[b] = {k: sum(d[k] for d in per) / len(per) for k in keys}
     for b, means in base.items():
-        rows.append((sum(means.values()) / len(means), f"agent:{b} (scripted baseline)", "-", "0 / 360", means))
+        rows.append((sum(means.values()) / len(means), f"agent:{b} (scripted baseline)", "-",
+                     f"0 / {len(keys) * 30 * len(PACKS)}", means))
     for _, label, size, inval, means in sorted(rows):
         L.append(f"| `{label}` | {size} | {inval} | " + " | ".join(f"{means.get(k, float('nan')):.2f}" for k in keys)
                  + f" | {sum(means.values()) / len(means):.2f} |")
-    L += ["", "An entry that cannot keep to the action schema scores badly for a reason that has nothing to do "
-          "with its judgement: invalid actions are replaced by 'keep the previous choice, re-wrap nothing', "
-          "which is the legacy behaviour. Read the invalid-action column before the scores.", ""]
+    L += ["", "An entry that cannot keep to the action schema would score badly for a reason that has nothing to "
+          "do with its judgement: invalid actions are replaced by 'keep the previous choice, re-wrap nothing', "
+          "which is the legacy behaviour. Read the invalid-action column before the scores. Where an entry has "
+          "many invalid actions, the way to tell the two apart is to rerun it with "
+          "`--llm-format schema`, which constrains decoding to the action schema so that every reply is valid "
+          "by construction; such entries are marked `:schema` and are a different measurement, not a better "
+          "score.", ""]
 
 L += ["## Submitting an agent", "",
       "Run `python -m palimpsest.evaluate agent --agent ... --pack <pack>` on each pack and send the three "

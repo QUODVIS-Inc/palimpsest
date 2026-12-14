@@ -1,10 +1,10 @@
 {
  "provenance_version": "1",
- "palimpsest": "1.0.0",
- "recorded_utc": "2026-12-14T11:30:33Z",
+ "palimpsest": "1.1.0",
+ "recorded_utc": "2026-12-14T14:47:51Z",
  "git": {
-  "commit": "ec0c97f791510c65eab1cfec31b4266f4cd5fda1",
-  "describe": "v1.0.0-1-gec0c97f",
+  "commit": "96755deb8d0bb33b286b006f156de7ee7f5e3dde",
+  "describe": "v1.0.0-3-g96755de",
   "dirty": true
  },
  "python": "3.13.18",
@@ -34,10 +34,31 @@
   "ml-dsa-65 selected": "pqclean"
  },
  "models": {
+  "qwen2.5-0.5b-instruct-q4_k_m": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF, file qwen2.5-0.5b-instruct-q4_k_m.gguf (apache-2.0)",
+   "model revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+   "file sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+   "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+   "adapter": "built-in LLMAgent (temperature 0, no history), agent API 1, prompt version 2"
+  },
+  "qwen2.5-0.5b-instruct-q4_k_m-schema": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF, file qwen2.5-0.5b-instruct-q4_k_m.gguf (apache-2.0)",
+   "model revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+   "file sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+   "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+   "adapter": "built-in LLMAgent, schema-constrained decoding (temperature 0, no history), agent API 1, prompt version 2"
+  },
   "qwen2.5-1.5b-instruct-q4_k_m": {
    "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF, file qwen2.5-1.5b-instruct-q4_k_m.gguf (Apache-2.0)",
    "model revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
    "file sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+   "adapter": "built-in LLMAgent (temperature 0, no history), agent API 1, prompt version 2"
+  },
+  "smollm2-1.7b-instruct-q4_k_m": {
+   "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF, file smollm2-1.7b-instruct-q4_k_m.gguf (apache-2.0)",
+   "model revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+   "file sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
    "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
    "adapter": "built-in LLMAgent (temperature 0, no history), agent API 1, prompt version 2"
   }
@@ -74,8 +95,8 @@
    "command": "python scripts/worst_case.py"
   },
   "LEADERBOARD_AGENTS.md": {
-   "sha256": "4408b7b1306b4ec9876d8a4816d485644be58e3c40fea714447380d4d2d84b1a",
-   "bytes": 10150,
+   "sha256": "6c95a96044e1f9a0750980fe5e9bbc8797d19057a8f85548689651db9d7488d8",
+   "bytes": 23991,
    "command": "python scripts/agents_leaderboard.py"
   },
   "leaderboard/stress_summary.json": {

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+* **Schema-constrained decoding for agents** (`--llm-format schema`): the endpoint is asked to constrain decoding to the action schema, so every reply is a valid action by construction and a score measures decisions rather than formatting. Entries record which mode they used and are marked `:schema`; the two modes are different measurements and are never presented as the same one.
+* **Three more models on the agent leaderboard**, all run locally on two CPU cores with no API access, on the supervisory scenarios of every pack (450 decisions each). Mean exposed share: `hybrid-from-start` 0.19, Qwen2.5-1.5B 0.22, `follow-policy` 0.30, `react-on-warning` 0.47, SmolLM2-1.7B 0.68, do-nothing 0.70, Qwen2.5-0.5B 0.71. A cross-model table on the supervisory scenarios is the comparable view.
+* Finding, and the check behind it: the 0.5B model emitted 156 invalid actions of 450, which could have meant its score measured formatting rather than judgement. Rerunning it with schema-constrained decoding removed every invalid action and left the score unchanged at 0.71 — forced to choose, it chose plain X25519 in 429 of 450 decisions. Both runs are listed. SmolLM2-1.7B, with perfect schema compliance, scores barely better than doing nothing because it chooses X25519 in 391 of 450 decisions: compliance and judgement are separate abilities.
+* Models larger than about 2B could not be evaluated here: a 3.8B model needed about two minutes per decision on two cores, fifteen hours for one entry. Stated as a limitation of the maintainer's hardware, and as the gap external submissions exist to fill.
+* **`--quick` profiles** for both stress commands: a coarser grid that finishes in 90 seconds and 2 minutes instead of 20 and 40, for a first look. Timings in the README are now stated per core count.
+* **Reproducibility bundle**: `palimpsest/provenance.py`, `REPRODUCE.md` and `requirements.lock` record the environment, the model file hashes and the SHA-256 of every generated document; `scripts/reproduce.sh` regenerates them all with one command.
+* **Technical report** (`docs/PAPER.md`): the design, the results and the limitations in one citable document. **Review guide** (`docs/REVIEW_REQUEST.md`): where this work is on topic and what to ask for, which is the flaw rather than the endorsement.
+* Results from versions 0.3-0.6, whose break years came from the maintainer's priors, moved to `docs/legacy/` with a pointer to what replaced them.
+* 265 tests.
+
 ## 1.0.0
 * Archived on Zenodo: DOI 10.5281/zenodo.25187282.
 * **Common engine** (`palimpsest/core.py`): grids, worst-case thresholds, variance shares, intervals and paired tests, the regret search and the report-card writer now live in one module with no knowledge of cryptography, and the tracks inherit them. `palimpsest/tracks.py` is the registry of what can be submitted; kinds never share a leaderboard and a test enforces it. Behaviour of the existing tracks is unchanged.

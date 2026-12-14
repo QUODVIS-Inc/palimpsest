@@ -211,6 +211,21 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
 * Remaining: no external review, one author, modelled networks, and the grids and adversary catalogue are still
   the maintainer's.
 
+## Follow-up in 1.1.0
+
+* **A conflated measurement was found and separated.** Until now a model that could not emit a valid action
+  scored like one that chose to do nothing, because invalid actions fall back to the legacy behaviour. The
+  schema-constrained mode separates the two. Run on the 0.5B entry, it removed all 156 invalid actions and left
+  the score unchanged, so the original reading was right — but it was right by luck until it was checked, and
+  both runs are published.
+* **Three models instead of one** on the agent leaderboard, including two of similar size from different
+  families, which is what shows that schema compliance and judgement are separate abilities.
+* **Reproducibility is now checkable rather than asserted**: `REPRODUCE.md` carries the hash of every generated
+  document and the environment that produced it, and a test verifies the determinism claim on the cheapest
+  documents.
+* **Known ceiling**: nothing above about 2B parameters has been evaluated, because of the maintainer's
+  hardware. This is recorded in the report and the README rather than left for a reader to notice.
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.

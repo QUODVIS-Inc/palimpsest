@@ -1,0 +1,14 @@
+{
+ "label": "agent:llm:qwen2.5-0.5b-instruct-q4_k_m-schema",
+ "description": "The same model as the entry above, run with decoding constrained to the action schema, to find out whether its score measured its judgement or only its formatting. The answer is its judgement: invalid actions fell from 156 of 450 to 0, and the mean exposed share did not move (0.71 either way). Forced to emit a choice, it chose plain X25519 in 429 of 450 decisions — the same thing the fallback did for it when its replies were unparseable. The methodological fix confirmed the earlier reading instead of overturning it, which is worth stating precisely because it could have gone the other way.",
+ "details": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF, file qwen2.5-0.5b-instruct-q4_k_m.gguf (apache-2.0)",
+  "parameters": "0.5B",
+  "model revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "file sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "server": "llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0",
+  "adapter": "built-in LLMAgent, schema-constrained decoding (temperature 0, no history), agent API 1, prompt version 2",
+  "run by": "the maintainer, 2026-12-14, with no API access",
+  "note": "Schema-constrained mode; not comparable with free-mode entries as a measurement, though here the two agree exactly."
+ }
+}

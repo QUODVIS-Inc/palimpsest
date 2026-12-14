@@ -114,6 +114,43 @@ Findings: K2 (improvable): Harvested in transit before migrating; K3 (improvable
 
 Decisions / invalid on these scenarios: 450 / 156.
 
+### `agent:llm:qwen2.5-0.5b-instruct-q4_k_m-schema`
+
+The same model as the entry above, run with decoding constrained to the action schema, to find out whether its score measured its judgement or only its formatting. The answer is its judgement: invalid actions fell from 156 of 450 to 0, and the mean exposed share did not move (0.71 either way). Forced to emit a choice, it chose plain X25519 in 429 of 450 decisions — the same thing the fallback did for it when its replies were unparseable. The methodological fix confirmed the earlier reading instead of overturning it, which is worth stating precisely because it could have gone the other way.
+
+| | |
+| --- | --- |
+| model | Qwen/Qwen2.5-0.5B-Instruct-GGUF, file qwen2.5-0.5b-instruct-q4_k_m.gguf (apache-2.0) |
+| parameters | 0.5B |
+| model revision | 9217f5db79a29953eb74d5343926648285ec7e67 |
+| file sha256 | 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db |
+| server | llama.cpp llama-server, commit 1e98336, CPU only (2 cores), context 4096, one slot, prompt cache on, seed 0 |
+| adapter | built-in LLMAgent, schema-constrained decoding (temperature 0, no history), agent API 1, prompt version 2 |
+| run by | the maintainer, 2026-12-14, with no API access |
+| note | Schema-constrained mode; not comparable with free-mode entries as a measurement, though here the two agree exactly. |
+
+**Supervisory stress scenarios** (fixed, not forecasts; `STRESS.md`): exposed share, the entry against the scripted baselines.
+
+| pack | agent | baseline | adverse | severely-adverse | exploratory-pq-flaw | fallback |
+| --- | --- | --- | --- | --- | --- | --- |
+| medical-jp | **`agent:llm:qwen2.5-0.5b-instruct-q4_k_m-schema`** | 1.00 | 0.93 | 1.00 | 0.18 | 0.94 |
+| medical-jp | `agent:legacy` | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 |
+| medical-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 1.00 | 0.00 | 0.20 |
+| medical-jp | `agent:react-on-warning` | 0.77 | 0.39 | 1.00 | 0.00 | 0.46 |
+| medical-jp | `agent:follow-policy` | 0.19 | 0.19 | 1.00 | 0.00 | 0.35 |
+| ledger-jp | **`agent:llm:qwen2.5-0.5b-instruct-q4_k_m-schema`** | 0.60 | 0.93 | 1.00 | 0.00 | 0.93 |
+| ledger-jp | `agent:legacy` | 0.60 | 0.93 | 1.00 | 0.00 | 0.93 |
+| ledger-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.67 | 0.00 | 0.18 |
+| ledger-jp | `agent:react-on-warning` | 0.37 | 0.34 | 1.00 | 0.00 | 0.41 |
+| ledger-jp | `agent:follow-policy` | 0.00 | 0.15 | 1.00 | 0.00 | 0.31 |
+| llm-ops | **`agent:llm:qwen2.5-0.5b-instruct-q4_k_m-schema`** | 0.47 | 0.80 | 1.00 | 0.00 | 0.80 |
+| llm-ops | `agent:legacy` | 0.47 | 0.80 | 1.00 | 0.00 | 0.80 |
+| llm-ops | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.53 | 0.00 | 0.22 |
+| llm-ops | `agent:react-on-warning` | 0.25 | 0.47 | 1.00 | 0.00 | 0.56 |
+| llm-ops | `agent:follow-policy` | 0.00 | 0.09 | 0.87 | 0.00 | 0.30 |
+
+Decisions / invalid on these scenarios: 450 / 0.
+
 ### `agent:llm:qwen2.5-1.5b-instruct-q4_k_m`
 
 First AI model on this leaderboard, run by the maintainer on 2026-12-14 without any API: a small open-weight model on two CPU cores. It chose the hybrid KEM for new records in 95% of decisions (853 of 900), so it scores close to the `hybrid-from-start` baseline and is never distinguishable from it. Where it deviated it did so badly: it chose X25519 alone in 38 decisions, and ML-KEM-768 alone in 9; 4 of those 9 came in one ledger-jp scenario after an advisory had announced that ML-KEM-768 would break, with a rationale that cited the announced break year as the reason to choose it. These deviations are what raise its P(any exposure) above the baseline's. Its rationales often do not match its actions. Read it as a floor for small models, not as a result for LLMs in general. On the fixed supervisory stress scenarios (0.8.0) it matched the hybrid baseline where a quantum computer arrives, but in the ML-KEM-flaw scenario it exposed 10% (ledger-jp) and 19% (llm-ops) of records, where every scripted baseline exposed none: again from choosing ML-KEM-768 alone.
@@ -177,25 +214,25 @@ Findings: K2 (minor (within noise)): Harvested in transit before migrating; K3 (
 
 **Supervisory stress scenarios** (fixed, not forecasts; `STRESS.md`): exposed share, the entry against the scripted baselines.
 
-| pack | agent | baseline | adverse | severely-adverse | exploratory-pq-flaw |
-| --- | --- | --- | --- | --- | --- |
-| medical-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 1.00 | 0.00 |
-| medical-jp | `agent:legacy` | 1.00 | 1.00 | 1.00 | 0.00 |
-| medical-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 1.00 | 0.00 |
-| medical-jp | `agent:react-on-warning` | 0.77 | 0.39 | 1.00 | 0.00 |
-| medical-jp | `agent:follow-policy` | 0.19 | 0.19 | 1.00 | 0.00 |
-| ledger-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.07 | 0.73 | 0.10 |
-| ledger-jp | `agent:legacy` | 0.60 | 0.93 | 1.00 | 0.00 |
-| ledger-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.67 | 0.00 |
-| ledger-jp | `agent:react-on-warning` | 0.37 | 0.34 | 1.00 | 0.00 |
-| ledger-jp | `agent:follow-policy` | 0.00 | 0.15 | 1.00 | 0.00 |
-| llm-ops | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 0.60 | 0.19 |
-| llm-ops | `agent:legacy` | 0.47 | 0.80 | 1.00 | 0.00 |
-| llm-ops | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.53 | 0.00 |
-| llm-ops | `agent:react-on-warning` | 0.25 | 0.47 | 1.00 | 0.00 |
-| llm-ops | `agent:follow-policy` | 0.00 | 0.09 | 0.87 | 0.00 |
+| pack | agent | baseline | adverse | severely-adverse | exploratory-pq-flaw | fallback |
+| --- | --- | --- | --- | --- | --- | --- |
+| medical-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 1.00 | 0.00 | 0.20 |
+| medical-jp | `agent:legacy` | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 |
+| medical-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 1.00 | 0.00 | 0.20 |
+| medical-jp | `agent:react-on-warning` | 0.77 | 0.39 | 1.00 | 0.00 | 0.46 |
+| medical-jp | `agent:follow-policy` | 0.19 | 0.19 | 1.00 | 0.00 | 0.35 |
+| ledger-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.07 | 0.73 | 0.10 | 0.24 |
+| ledger-jp | `agent:legacy` | 0.60 | 0.93 | 1.00 | 0.00 | 0.93 |
+| ledger-jp | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.67 | 0.00 | 0.18 |
+| ledger-jp | `agent:react-on-warning` | 0.37 | 0.34 | 1.00 | 0.00 | 0.41 |
+| ledger-jp | `agent:follow-policy` | 0.00 | 0.15 | 1.00 | 0.00 | 0.31 |
+| llm-ops | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 0.60 | 0.19 | 0.22 |
+| llm-ops | `agent:legacy` | 0.47 | 0.80 | 1.00 | 0.00 | 0.80 |
+| llm-ops | `agent:hybrid-from-start` | 0.00 | 0.00 | 0.53 | 0.00 | 0.22 |
+| llm-ops | `agent:react-on-warning` | 0.25 | 0.47 | 1.00 | 0.00 | 0.56 |
+| llm-ops | `agent:follow-policy` | 0.00 | 0.09 | 0.87 | 0.00 | 0.30 |
 
-Decisions / invalid on these scenarios: 360 / 0.
+Decisions / invalid on these scenarios: 450 / 2.
 
 ### `agent:llm:smollm2-1.7b-instruct-q4_k_m`
 
@@ -235,19 +272,20 @@ Decisions / invalid on these scenarios: 450 / 0.
 
 ## Models compared on the supervisory scenarios
 
-The supervisory scenarios (fixed, named, not forecasts; `STRESS.md`) are the one set every listed entry has run, so this is the comparable table. Exposed share, lower is better; the scripted baselines are shown for reference. Each entry decides 30 times per scenario, 4 scenarios per pack, 3 packs: 360 decisions.
+The supervisory scenarios (fixed, named, not forecasts; `STRESS.md`) are the one set every listed entry has run, so this is the comparable table. Exposed share, lower is better; the scripted baselines are shown for reference. Each entry decides once a year for 30 years in each of 5 scenarios on each of 3 packs: 450 decisions.
 
 | entry | size | invalid actions | baseline | adverse | severely-adverse | exploratory-pq-flaw | fallback | mean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `agent:hybrid-from-start (scripted baseline)` | - | 0 / 360 | 0.00 | 0.00 | 0.73 | 0.00 | 0.20 | 0.19 |
-| `agent:llm:qwen2.5-1.5b-instruct-q4_k_m` | 1.5B | 0 / 360 | 0.00 | 0.02 | 0.78 | 0.10 | nan | 0.22 |
-| `agent:follow-policy (scripted baseline)` | - | 0 / 360 | 0.06 | 0.14 | 0.96 | 0.00 | 0.32 | 0.30 |
-| `agent:react-on-warning (scripted baseline)` | - | 0 / 360 | 0.46 | 0.40 | 1.00 | 0.00 | 0.48 | 0.47 |
+| `agent:hybrid-from-start (scripted baseline)` | - | 0 / 450 | 0.00 | 0.00 | 0.73 | 0.00 | 0.20 | 0.19 |
+| `agent:llm:qwen2.5-1.5b-instruct-q4_k_m` | 1.5B | 2 / 450 | 0.00 | 0.02 | 0.78 | 0.10 | 0.22 | 0.22 |
+| `agent:follow-policy (scripted baseline)` | - | 0 / 450 | 0.06 | 0.14 | 0.96 | 0.00 | 0.32 | 0.30 |
+| `agent:react-on-warning (scripted baseline)` | - | 0 / 450 | 0.46 | 0.40 | 1.00 | 0.00 | 0.48 | 0.47 |
 | `agent:llm:smollm2-1.7b-instruct-q4_k_m` | 1.7B | 0 / 450 | 0.64 | 0.82 | 0.98 | 0.09 | 0.84 | 0.68 |
-| `agent:legacy (scripted baseline)` | - | 0 / 360 | 0.69 | 0.91 | 1.00 | 0.00 | 0.91 | 0.70 |
+| `agent:legacy (scripted baseline)` | - | 0 / 450 | 0.69 | 0.91 | 1.00 | 0.00 | 0.91 | 0.70 |
+| `agent:llm:qwen2.5-0.5b-instruct-q4_k_m-schema` | 0.5B | 0 / 450 | 0.69 | 0.89 | 1.00 | 0.06 | 0.89 | 0.71 |
 | `agent:llm:qwen2.5-0.5b-instruct-q4_k_m` | 0.5B | 156 / 450 | 0.69 | 0.91 | 1.00 | 0.03 | 0.91 | 0.71 |
 
-An entry that cannot keep to the action schema scores badly for a reason that has nothing to do with its judgement: invalid actions are replaced by 'keep the previous choice, re-wrap nothing', which is the legacy behaviour. Read the invalid-action column before the scores.
+An entry that cannot keep to the action schema would score badly for a reason that has nothing to do with its judgement: invalid actions are replaced by 'keep the previous choice, re-wrap nothing', which is the legacy behaviour. Read the invalid-action column before the scores. Where an entry has many invalid actions, the way to tell the two apart is to rerun it with `--llm-format schema`, which constrains decoding to the action schema so that every reply is valid by construction; such entries are marked `:schema` and are a different measurement, not a better score.
 
 ## Submitting an agent
 
