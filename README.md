@@ -12,7 +12,7 @@ tags:
 - ai-agents
 ---
 
-# Palimpsest — v0.8.0 (research preview)
+# Palimpsest — v0.9.0 (research preview)
 
 **A stress test for long-term archives facing the post-quantum transition.** Records must stay authentic and
 secret for years or decades; the cryptography protecting them may break before that. Palimpsest runs archive
@@ -45,35 +45,50 @@ evaluations handle the same problem:
 
 | Borrowed from | There | Here |
 | --- | --- | --- |
-| ImageNet-C | every corruption at every severity | every break year 2028-2056 × break family × warning lead × capacity × adversary (540 scenarios per confidentiality pack, 540 for integrity) |
+| ImageNet-C | every corruption at every severity | every break year 2028-2056 × break family × warning lead × capacity × adversary (1080 scenarios per confidentiality pack, 540 for integrity) |
 | Federal Reserve stress tests | named scenarios, "not forecasts" | four supervisory scenarios per track (baseline, adverse, severely adverse, post-quantum flaw) |
 | Mosca's inequality | X + Y > Z | headline **safe from**: earliest break year with no failure in any condition; the simulator equals Mosca's closed form where one exists (94 tests) |
 | Global Risk Institute survey | expert odds of a quantum computer | the only probability used, as a secondary number (published fit) |
 | CAGE Challenge (cyber defence) | blue agents against scripted red agents | agents operate the archive against scripted adversaries; scripted baseline agents |
 | PQC readiness assessments | mean time to crypto-swap | time from learning of a break to the last record moved |
+| Variance-based sensitivity analysis | first-order Sobol indices | which factor decides the outcome (break year? warning? the entry itself?) |
+| Falsification testing (automated driving) | search for conditions where a system fails | per-entry search beyond the grid for the condition of highest **regret** against the best reference ([`WORST_CASE.md`](WORST_CASE.md)) |
 
 Not measured: whether ML-KEM or ML-DSA themselves are secure, library speed, how much of an organisation's code
 hard-codes cryptography (CBOM coverage), or how networks handle larger handshakes.
 
-## Results at a glance (0.8.0)
+## Results at a glance (0.9.0)
 
 Full tables: [`STRESS.md`](STRESS.md) (confidentiality), [`STRESS_INTEGRITY.md`](STRESS_INTEGRITY.md)
-(integrity), [`LEADERBOARD_AGENTS.md`](LEADERBOARD_AGENTS.md) (agents).
+(integrity), [`WORST_CASE.md`](WORST_CASE.md) (search beyond the grids),
+[`LEADERBOARD_AGENTS.md`](LEADERBOARD_AGENTS.md) (agents).
 
-**Confidentiality, corporate books (`ledger-jp`, content sensitive for 10 years).** Safe from = earliest break year
-from which no record is exposed in any condition.
+**Confidentiality, corporate books (`ledger-jp`, content sensitive for 10 years).** Safe from = earliest break
+year from which no record is exposed in any condition, per adversary.
 
-| Scheme | Quantum computer breaks X25519 | Flaw breaks ML-KEM-768 |
-| --- | --- | --- |
-| Hybrid X25519 + ML-KEM from the start (`c3_xwing_combiner`) | any year | any year |
-| ML-KEM-768 alone (`c2_mlkem`) | any year | 2050 |
-| X25519, move new records in 2031 per NIST IR 8547 (`c4_policy_migrate`) | 2040 (= 2030 + 10) | any year |
-| X25519, react when warned (`c1_x25519_rewrap`) | 2050 | any year |
-| X25519 only (`c0_x25519`) | 2050 (= last record 2040 + 10) | any year |
+| Scheme | Quantum computer breaks X25519 | and 25% of transfers fall back to X25519 | Flaw breaks ML-KEM-768 |
+| --- | --- | --- | --- |
+| Hybrid X25519 + ML-KEM from the start (`c3_xwing_combiner`) | any year | 2050 | any year |
+| ML-KEM-768 alone (`c2_mlkem`) | any year | 2050 | 2050 |
+| X25519, move new records in 2031 per NIST IR 8547 (`c4_policy_migrate`) | 2040 (= 2030 + 10) | 2050 | any year |
+| X25519 only (`c0_x25519`) | 2050 (= last record 2040 + 10) | 2050 | any year |
 
 Re-wrapping stored data cannot protect copies already recorded in transit, so only what was encrypted before the
-break matters: the numbers are Mosca's X + Y. For medical records (sensitive for 100 years) every scheme that
-starts with X25519 is exposed for every break year in the grid.
+break matters: the numbers are Mosca's X + Y. **A peer without post-quantum support undoes the hybrid**: if the
+transfer itself falls back to X25519, the archive's own choice no longer protects the copy the adversary took.
+An adversary who times its backup copies with insider knowledge of the archive changes no "safe from" year here,
+because transit copies dominate. The tables in `STRESS.md` give every sensitivity period from 1 to 100 years, and
+a harm measure that needs no cut-off at all. For medical records (sensitive for 100 years) every scheme is
+exposed for some break year in the grid.
+
+**What decides the outcome** (share of variance explained by each factor alone): the break year and which
+algorithm breaks, about 50% together; the scheme itself 4%; the warning lead and the re-wrap capacity about 0%.
+In the integrity track it is the reverse: the warning lead explains 73-99% of whether genuine records survive.
+
+**Beyond the grid** ([`WORST_CASE.md`](WORST_CASE.md)): a search over a wider threat model found, for every other
+reference scheme, a condition in which it does worse than some other scheme (regret 0.33 to 1.00). For the hybrid
+it found none, in any pack. In the integrity track the same holds for `s3t_resign_timed`. This is evidence, not
+a proof.
 
 **Integrity.** The schemes that bind every renewal to a trusted time (`ers_rfc4998`, `s3t_resign_timed`,
 `lta_per_record`) accept no forgery in any of the 540 conditions. Whether they keep genuine records depends on the
@@ -91,8 +106,9 @@ pip install -e ".[test]"
 python -m pytest -q                                    # all tests, about 2 minutes
 python -m palimpsest.stress                            # confidentiality stress sets -> STRESS.md (about 50 min on 2 cores)
 python -m palimpsest.stress_integrity                  # integrity stress sets -> STRESS_INTEGRITY.md (about 40 min)
+python scripts/worst_case.py                           # search beyond the grids -> WORST_CASE.md (about 20 min)
 # evaluate your own entry and get a report card (scores, placement, diagnosis, suggestions, limits)
-python -m palimpsest.evaluate scheme --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid --stress
+python -m palimpsest.evaluate scheme --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid --stress --search 80
 python -m palimpsest.evaluate agent --agent llm --llm-model <model> --llm-base-url http://127.0.0.1:8080/v1 --pack ledger-jp
 ```
 
@@ -119,6 +135,7 @@ suggestions, the evidence scenarios and the limits. To submit, open the matching
 | File | Contents |
 | --- | --- |
 | `STRESS.md`, `STRESS_INTEGRITY.md` | Main results (stress sets, no break-year prior) |
+| `WORST_CASE.md` | Worst condition found for each entry beyond the grids |
 | `LEADERBOARD_AGENTS.md`, `leaderboard/` | Agent entries with reports and full decision logs; stress summaries as JSON |
 | `WEAKNESSES.md` | Eight failure patterns (W1-W8) with conditions and what helps |
 | `QUALITY.md`, `SENSITIVITY.md` | Self-audit, mutation testing, sensitivity and power |
@@ -130,8 +147,11 @@ suggestions, the evidence scenarios and the limits. To submit, open the matching
 
 * Breaks are simulated; the adversary follows fixed rules (one strategy per scenario); "no failure" means none
   was found under those rules.
-* Domain numbers (how long content stays sensitive, how much traffic is recorded) and the grid are the
-  maintainer's choices; legal retention periods are cited where they exist (`palimpsest/packs.py`).
+* Domain numbers (how much traffic is recorded) and the grid are the maintainer's choices; legal retention
+  periods are cited where they exist (`palimpsest/packs.py`). Since 0.9.0 the sensitivity period no longer has to
+  be chosen: results are given for every period from 1 to 100 years and as a decaying-value harm measure.
+* The search beyond the grid is bounded by a threat model that is itself the maintainer's, and finding nothing
+  worse is evidence, not proof.
 * All reference schemes, the adversary and the verifier were written by one person; no external review yet.
 * The confidentiality model has one archive key pair per KEM and no forward secrecy in transit; the integrity
   model attacks the record hash, not inner hash-tree nodes. More in `docs/REFERENCE.md#limitations`.

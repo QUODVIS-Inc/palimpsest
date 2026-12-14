@@ -179,6 +179,21 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
 * Remaining maintainer choices: the grids, the adversaries, the packs' domain numbers, the verifier knowing the
   true break year in the integrity stress sets (the older sets vary that).
 
+## Follow-up in 0.9.0
+
+* **The last headline prior is gone.** Results no longer depend on one sensitivity period: every period from 1 to
+  100 years is reported, plus a harm measure that needs none. A reader applies their own X.
+* **The adversary is no longer one fixed script.** Four adversaries, including one that adapts to the entry it
+  faces; each entry is held to the worst of them. A test checks that the adaptive adversary is at least as
+  damaging as the best fixed backup year, and that it picks different years for different schemes.
+* **Honest search for failures.** Regret against the best reference in the same condition, so that a condition
+  which hurts everyone is not reported as a weakness of one entry. The hybrid scheme survived 80 conditions per
+  pack with regret 0; that is evidence of robustness, not a proof.
+* **What we now know decides the results**: variance shares per factor, reported next to the tables, so a reader
+  can see that the confidentiality track is dominated by the scenario and the integrity track by the warning.
+* Remaining maintainer choices: the grids, the bounds of the search's threat model, the adversary catalogue, the
+  packs' traffic numbers, and the verifier knowing the true break year in the integrity stress sets.
+
 ## Still weak (BetterBench-style gaps)
 
 * No independent review by a cryptographer or a preservation practitioner, and no external submissions.

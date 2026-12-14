@@ -323,6 +323,12 @@ def write(out, meta, card):
               "| " + " | ".join(st["columns"]) + " |", "|" + " --- |" * len(st["columns"])]
         L += ["| " + " | ".join((f"**{r[0]}**" if r[0] == meta["submission_name"] else r[0],) + tuple(r[1:])) + " |"
               for r in st["rows"]]
+    if card.get("worst_case"):
+        w = card["worst_case"]
+        L += ["", f"## Worst case found beyond the grid ({w['result']['evaluations']} evaluations, seed "
+              f"{w['result']['seed']})", "",
+              ("No condition was found in which the entry does worse than the best reference. "
+               if w["result"]["regret"] <= 0 else f"Regret {w['result']['regret']:.2f}: ") + w["description"] + "."]
     L += ["", "## Diagnosis and suggestions", ""]
     if not card["diagnosis"]:
         L.append("No weakness found beyond what the reference entries share.")
@@ -392,18 +398,18 @@ def stress_section(a, name, refs):
     cells += stress.run(a.pack, todo, a.jobs)["cells"]
     summ = stress.summarize({"cells": cells})
     rows = []
+    summ.pop("_pooled", None)
     order = sorted(summ, key=lambda s: (-summ[s]["owner_availability_min"], sum(summ[s]["grid_mean"].values()), s))
     for s in order:
         r = summ[s]
         rows.append([s] + [stress.year(r["safe_from"][f]) for f in stress.FAMILIES]
                     + [" / ".join(f"{r['grid_mean'][f]:.2f}" for f in stress.FAMILIES),
                        f"{r['gri_expected']['optimistic']:.3f} / {r['gri_expected']['pessimistic']:.3f}",
-                       " / ".join(f"{r['supervisory'].get(k, float('nan')):.2f}" for k in
-                                  ("sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw")),
+                       " / ".join(f"{r['supervisory'].get(k, float('nan')):.2f}" for k in stress.SUP_KEYS),
                        " / ".join(stress._yrs(r["time_to_crypto_swap"]["crqc"][k]) for k in ("median", "worst"))])
     return {"columns": ["entry", "safe from (quantum)", "safe from (ML-KEM flaw)", "safe from (both)",
                         "grid mean q / f / b", "GRI-weighted opt. / pess.",
-                        "supervisory: baseline / adverse / sev. adverse / ML-KEM flaw", "time to crypto-swap med. / worst"],
+                        "supervisory: baseline / adverse / sev. adverse / ML-KEM flaw / fallback", "time to crypto-swap med. / worst"],
             "rows": rows, "n_scenarios": len(stress.grid(a.pack)) + len(stress.supervisory(a.pack)),
             "stress_version": stress.STRESS_VERSION}
 
@@ -432,6 +438,14 @@ def eval_conf(a, kind):
     card = conf_card(cells, name, refs, kind)
     if getattr(a, "stress", False):
         card["stress"] = stress_section(a, name, refs)
+    if getattr(a, "search", 0):
+        from . import search
+        r = search.search("confidentiality", name, a.pack, a.search, refs=[x for x in refs if not x.startswith("agent:")] or None)
+        card["worst_case"] = {"description": search.describe(r), "result": r}
+        if r["regret"] > 0:
+            card["diagnosis"].append(("improvable", "S1", "Worst case found beyond the grid",
+                                      search.describe(r), "Make the entry hold in this condition, or explain why the "
+                                      "condition is out of scope; rerun with --search to confirm."))
     meta = {"submission": label, "submission_name": name, "kind": kind, "leaderboard": board,
             "track": "confidentiality", "pack": a.pack, "set": f"dev (seed {a.seed}, first {a.n_scenarios})",
             "version": __version__, "implementations": _impls()}
@@ -464,6 +478,8 @@ def main(argv=None):
         p.add_argument("--seed", type=int, default=2026, help="confidentiality scenario seed")
         p.add_argument("--jobs", type=int, default=2)
         p.add_argument("--out", default="report")
+        p.add_argument("--search", type=int, default=0, metavar="N",
+                       help="confidentiality: search N conditions beyond the grid for the worst case (palimpsest.search)")
         p.add_argument("--stress", action="store_true",
                        help="confidentiality: also run the stress sets (every break year, no prior; 544 scenarios)")
     a = ap.parse_args(argv)

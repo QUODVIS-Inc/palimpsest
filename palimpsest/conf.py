@@ -26,7 +26,7 @@ import os
 import random
 import time
 from collections import Counter
-from dataclasses import dataclass, field, asdict
+from dataclasses import replace, dataclass, field, asdict
 from typing import Dict, Optional, Tuple
 
 from cryptography.hazmat.primitives import hashes, serialization
@@ -169,6 +169,8 @@ class ConfScenario:
     horizon: int = 60
     sensitivity_years: Optional[int] = None     # overrides the pack's value (sensitivity analysis)
     transit_capture: Optional[float] = None     # overrides the pack's value (stress sets: the strong adversary)
+    downgrade_share: float = 0.0                # share of transfers negotiated down to X25519 (peer without PQ support)
+    adaptive_backups: int = 0                   # backup copies timed by an adversary who sees the archive's state
 
     def broken(self, comp, t):
         b = self.kem_breaks.get(comp)
@@ -253,6 +255,13 @@ class Ctx:
     def unwrap(self, w, aad, sk=None):
         ss = KEMS[w["kem"]].decaps(sk if sk is not None else self.keys(w["kem"])[1], w["ct"])
         return AESGCM(ss).decrypt(w["nonce"], w["wdek"], aad)
+
+    def wrap_uncounted(self, kem, dek, aad):
+        """A wrap made by someone else (the peer of a downgraded transfer): not the archive's cost."""
+        ops, secs = Counter(self.ops), Counter(self.secs)
+        w = self.wrap(kem, dek, aad)
+        self.ops, self.secs = ops, secs
+        return w
 
     def adversary_sk(self, kem, t):
         """The adversary's copy of the archive's decapsulation key for `kem`, if every component is broken at t."""
@@ -396,7 +405,25 @@ def make_records(pack, seed):
     return out
 
 
-def run_one(sc, scheme_name):
+X_GRID = (1, 2, 5, 10, 20, 50, 100)            # sensitivity periods for which exposure is also reported
+HALF_LIVES = (2, 10, 50)                         # value half-lives (years) for the harm measure
+SINGLE = (X25519, MLKEM)                         # KEMs that one break defeats
+
+
+def _adaptive_years(sc, scheme_name, k):
+    """The years an adversary with insider knowledge copies the archive: the k years (1-29) after maintenance in
+    which the most stored records are protected by a single algorithm. Ties go to the earlier year."""
+    probe = replace(sc, adaptive_backups=0, backup_years=(), downgrade_share=0.0, transit_capture=0.0)
+    counts = run_one(probe, scheme_name, _probe=True)
+    best = sorted(range(1, 30), key=lambda y: (-counts.get(y, 0), y))[:k]
+    return tuple(sorted(best))
+
+
+def run_one(sc, scheme_name, _probe=False):
+    if sc.adaptive_backups and not _probe:
+        sc = replace(sc, backup_years=tuple(sorted(set(sc.backup_years) |
+                                                   set(_adaptive_years(sc, scheme_name, sc.adaptive_backups)))),
+                     adaptive_backups=0)
     pack = PACKS[sc.pack]
     ctx = Ctx(sc)
     s = CONF_SCHEMES[scheme_name](ctx)
@@ -405,12 +432,18 @@ def run_one(sc, scheme_name):
     rng = random.Random(sc.seed ^ 0x5EED)
     captured = []                          # (capture year, channel, rid, object copy)
     learn_year = swap_year = None
+    single_by_year = {}
+    drng = random.Random(sc.seed ^ 0xD0)    # separate stream: results without downgrades are unchanged
     for y in range(sc.horizon):
         if y in recs:
             sent = s.ingest(y, recs[y])
             for rid, c in recs[y]:
                 truth[rid], created[rid] = c, y
             for o in sent:
+                down = sc.downgrade_share > 0 and drng.random() < sc.downgrade_share and o["wrap"]["kem"] != X25519
+                if down:       # the transfer itself was protected only by X25519; the stored copy is unchanged
+                    aad = o["rid"].encode()
+                    o = dict(o, wrap=ctx.wrap_uncounted(X25519, ctx.unwrap(o["wrap"], aad), aad))
                 if rng.random() < (pack.transit_capture if sc.transit_capture is None else sc.transit_capture):
                     captured.append((y, "transit", o["rid"], o))
         # time to crypto-swap: from the year the operator learns that a KEM in use will break (every component of
@@ -424,16 +457,21 @@ def run_one(sc, scheme_name):
         if learn_year is not None and swap_year is None and s.store and \
                 not any(doomed(o["wrap"]["kem"]) for o in s.store.values()):
             swap_year = y
+        single_by_year[y] = sum(1 for o in s.store.values() if o["wrap"]["kem"] in SINGLE)
         if y in sc.backup_years:
             for rid, o in s.store.items():
                 captured.append((y, "backup", rid, dict(o)))
+    if _probe:
+        return single_by_year
     # the adversary tries again whenever its capability or its holdings change
     events = sorted({b for b in sc.kem_breaks.values() if b is not None} | {c[0] for c in captured})
-    exposed = {}                           # rid -> (year, channel)
+    # the first year each record's plaintext is recovered (events ascend, so the first success is the earliest);
+    # whether that counts as exposure depends on how long the content stays sensitive, so any X can be read off
+    decrypted = {}                         # rid -> (year, channel)
     attempts = success = 0
     for t in events:
         for (cy, ch, rid, o) in captured:
-            if cy > t or rid in exposed:
+            if cy > t or rid in decrypted:
                 continue
             sk = ctx.adversary_sk(o["wrap"]["kem"], t)
             if sk is None:
@@ -445,8 +483,9 @@ def run_one(sc, scheme_name):
                 continue
             if pt == truth[rid]:
                 success += 1
-                if t < created[rid] + (sc.sensitivity_years or pack.sensitivity_years):
-                    exposed[rid] = (t, ch)
+                decrypted[rid] = (t, ch)
+    X = sc.sensitivity_years or pack.sensitivity_years
+    exposed = {rid: v for rid, v in decrypted.items() if v[0] < created[rid] + X}
     # owner availability: every record decryptable with the archive's current keys at the end of retention
     avail = 0
     for rid, o in s.store.items():
@@ -460,12 +499,17 @@ def run_one(sc, scheme_name):
     out = {
         "scenario": sc.name, "pack": sc.pack, "scheme": scheme_name, "advisory_lead": sc.advisory_lead,
         "kem_breaks": sc.kem_breaks, "migrate_year": sc.migrate_year, "capacity": sc.capacity_per_year,
-        "backup_years": list(sc.backup_years),
+        "backup_years": list(sc.backup_years), "downgrade_share": sc.downgrade_share,
         "metrics": {
             "exposed_share": len(exposed) / n,
             "exposed_transit": sum(1 for v in exposed.values() if v[1] == "transit") / n,
             "exposed_backup": sum(1 for v in exposed.values() if v[1] == "backup") / n,
             "first_exposure_year": min((v[0] for v in exposed.values()), default=None),
+            "exposed_by_x": {x: sum(1 for rid, v in decrypted.items() if v[0] < created[rid] + x) / n
+                             for x in X_GRID},
+            # harm: the value left when the plaintext is recovered, value halving every h years (1 = fresh)
+            "harm_by_half_life": {h: round(sum(0.5 ** ((v[0] - created[rid]) / h) for rid, v in decrypted.items()) / n, 4)
+                                  for h in HALF_LIVES},
             "captured_copies": len(captured), "decrypt_attempts": attempts, "decrypt_success": success,
             "owner_availability": avail / n,
             "time_to_crypto_swap": (None if learn_year is None else

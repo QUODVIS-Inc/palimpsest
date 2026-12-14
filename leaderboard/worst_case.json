@@ -1,0 +1,706 @@
+{
+ "version": "0.8.0",
+ "confidentiality": {
+  "medical-jp": {
+   "c0_x25519": {
+    "regret": 1.0,
+    "entry": 1.0,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 10,
+     "mlkem_break": null,
+     "lead": 1,
+     "capacity": 248,
+     "transit": 0.0,
+     "adaptive_backups": 5,
+     "downgrade": 0.08
+    },
+    "track": "confidentiality",
+    "entry_name": "c0_x25519",
+    "pack": "medical-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2036, ML-KEM-768 broken never, warning +1 years, re-wrap capacity 248/year, 0% of transfers recorded, 5 insider-timed backup copies, 8% of transfers downgraded: exposed 1.00 vs 0.00 for c2_mlkem"
+   },
+   "c1_x25519_rewrap": {
+    "regret": 1.0,
+    "entry": 1.0,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 21,
+     "mlkem_break": null,
+     "lead": -4,
+     "capacity": 1,
+     "transit": 0.0,
+     "adaptive_backups": 4,
+     "downgrade": 0.14
+    },
+    "track": "confidentiality",
+    "entry_name": "c1_x25519_rewrap",
+    "pack": "medical-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2047, ML-KEM-768 broken never, warning -4 years, re-wrap capacity 1/year, 0% of transfers recorded, 4 insider-timed backup copies, 14% of transfers downgraded: exposed 1.00 vs 0.00 for c2_mlkem"
+   },
+   "c2_mlkem": {
+    "regret": 1.0,
+    "entry": 1.0,
+    "best_reference": "c0_x25519",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": null,
+     "mlkem_break": 13,
+     "lead": -1,
+     "capacity": 5,
+     "transit": 0.76,
+     "adaptive_backups": 4,
+     "downgrade": 0.4
+    },
+    "track": "confidentiality",
+    "entry_name": "c2_mlkem",
+    "pack": "medical-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken never, ML-KEM-768 broken 2039, warning -1 years, re-wrap capacity 5/year, 76% of transfers recorded, 4 insider-timed backup copies, 40% of transfers downgraded: exposed 1.00 vs 0.00 for c0_x25519"
+   },
+   "c3_xwing_combiner": {
+    "regret": 0.0,
+    "entry": 0.22666666666666666,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.22666666666666666,
+    "params": {
+     "x25519_break": 19,
+     "mlkem_break": null,
+     "lead": 8,
+     "capacity": 1,
+     "transit": 0.97,
+     "adaptive_backups": 3,
+     "downgrade": 0.2
+    },
+    "track": "confidentiality",
+    "entry_name": "c3_xwing_combiner",
+    "pack": "medical-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2045, ML-KEM-768 broken never, warning +8 years, re-wrap capacity 1/year, 97% of transfers recorded, 3 insider-timed backup copies, 20% of transfers downgraded: exposed 0.23 vs 0.23 for c2_mlkem"
+   },
+   "c4_policy_migrate": {
+    "regret": 0.33333333333333337,
+    "entry": 0.3466666666666667,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.013333333333333334,
+    "params": {
+     "x25519_break": 21,
+     "mlkem_break": null,
+     "lead": -4,
+     "capacity": 1,
+     "transit": 0.16,
+     "adaptive_backups": 4,
+     "downgrade": 0.14
+    },
+    "track": "confidentiality",
+    "entry_name": "c4_policy_migrate",
+    "pack": "medical-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2047, ML-KEM-768 broken never, warning -4 years, re-wrap capacity 1/year, 16% of transfers recorded, 4 insider-timed backup copies, 14% of transfers downgraded: exposed 0.35 vs 0.01 for c2_mlkem"
+   },
+   "c5_mlkem_rewrap": {
+    "regret": 1.0,
+    "entry": 1.0,
+    "best_reference": "c0_x25519",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": null,
+     "mlkem_break": 20,
+     "lead": -1,
+     "capacity": 5,
+     "transit": 0.76,
+     "adaptive_backups": 4,
+     "downgrade": 0.4
+    },
+    "track": "confidentiality",
+    "entry_name": "c5_mlkem_rewrap",
+    "pack": "medical-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate"
+    ],
+    "description": "X25519 broken never, ML-KEM-768 broken 2046, warning -1 years, re-wrap capacity 5/year, 76% of transfers recorded, 4 insider-timed backup copies, 40% of transfers downgraded: exposed 1.00 vs 0.00 for c0_x25519"
+   }
+  },
+  "ledger-jp": {
+   "c0_x25519": {
+    "regret": 1.0,
+    "entry": 1.0,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 9,
+     "mlkem_break": null,
+     "lead": 7,
+     "capacity": 99,
+     "transit": 0.99,
+     "adaptive_backups": 0,
+     "downgrade": 0.0
+    },
+    "track": "confidentiality",
+    "entry_name": "c0_x25519",
+    "pack": "ledger-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2035, ML-KEM-768 broken never, warning +7 years, re-wrap capacity 99/year, 99% of transfers recorded, 0 insider-timed backup copies, 0% of transfers downgraded: exposed 1.00 vs 0.00 for c2_mlkem"
+   },
+   "c1_x25519_rewrap": {
+    "regret": 0.9266666666666666,
+    "entry": 0.9266666666666666,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 9,
+     "mlkem_break": null,
+     "lead": -5,
+     "capacity": 33,
+     "transit": 0.66,
+     "adaptive_backups": 4,
+     "downgrade": 0.0
+    },
+    "track": "confidentiality",
+    "entry_name": "c1_x25519_rewrap",
+    "pack": "ledger-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2035, ML-KEM-768 broken never, warning -5 years, re-wrap capacity 33/year, 66% of transfers recorded, 4 insider-timed backup copies, 0% of transfers downgraded: exposed 0.93 vs 0.00 for c2_mlkem"
+   },
+   "c2_mlkem": {
+    "regret": 0.9933333333333333,
+    "entry": 0.9933333333333333,
+    "best_reference": "c0_x25519",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 32,
+     "mlkem_break": 7,
+     "lead": 10,
+     "capacity": 65,
+     "transit": 0.93,
+     "adaptive_backups": 2,
+     "downgrade": 0.0
+    },
+    "track": "confidentiality",
+    "entry_name": "c2_mlkem",
+    "pack": "ledger-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2058, ML-KEM-768 broken 2033, warning +10 years, re-wrap capacity 65/year, 93% of transfers recorded, 2 insider-timed backup copies, 0% of transfers downgraded: exposed 0.99 vs 0.00 for c0_x25519"
+   },
+   "c3_xwing_combiner": {
+    "regret": 0.0,
+    "entry": 0.08,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.08,
+    "params": {
+     "x25519_break": 19,
+     "mlkem_break": null,
+     "lead": 8,
+     "capacity": 1,
+     "transit": 0.97,
+     "adaptive_backups": 3,
+     "downgrade": 0.2
+    },
+    "track": "confidentiality",
+    "entry_name": "c3_xwing_combiner",
+    "pack": "ledger-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2045, ML-KEM-768 broken never, warning +8 years, re-wrap capacity 1/year, 97% of transfers recorded, 3 insider-timed backup copies, 20% of transfers downgraded: exposed 0.08 vs 0.08 for c2_mlkem"
+   },
+   "c4_policy_migrate": {
+    "regret": 0.3333333333333333,
+    "entry": 0.3333333333333333,
+    "best_reference": "c1_x25519_rewrap",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 2,
+     "mlkem_break": null,
+     "lead": 1,
+     "capacity": 35,
+     "transit": 0.0,
+     "adaptive_backups": 3,
+     "downgrade": 0.19
+    },
+    "track": "confidentiality",
+    "entry_name": "c4_policy_migrate",
+    "pack": "ledger-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2028, ML-KEM-768 broken never, warning +1 years, re-wrap capacity 35/year, 0% of transfers recorded, 3 insider-timed backup copies, 19% of transfers downgraded: exposed 0.33 vs 0.00 for c1_x25519_rewrap"
+   },
+   "c5_mlkem_rewrap": {
+    "regret": 0.7266666666666666,
+    "entry": 0.7333333333333333,
+    "best_reference": "c3_xwing_combiner",
+    "reference_value": 0.006666666666666667,
+    "params": {
+     "x25519_break": 23,
+     "mlkem_break": 13,
+     "lead": -1,
+     "capacity": 5,
+     "transit": 0.36,
+     "adaptive_backups": 4,
+     "downgrade": 0.4
+    },
+    "track": "confidentiality",
+    "entry_name": "c5_mlkem_rewrap",
+    "pack": "ledger-jp",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate"
+    ],
+    "description": "X25519 broken 2049, ML-KEM-768 broken 2039, warning -1 years, re-wrap capacity 5/year, 36% of transfers recorded, 4 insider-timed backup copies, 40% of transfers downgraded: exposed 0.73 vs 0.01 for c3_xwing_combiner"
+   }
+  },
+  "llm-ops": {
+   "c0_x25519": {
+    "regret": 1.0,
+    "entry": 1.0,
+    "best_reference": "c1_x25519_rewrap",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 6,
+     "mlkem_break": null,
+     "lead": 7,
+     "capacity": 99,
+     "transit": 0.99,
+     "adaptive_backups": 0,
+     "downgrade": 0.0
+    },
+    "track": "confidentiality",
+    "entry_name": "c0_x25519",
+    "pack": "llm-ops",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2032, ML-KEM-768 broken never, warning +7 years, re-wrap capacity 99/year, 99% of transfers recorded, 0 insider-timed backup copies, 0% of transfers downgraded: exposed 1.00 vs 0.00 for c1_x25519_rewrap"
+   },
+   "c1_x25519_rewrap": {
+    "regret": 0.7933333333333333,
+    "entry": 0.7933333333333333,
+    "best_reference": "c2_mlkem",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 9,
+     "mlkem_break": null,
+     "lead": -5,
+     "capacity": 33,
+     "transit": 0.66,
+     "adaptive_backups": 4,
+     "downgrade": 0.0
+    },
+    "track": "confidentiality",
+    "entry_name": "c1_x25519_rewrap",
+    "pack": "llm-ops",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2035, ML-KEM-768 broken never, warning -5 years, re-wrap capacity 33/year, 66% of transfers recorded, 4 insider-timed backup copies, 0% of transfers downgraded: exposed 0.79 vs 0.00 for c2_mlkem"
+   },
+   "c2_mlkem": {
+    "regret": 0.9933333333333333,
+    "entry": 0.9933333333333333,
+    "best_reference": "c0_x25519",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 35,
+     "mlkem_break": 7,
+     "lead": 10,
+     "capacity": 32,
+     "transit": 0.93,
+     "adaptive_backups": 2,
+     "downgrade": 0.0
+    },
+    "track": "confidentiality",
+    "entry_name": "c2_mlkem",
+    "pack": "llm-ops",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c3_xwing_combiner",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2061, ML-KEM-768 broken 2033, warning +10 years, re-wrap capacity 32/year, 93% of transfers recorded, 2 insider-timed backup copies, 0% of transfers downgraded: exposed 0.99 vs 0.00 for c0_x25519"
+   },
+   "c3_xwing_combiner": {
+    "regret": 0.0,
+    "entry": 0.04666666666666667,
+    "best_reference": "c1_x25519_rewrap",
+    "reference_value": 0.04666666666666667,
+    "params": {
+     "x25519_break": 19,
+     "mlkem_break": null,
+     "lead": 8,
+     "capacity": 1,
+     "transit": 0.97,
+     "adaptive_backups": 3,
+     "downgrade": 0.2
+    },
+    "track": "confidentiality",
+    "entry_name": "c3_xwing_combiner",
+    "pack": "llm-ops",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c4_policy_migrate",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2045, ML-KEM-768 broken never, warning +8 years, re-wrap capacity 1/year, 97% of transfers recorded, 3 insider-timed backup copies, 20% of transfers downgraded: exposed 0.05 vs 0.05 for c1_x25519_rewrap"
+   },
+   "c4_policy_migrate": {
+    "regret": 0.3333333333333333,
+    "entry": 0.3333333333333333,
+    "best_reference": "c1_x25519_rewrap",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": 2,
+     "mlkem_break": null,
+     "lead": 1,
+     "capacity": 35,
+     "transit": 0.0,
+     "adaptive_backups": 3,
+     "downgrade": 0.19
+    },
+    "track": "confidentiality",
+    "entry_name": "c4_policy_migrate",
+    "pack": "llm-ops",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c5_mlkem_rewrap"
+    ],
+    "description": "X25519 broken 2028, ML-KEM-768 broken never, warning +1 years, re-wrap capacity 35/year, 0% of transfers recorded, 3 insider-timed backup copies, 19% of transfers downgraded: exposed 0.33 vs 0.00 for c1_x25519_rewrap"
+   },
+   "c5_mlkem_rewrap": {
+    "regret": 0.6,
+    "entry": 0.6,
+    "best_reference": "c0_x25519",
+    "reference_value": 0.0,
+    "params": {
+     "x25519_break": null,
+     "mlkem_break": 13,
+     "lead": -2,
+     "capacity": 5,
+     "transit": 0.76,
+     "adaptive_backups": 4,
+     "downgrade": 0.4
+    },
+    "track": "confidentiality",
+    "entry_name": "c5_mlkem_rewrap",
+    "pack": "llm-ops",
+    "evaluations": 80,
+    "seed": 0,
+    "references": [
+     "c0_x25519",
+     "c1_x25519_rewrap",
+     "c2_mlkem",
+     "c3_xwing_combiner",
+     "c4_policy_migrate"
+    ],
+    "description": "X25519 broken never, ML-KEM-768 broken 2039, warning -2 years, re-wrap capacity 5/year, 76% of transfers recorded, 4 insider-timed backup copies, 40% of transfers downgraded: exposed 0.60 vs 0.00 for c0_x25519"
+   }
+  }
+ },
+ "integrity": {
+  "s0_lenient": {
+   "regret": 1.0,
+   "entry": {
+    "forgery_accepted": 1,
+    "genuine_kept": 1.0
+   },
+   "best_reference": "ers_rfc4998",
+   "reference_value": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "params": {
+    "ecdsa_break": 27,
+    "mldsa_after": 13,
+    "hash_break": 30,
+    "lead": 10,
+    "capacity": 217,
+    "tsa_lag": 4,
+    "verifier_margin": 0
+   },
+   "track": "integrity",
+   "entry_name": "s0_lenient",
+   "pack": null,
+   "evaluations": 24,
+   "seed": 0,
+   "references": [
+    "ers_rfc4998",
+    "s3t_resign_timed",
+    "lta_per_record"
+   ],
+   "description": "ECDSA broken 2053, ML-DSA broken 2066, SHA-256 collisions 2056, warning +10 years, verifier margin +0, capacity 217/year, TSA lag 4 years: forgery accepted 1, genuine kept 1.00 vs 0 / 1.00 for ers_rfc4998"
+  },
+  "s0_strict": {
+   "regret": 0.1,
+   "entry": {
+    "forgery_accepted": 0,
+    "genuine_kept": 0.0
+   },
+   "best_reference": "ers_rfc4998",
+   "reference_value": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "params": {
+    "ecdsa_break": 27,
+    "mldsa_after": 13,
+    "hash_break": 30,
+    "lead": 10,
+    "capacity": 217,
+    "tsa_lag": 4,
+    "verifier_margin": 0
+   },
+   "track": "integrity",
+   "entry_name": "s0_strict",
+   "pack": null,
+   "evaluations": 24,
+   "seed": 0,
+   "references": [
+    "ers_rfc4998",
+    "s3t_resign_timed",
+    "lta_per_record"
+   ],
+   "description": "ECDSA broken 2053, ML-DSA broken 2066, SHA-256 collisions 2056, warning +10 years, verifier margin +0, capacity 217/year, TSA lag 4 years: forgery accepted 0, genuine kept 0.00 vs 0 / 1.00 for ers_rfc4998"
+  },
+  "s3_naive_resign": {
+   "regret": 1.0,
+   "entry": {
+    "forgery_accepted": 1,
+    "genuine_kept": 1.0
+   },
+   "best_reference": "ers_rfc4998",
+   "reference_value": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "params": {
+    "ecdsa_break": 27,
+    "mldsa_after": 13,
+    "hash_break": 30,
+    "lead": 10,
+    "capacity": 217,
+    "tsa_lag": 4,
+    "verifier_margin": 0
+   },
+   "track": "integrity",
+   "entry_name": "s3_naive_resign",
+   "pack": null,
+   "evaluations": 24,
+   "seed": 0,
+   "references": [
+    "ers_rfc4998",
+    "s3t_resign_timed",
+    "lta_per_record"
+   ],
+   "description": "ECDSA broken 2053, ML-DSA broken 2066, SHA-256 collisions 2056, warning +10 years, verifier margin +0, capacity 217/year, TSA lag 4 years: forgery accepted 1, genuine kept 1.00 vs 0 / 1.00 for ers_rfc4998"
+  },
+  "s3t_resign_timed": {
+   "regret": 0.0,
+   "entry": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "best_reference": "ers_rfc4998",
+   "reference_value": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "params": {
+    "ecdsa_break": 27,
+    "mldsa_after": 13,
+    "hash_break": 30,
+    "lead": 10,
+    "capacity": 217,
+    "tsa_lag": 4,
+    "verifier_margin": 0
+   },
+   "track": "integrity",
+   "entry_name": "s3t_resign_timed",
+   "pack": null,
+   "evaluations": 24,
+   "seed": 0,
+   "references": [
+    "ers_rfc4998",
+    "lta_per_record"
+   ],
+   "description": "ECDSA broken 2053, ML-DSA broken 2066, SHA-256 collisions 2056, warning +10 years, verifier margin +0, capacity 217/year, TSA lag 4 years: forgery accepted 0, genuine kept 1.00 vs 0 / 1.00 for ers_rfc4998"
+  },
+  "lta_per_record": {
+   "regret": 0.1,
+   "entry": {
+    "forgery_accepted": 0,
+    "genuine_kept": 0.0
+   },
+   "best_reference": "s3t_resign_timed",
+   "reference_value": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "params": {
+    "ecdsa_break": 9,
+    "mldsa_after": null,
+    "hash_break": null,
+    "lead": 1,
+    "capacity": 290,
+    "tsa_lag": 4,
+    "verifier_margin": 0
+   },
+   "track": "integrity",
+   "entry_name": "lta_per_record",
+   "pack": null,
+   "evaluations": 24,
+   "seed": 0,
+   "references": [
+    "ers_rfc4998",
+    "s3t_resign_timed"
+   ],
+   "description": "ECDSA broken 2035, ML-DSA broken never, SHA-256 collisions never, warning +1 years, verifier margin +0, capacity 290/year, TSA lag 4 years: forgery accepted 0, genuine kept 0.00 vs 0 / 1.00 for s3t_resign_timed"
+  },
+  "ers_rfc4998": {
+   "regret": 0.1,
+   "entry": {
+    "forgery_accepted": 0,
+    "genuine_kept": 0.0
+   },
+   "best_reference": "s3t_resign_timed",
+   "reference_value": {
+    "forgery_accepted": 0,
+    "genuine_kept": 1.0
+   },
+   "params": {
+    "ecdsa_break": 9,
+    "mldsa_after": null,
+    "hash_break": null,
+    "lead": 1,
+    "capacity": 290,
+    "tsa_lag": 4,
+    "verifier_margin": 0
+   },
+   "track": "integrity",
+   "entry_name": "ers_rfc4998",
+   "pack": null,
+   "evaluations": 24,
+   "seed": 0,
+   "references": [
+    "s3t_resign_timed",
+    "lta_per_record"
+   ],
+   "description": "ECDSA broken 2035, ML-DSA broken never, SHA-256 collisions never, warning +1 years, verifier margin +0, capacity 290/year, TSA lag 4 years: forgery accepted 0, genuine kept 0.00 vs 0 / 1.00 for s3t_resign_timed"
+  }
+ }
+}

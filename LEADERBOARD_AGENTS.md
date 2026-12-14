@@ -1,6 +1,6 @@
 # Leaderboard: confidentiality track, AGENTS
 
-Palimpsest 0.8.0. Entries are decision makers (AI models or programs) that operate the archive through the agent interface (`palimpsest/agents.py`); schemes are ranked separately in RESULTS_CONF.md. The four `agent:` baselines are scripted and reproduce schemes exactly (shown in brackets; tests/test_agents.py), so an agent's place can be read against the scheme leaderboard too.
+Palimpsest 0.9.0. Entries are decision makers (AI models or programs) that operate the archive through the agent interface (`palimpsest/agents.py`); schemes are ranked separately in RESULTS_CONF.md. The four `agent:` baselines are scripted and reproduce schemes exactly (shown in brackets; tests/test_agents.py), so an agent's place can be read against the scheme leaderboard too.
 
 Ranking: owner availability first, then exposed share (mean, 95% bootstrap interval), then KEM operations. Entries whose intervals overlap are not distinguishable on this set.
 
@@ -96,7 +96,7 @@ Findings: K2 (minor (within noise)): Harvested in transit before migrating; K3 (
 
 **Supervisory stress scenarios** (fixed, not forecasts; `STRESS.md`): exposed share, the entry against the scripted baselines.
 
-| pack | agent | baseline | adverse | severely adverse | ML-KEM flaw |
+| pack | agent | baseline | adverse | severely-adverse | exploratory-pq-flaw |
 | --- | --- | --- | --- | --- | --- |
 | medical-jp | **`agent:llm:qwen2.5-1.5b-instruct-q4_k_m`** | 0.00 | 0.00 | 1.00 | 0.00 |
 | medical-jp | `agent:legacy` | 1.00 | 1.00 | 1.00 | 0.00 |

@@ -10,7 +10,8 @@ from palimpsest.conf import MLKEM, X25519
 
 def test_grid_is_complete_and_named_uniquely():
     g = stress.grid("ledger-jp")
-    assert len(g) == len(stress.FAMILIES) * len(stress.Z_GRID) * len(stress.LEADS) * len(stress.CAPACITIES) * 2
+    assert len(g) == (len(stress.FAMILIES) * len(stress.Z_GRID) * len(stress.LEADS) * len(stress.CAPACITIES)
+                      * len(stress.ADVERSARIES))
     assert len({s.name for s in g}) == len(g)
     for s in g:
         fam, z, lead, cap, adv = stress._parse(s.name)
@@ -41,7 +42,7 @@ def test_gri_fit_reproduces_survey_anchors_and_weights_sum_to_one(which):
 
 def test_supervisory_scenarios_are_fixed():
     names = [s.name for s in stress.supervisory("llm-ops")]
-    assert names == ["sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw"]
+    assert names == list(stress.SUP_KEYS)
     assert stress.supervisory("llm-ops")[3].kem_breaks == {X25519: None, MLKEM: 9}
 
 
@@ -55,3 +56,16 @@ def test_safe_from_is_the_worst_case_threshold():
     r = stress.summarize({"cells": cells})["x"]
     assert r["safe_from"]["crqc"] == 12 and r["safe_from"]["pq-flaw"] == stress.Z_GRID[0]
     assert r["curve"]["crqc"][10] == pytest.approx(0.5 / 3)
+
+
+def test_factor_importance_on_a_known_design():
+    rows = [{"a": a, "b": b, "y": 2 * a} for a in (0, 1) for b in (0, 1, 2)]
+    fi = stress.factor_importance(rows, ("a", "b"))
+    assert fi["a"] == pytest.approx(1.0) and fi["b"] == pytest.approx(0.0)
+
+
+def test_adversary_definitions():
+    g = {stress._parse(s.name)[4]: s for s in stress.grid("llm-ops") if "-z10-l+0-c10-" in s.name and "crqc" in s.name}
+    assert g["adaptive"].adaptive_backups > 0 and g["adaptive"].backup_years == ()
+    assert g["downgrade"].downgrade_share == stress.DOWNGRADE_SHARE
+    assert g["strong"].transit_capture == 1.0 and len(g["strong"].backup_years) == 29

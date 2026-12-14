@@ -30,7 +30,7 @@ import os
 from collections import defaultdict
 
 from . import __version__
-from .conf import CONF_SCHEMES, MLKEM, X25519, ConfScenario, run_one
+from .conf import CONF_SCHEMES, HALF_LIVES, MLKEM, X25519, X_GRID, ConfScenario, run_one
 from .packs import PACKS
 
 STRESS_VERSION = "1"
@@ -39,7 +39,16 @@ Z_GRID = tuple(range(2, 31, 2))              # break year (years after 2026): 20
 LEADS = (5, 0, -3)                           # warned 5 years ahead, at the break, 3 years late
 CAPACITIES = (10, 100)                       # re-wrap operations per year (the archive holds 150 records)
 FAMILIES = ("crqc", "pq-flaw", "both")       # X25519 breaks; ML-KEM-768 breaks; both break in the same year
-ADVERSARIES = ("standard", "strong")
+ADVERSARIES = ("standard", "strong", "adaptive", "downgrade")
+ADVERSARY_NOTES = {
+    "standard": "records the pack's share of transfers; copies the archive at evenly spaced years (the pack's number of copies)",
+    "strong": "records every transfer; copies the archive every year",
+    "adaptive": "records the pack's share of transfers; the same number of copies as standard, timed with insider "
+                "knowledge of the archive (the years with the most records protected by a single algorithm)",
+    "downgrade": "as standard, and 25% of transfers fall back to X25519 because the peer does not support the "
+                 "post-quantum KEM (the stored copy is unaffected)",
+}
+DOWNGRADE_SHARE = 0.25
 CAPTURE_WINDOW = 30                          # the adversary copies data in years 0-29; agents decide in years 0-29
 POLICY_YEAR = 5                              # NIST IR 8547: deprecated after 2030 -> new records move in 2031
 
@@ -71,8 +80,10 @@ def grid(pack):
                         out.append(ConfScenario(
                             f"s-{pack}-{fam}-z{z:02d}-l{lead:+d}-c{cap}-{adv}", pack, _breaks(fam, z),
                             advisory_lead=lead, migrate_year=POLICY_YEAR, capacity_per_year=cap,
-                            backup_years=_backups(pack, adv), seed=1000 + z,
-                            transit_capture=1.0 if adv == "strong" else None))
+                            backup_years=() if adv == "adaptive" else _backups(pack, adv), seed=1000 + z,
+                            transit_capture=1.0 if adv == "strong" else None,
+                            adaptive_backups=PACKS[pack].backup_thefts if adv == "adaptive" else 0,
+                            downgrade_share=DOWNGRADE_SHARE if adv == "downgrade" else 0.0))
     return out
 
 
@@ -88,6 +99,7 @@ def supervisory(pack):
         S("severely-adverse", {X25519: 6, MLKEM: 14}, -2,     # 2032 with late notice, then an ML-KEM flaw in 2040
           backups=_backups(pack, "strong"), transit_capture=1.0),
         S("exploratory-pq-flaw", {X25519: None, MLKEM: 9}, 0),  # 2035: ML-KEM-768 flaw, no quantum computer
+        S("fallback", {X25519: 10, MLKEM: None}, 0, downgrade_share=DOWNGRADE_SHARE),   # adverse + 25% downgraded
     ]
 
 
@@ -96,7 +108,10 @@ SUPERVISORY_NOTES = {
     "sup-adverse": "Quantum computer in 2036 (median of the optimistic GRI fit), announced when it happens.",
     "sup-severely-adverse": "Quantum computer in 2032, learned 2 years late; ML-KEM-768 broken in 2040; the adversary records every transfer and copies the archive every year.",
     "sup-exploratory-pq-flaw": "No quantum computer; a cryptanalytic flaw breaks ML-KEM-768 in 2035, announced when it happens.",
+    "sup-fallback": "As adverse (quantum computer in 2036), and 25% of transfers fall back to X25519 because peers lack post-quantum support.",
 }
+SUP_KEYS = ("sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw", "sup-fallback")
+FACTORS = ("family", "z", "lead", "capacity", "adversary")
 
 
 def gri_weights(which):
@@ -134,8 +149,38 @@ def _parse(name):
     return fam, int(z), int(lead), int(cap), adv
 
 
+def _safe(worst_by_z):
+    safe = None
+    for z in reversed(Z_GRID):
+        if worst_by_z[z] == 0:
+            safe = z
+        else:
+            break
+    return safe                                   # None: exposes something even for a break in 2056
+
+
+def _xget(d, x):
+    return d[x] if x in d else d[str(x)]          # JSON turns the keys into strings
+
+
+def factor_importance(rows, factors, key="y"):
+    """Share of the variance of `key` explained by each factor alone (main effect; on a full factorial grid this is
+    the first-order Sobol index). Rows are dicts. Returns {factor: share}; all zero if nothing varies."""
+    ys = [r[key] for r in rows]
+    mean = sum(ys) / len(ys)
+    tot = sum((y - mean) ** 2 for y in ys) / len(ys)
+    out = {}
+    for f in factors:
+        groups = defaultdict(list)
+        for r in rows:
+            groups[r[f]].append(r[key])
+        between = sum(len(g) * (sum(g) / len(g) - mean) ** 2 for g in groups.values()) / len(ys)
+        out[f] = between / tot if tot > 0 else 0.0
+    return out
+
+
 def summarize(run_data):
-    by = defaultdict(lambda: defaultdict(list))     # scheme -> (fam, z) -> [exposed]
+    rows = defaultdict(list)                         # scheme -> grid rows
     swap = defaultdict(lambda: defaultdict(list))   # scheme -> fam -> [years to crypto-swap; inf if never]
     sup = defaultdict(dict)
     avail = defaultdict(lambda: 1.0)
@@ -146,24 +191,33 @@ def summarize(run_data):
             sup[s][c["scenario"]] = m["exposed_share"]
             continue
         fam, z, lead, cap, adv = _parse(c["scenario"])
-        by[s][(fam, z)].append(m["exposed_share"])
+        rows[s].append({"family": fam, "z": z, "lead": lead, "capacity": cap, "adversary": adv,
+                        "y": m["exposed_share"], "x": m.get("exposed_by_x"), "harm": m.get("harm_by_half_life")})
         t = m.get("time_to_crypto_swap")
         if z - lead < CAPTURE_WINDOW:      # learned while the adversary is still active (else not comparable)
             swap[s][fam].append(0 if t is None else (math.inf if isinstance(t, str) else t))
     out = {}
-    for s, d in by.items():
-        r = {"curve": {}, "worst": {}, "safe_from": {}, "grid_mean": {}}
+    for s, R in rows.items():
+        r = {"curve": {}, "worst": {}, "safe_from": {}, "grid_mean": {}, "safe_from_by_adversary": {}}
         for fam in FAMILIES:
-            r["curve"][fam] = {z: sum(d[(fam, z)]) / len(d[(fam, z)]) for z in Z_GRID}
-            r["worst"][fam] = {z: max(d[(fam, z)]) for z in Z_GRID}
-            safe = None
-            for z in reversed(Z_GRID):
-                if r["worst"][fam][z] == 0:
-                    safe = z
-                else:
-                    break
-            r["safe_from"][fam] = safe            # None: exposes something even for a break in 2056
+            F = [q for q in R if q["family"] == fam]
+            r["curve"][fam] = {z: _mean([q["y"] for q in F if q["z"] == z]) for z in Z_GRID}
+            r["worst"][fam] = {z: max(q["y"] for q in F if q["z"] == z) for z in Z_GRID}
+            r["safe_from"][fam] = _safe(r["worst"][fam])
             r["grid_mean"][fam] = sum(r["curve"][fam].values()) / len(Z_GRID)
+            r["safe_from_by_adversary"][fam] = {
+                adv: _safe({z: max(q["y"] for q in F if q["z"] == z and q["adversary"] == adv) for z in Z_GRID})
+                for adv in ADVERSARIES if any(q["adversary"] == adv for q in F)}
+        if all(q["x"] for q in R):
+            r["by_sensitivity"] = {}
+            for x in X_GRID:
+                Fq = [q for q in R if q["family"] == "crqc"]
+                r["by_sensitivity"][x] = {
+                    "safe_from_quantum": _safe({z: max(_xget(q["x"], x) for q in Fq if q["z"] == z) for z in Z_GRID}),
+                    "grid_mean_all": _mean([_xget(q["x"], x) for q in R])}
+        if all(q["harm"] for q in R):
+            r["harm_grid_mean"] = {h: _mean([_xget(q["harm"], h) for q in R]) for h in HALF_LIVES}
+        r["factor_importance"] = factor_importance(R, FACTORS)
         r["time_to_crypto_swap"] = {}
         for fam in FAMILIES:
             v = sorted(swap[s][fam])
@@ -175,7 +229,14 @@ def summarize(run_data):
         r["supervisory"] = sup[s]
         r["owner_availability_min"] = avail[s]
         out[s] = r
+    pooled = [dict(q, scheme=s) for s, R in rows.items() if not s.startswith("agent:") for q in R]
+    if pooled:
+        out["_pooled"] = {"factor_importance": factor_importance(pooled, ("scheme",) + FACTORS)}
     return out
+
+
+def _mean(v):
+    return sum(v) / len(v)
 
 
 def year(z):
@@ -186,39 +247,44 @@ def _yrs(v):
     return "never" if v == math.inf else ("n/a" if v is None else f"{v} y")
 
 
+def _entries(summ):
+    return sorted((s for s in summ if not s.startswith(("agent:", "_"))),
+                  key=lambda s: (-(summ[s]["owner_availability_min"]), sum(summ[s]["grid_mean"].values()), s))
+
+
 def write_md(summaries, path="STRESS.md"):
+    n = len(grid(next(iter(summaries)))) if summaries else 0
     L = ["# Confidentiality track: stress-test results (no break-year prior)", "",
          f"Palimpsest {__version__}, stress sets version {STRESS_VERSION}. Generated by `python -m palimpsest.stress`.", "",
-         "Nothing here assumes when a KEM breaks. Every break year from 2028 to 2056 (every second year) is run for "
-         "three break families (a quantum computer breaks X25519; a cryptanalytic flaw breaks ML-KEM-768; both in "
-         "the same year), three warning leads (5 years ahead, at the break, 3 years late), two re-wrap capacities "
-         "(10 and 100 per year for 150 records) and two adversaries (standard: the pack's share of transfers and "
-         "evenly spaced backup copies; strong: every transfer and a copy every year): 540 scenarios per pack. "
-         "This follows ImageNet-C (every corruption at every severity) and the Federal Reserve's supervisory "
-         "scenarios (named, published, not forecasts). The domain numbers (how long content stays sensitive) still "
-         "come from the packs.", "",
+         "Nothing here assumes when a KEM breaks, and nothing depends on one choice of how long content stays "
+         "sensitive. Every break year from 2028 to 2056 (every second year) is run for three break families (a "
+         "quantum computer breaks X25519; a cryptanalytic flaw breaks ML-KEM-768; both in the same year), three "
+         "warning leads (5 years ahead, at the break, 3 years late), two re-wrap capacities (10 and 100 per year for "
+         f"150 records) and four adversaries: {n} scenarios per pack, plus five named supervisory scenarios. This "
+         "follows ImageNet-C (every corruption at every severity) and the Federal Reserve's supervisory scenarios "
+         "(named, published, not forecasts).", "",
+         "Adversaries (each entry is held to the worst of them):", ""]
+    L += [f"* **{k}**: {v}." for k, v in ADVERSARY_NOTES.items()]
+    L += ["",
          "* **Safe from**: the earliest break year from which the entry exposes no record in any condition of the "
-         "grid (worst case over leads, capacities and adversaries). This is Mosca's X + Y > Z read the other way: "
-         "the smallest Z for which the archive is not in trouble.",
+         "grid (worst case over leads, capacities and adversaries): Mosca's X + Y > Z read for Z.",
          "* **Grid mean**: exposed share averaged over the grid, as ImageNet-C averages severities. A test design, "
          "not a probability.",
          f"* **GRI-weighted** (quantum family only): expected exposed share if the quantum computer's arrival follows "
          f"the {GRI_SOURCE}; optimistic / pessimistic ends. The only probability used, and it is not the maintainer's.",
-         "* **Supervisory scenarios**: fixed named cases (below), exposed share.",
          "* **Time to crypto-swap** (MTTC in PQC readiness assessments): years from the year the operator learns "
          "that a KEM it uses will break (every component of it) to the first year no stored record uses such a KEM; "
-         "0 if it never held one or swapped in the same year; 'never' if not within the horizon (including when no "
-         "unbroken KEM is left). Median / worst over the quantum family's grid, counting only breaks the operator "
-         "learns of by 2055 (while the adversary is still active).", ""]
+         "0 if it never held one or swapped in the same year; 'never' if not within the horizon. Median / worst over "
+         "the quantum family's grid, counting breaks learned by 2055.", ""]
     for pack, summ in summaries.items():
+        order = _entries(summ)
         L += [f"## Pack `{pack}`", "",
-              f"{PACKS[pack].description} Sensitivity {PACKS[pack].sensitivity_years} years (pack value).", "",
+              f"{PACKS[pack].description} Sensitivity {PACKS[pack].sensitivity_years} years in the headline tables; "
+              "every other period is in the sensitivity table below.", "",
               "| entry | safe from (quantum) | safe from (ML-KEM flaw) | safe from (both) | grid mean q / f / b | "
-              "GRI-weighted (opt. / pess.) | baseline | adverse | sev. adverse | expl. ML-KEM flaw | "
-              "time to crypto-swap (median / worst) | availability |",
-              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-        order = sorted((s for s in summ if not s.startswith("agent:")),
-                       key=lambda s: (-(summ[s]["owner_availability_min"]), sum(summ[s]["grid_mean"].values()), s))
+              "GRI-weighted (opt. / pess.) | " + " | ".join(k[4:] for k in SUP_KEYS) +
+              " | time to crypto-swap (median / worst) | availability |",
+              "|" + " --- |" * (8 + len(SUP_KEYS))]
         for s in order:
             r = summ[s]
             sp = r["supervisory"]
@@ -226,15 +292,46 @@ def write_md(summaries, path="STRESS.md"):
                      f"{year(r['safe_from']['both'])} | "
                      + " / ".join(f"{r['grid_mean'][f]:.2f}" for f in FAMILIES) + " | "
                      f"{r['gri_expected']['optimistic']:.3f} / {r['gri_expected']['pessimistic']:.3f} | "
-                     + " | ".join(f"{sp.get(k, float('nan')):.2f}" for k in
-                                  ("sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw"))
+                     + " | ".join(f"{sp.get(k, float('nan')):.2f}" for k in SUP_KEYS)
                      + " | " + " / ".join(_yrs(r["time_to_crypto_swap"]["crqc"][k]) for k in ("median", "worst"))
                      + f" | {r['owner_availability_min']:.2f} |")
+        L += ["", "**Safe from, by adversary** (quantum family / ML-KEM-flaw family):", "",
+              "| entry | " + " | ".join(ADVERSARIES) + " |", "|" + " --- |" * (len(ADVERSARIES) + 1)]
+        for s in order:
+            sa = summ[s]["safe_from_by_adversary"]
+            L.append(f"| `{s}` | " + " | ".join(f"{year(sa['crqc'].get(a))} / {year(sa['pq-flaw'].get(a))}"
+                                                  for a in ADVERSARIES) + " |")
+        if all("by_sensitivity" in summ[s] for s in order):
+            L += ["", "**By how long the content stays sensitive (X).** Safe from (quantum family, worst case) and "
+                  "grid mean exposed share (all families) for each X; read the row of your own data. This is "
+                  "Mosca's X + Y > Z with X and Z both varied.", "",
+                  "| entry | " + " | ".join(f"X = {x}" for x in X_GRID) + " |", "|" + " --- |" * (len(X_GRID) + 1)]
+            for s in order:
+                bs = summ[s]["by_sensitivity"]
+                L.append(f"| `{s}` | " + " | ".join(
+                    f"{year(_xget(bs, x)['safe_from_quantum'])}; {_xget(bs, x)['grid_mean_all']:.2f}" for x in X_GRID) + " |")
+        if all("harm_grid_mean" in summ[s] for s in order):
+            L += ["", "**Harm instead of a cut-off.** Value left when the plaintext is recovered, if content loses "
+                  "half its value every h years (1 = recovered immediately), averaged over records and the grid. "
+                  "No sensitivity period is needed.", "",
+                  "| entry | " + " | ".join(f"half-life {h} y" for h in HALF_LIVES) + " |",
+                  "|" + " --- |" * (len(HALF_LIVES) + 1)]
+            for s in order:
+                L.append(f"| `{s}` | " + " | ".join(f"{_xget(summ[s]['harm_grid_mean'], h):.3f}" for h in HALF_LIVES) + " |")
+        L += ["", "**What decides the outcome** (share of the variance of the exposed share explained by each factor "
+              "alone; first-order Sobol index on the full grid):", "",
+              "| entry | " + " | ".join(FACTORS) + " |", "|" + " --- |" * (len(FACTORS) + 1)]
+        if "_pooled" in summ:
+            fi = summ["_pooled"]["factor_importance"]
+            L.append(f"| all schemes (scheme {fi['scheme']:.0%}) | " + " | ".join(f"{fi[f]:.0%}" for f in FACTORS) + " |")
+        for s in order:
+            fi = summ[s]["factor_importance"]
+            L.append(f"| `{s}` | " + " | ".join(f"{fi[f]:.0%}" for f in FACTORS) + " |")
         L += ["", "Exposed share by break year (quantum family, mean over the other conditions):", "",
               "| entry | " + " | ".join(str(YEAR0 + z) for z in Z_GRID) + " |",
               "| --- |" + " --- |" * len(Z_GRID)]
         for s in order:
-            L.append(f"| `{s}` | " + " | ".join(f"{summ[s]['curve']['crqc'][z]:.2f}" for z in Z_GRID) + " |")
+            L.append(f"| `{s}` | " + " | ".join(f"{_xget(summ[s]['curve']['crqc'], z):.2f}" for z in Z_GRID) + " |")
         L.append("")
     if any(k.startswith("agent:") for summ in summaries.values() for k in summ):
         L += ["The scripted baseline agents were run on the same sets; each one's results equal those of the scheme it "

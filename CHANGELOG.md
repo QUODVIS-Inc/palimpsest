@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+* **No single choice of how long content stays sensitive.** Every run records the first year each record's plaintext is recovered, so exposure is reported for sensitivity periods of 1, 2, 5, 10, 20, 50 and 100 years at once (`exposed_by_x`), and as a harm measure with no cut-off: the value left when the plaintext is recovered, for value half-lives of 2, 10 and 50 years (`harm_by_half_life`). Mosca's X + Y > Z with X and Z both varied.
+* **Two more adversaries** in the confidentiality stress sets, which now hold every entry to the worst of four: *adaptive* (copies the archive in the years, chosen with insider knowledge of that entry's state, when most records are protected by a single algorithm) and *downgrade* (25% of transfers fall back to X25519 because the peer has no post-quantum support). New supervisory scenario `sup-fallback`. 1080 scenarios per pack.
+* Finding: the downgrade adversary defeats even the hybrid scheme, because the transfer itself fell back; no other adversary changes any "safe from" year. The adaptive adversary is at least as damaging as any fixed backup year, by test.
+* **What decides the outcome**: first-order Sobol indices for both tracks. Confidentiality is decided by the break year and which algorithm breaks (about 50%), the scheme itself 4%; integrity by the warning lead (73-99%).
+* **Search beyond the grid** (`palimpsest/search.py`, `scripts/worst_case.py`, `WORST_CASE.md`): for each entry, random sampling then hill climbing over a wider bounded threat model, maximising *regret* against the best reference in the same condition. Found a condition worse than some other entry for every reference scheme except the hybrid (all three packs) and `s3t_resign_timed` (integrity). Report cards take `--search N`.
+* New metric fields are additive: every earlier result is reproduced exactly (checked against the 0.8.0 run files), and the scripted baseline agents still equal their mirror schemes on every stress number.
+
 ## 0.8.0
 * Archived on Zenodo: DOI 10.5281/zenodo.25167047.
 * **Integrity stress sets** (`palimpsest/stress_integrity.py`, `STRESS_INTEGRITY.md`): the integrity track is now also reported without a break-year prior. Every break year 2028-2056 for three families (quantum computer breaks ECDSA; then ML-DSA-65 ten years later; SHA-256 collisions), three warning leads, two renewal capacities, two timestamp-authority lags: 540 scenarios, plus four supervisory scenarios. Headlines: safe from (no accepted forgery in any condition), genuine records kept (mean, worst, by warning lead), pre-break errors.

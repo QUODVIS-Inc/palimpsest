@@ -6,7 +6,7 @@ import argparse
 import sys
 
 sys.path.insert(0, ".")
-from palimpsest import __version__, agents, conf, evaluate  # noqa: E402
+from palimpsest import __version__, agents, conf, evaluate, stress  # noqa: E402
 from palimpsest.packs import PACKS  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -76,10 +76,10 @@ if entries:
         if os.path.exists(sf):
             sv = json.load(open(sf))
             summ = json.load(open("leaderboard/stress_summary.json")) if os.path.exists("leaderboard/stress_summary.json") else {}
-            keys = ["sup-baseline", "sup-adverse", "sup-severely-adverse", "sup-exploratory-pq-flaw"]
+            keys = [k for k in stress.SUP_KEYS if all(k in {r["scenario"] for r in rows} for rows in sv["packs"].values())]
             L += ["**Supervisory stress scenarios** (fixed, not forecasts; `STRESS.md`): exposed share, the entry "
                   "against the scripted baselines.", "",
-                  "| pack | agent | baseline | adverse | severely adverse | ML-KEM flaw |", "| --- | --- |" + " --- |" * 4]
+                  "| pack | agent | " + " | ".join(k[4:] for k in keys) + " |", "| --- | --- |" + " --- |" * len(keys)]
             for pk, rows in sv["packs"].items():
                 got = {r["scenario"]: r["exposed_share"] for r in rows}
                 L.append(f"| {pk} | **`{meta['label']}`** | " + " | ".join(f"{got[k]:.2f}" for k in keys) + " |")

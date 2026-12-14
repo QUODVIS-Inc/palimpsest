@@ -26,6 +26,7 @@ from .algs import ECDSA, MLDSA
 from .model import H1, Scenario
 from .runner import run_cell
 from .schemes import SCHEMES
+from .stress import factor_importance
 
 STRESS_VERSION = "1"
 YEAR0 = 2026
@@ -35,6 +36,7 @@ CAPACITIES = (30, 300)          # renewals per year for 150 records: 5 years or 
 TSA_LAGS = (0, 4)               # the timestamp authority adopts the new algorithm with the operator, or 4 years later
 FAMILIES = ("quantum", "quantum+pq-flaw", "hash")
 N_RECORDS, K_ATTACKED = 150, 5
+FACTORS = ("family", "z", "lead", "capacity", "tsa_lag")
 
 
 def _breaks(family, z):
@@ -104,6 +106,7 @@ def summarize(run_data):
     fa = defaultdict(lambda: defaultdict(list))
     kept = defaultdict(lambda: defaultdict(list))
     by_lead = defaultdict(lambda: defaultdict(list))
+    rows = defaultdict(list)
     sup = defaultdict(dict)
     pre = defaultdict(float)
     ops = defaultdict(list)
@@ -118,6 +121,8 @@ def summarize(run_data):
         fa[s][(fam, z)].append(_fa(m))
         kept[s][(fam, z)].append(1 - m["frr_w30"])
         by_lead[s][c["advisory_lead"]].append(1 - m["frr_w30"])
+        rows[s].append({"family": fam, "z": z, "lead": c["advisory_lead"], "capacity": c.get("capacity"),
+                        "tsa_lag": c.get("tsa_lag"), "forgery": _fa(m), "kept": 1 - m["frr_w30"]})
     out = {}
     for s in fa:
         r = {"safe_from": {}, "forgery_rate": {}, "kept_mean": {}, "kept_worst": {}, "curve_forgery": {}}
@@ -136,6 +141,8 @@ def summarize(run_data):
             r["kept_mean"][fam] = sum(allk) / len(allk)
             r["kept_worst"][fam] = min(allk)
         r["kept_by_lead"] = {l: sum(v) / len(v) for l, v in sorted(by_lead[s].items(), reverse=True)}
+        if all(q["capacity"] is not None for q in rows[s]):
+            r["factor_importance"] = {y: factor_importance(rows[s], FACTORS, key=y) for y in ("forgery", "kept")}
         r["supervisory"] = sup[s]
         r["pre_break_errors"] = pre[s]
         r["ops_per_record_mean"] = sum(ops[s]) / len(ops[s])
@@ -182,6 +189,16 @@ def write_md(summ, path="STRESS_INTEGRITY.md"):
           "| --- |" + " --- |" * len(LEADS)]
     for s in order:
         L.append(f"| `{s}` | " + " | ".join(f"{summ[s]['kept_by_lead'][l]:.2f}" for l in LEADS) + " |")
+    if all("factor_importance" in summ[s] for s in order):
+        L += ["", "**What decides the outcome** (share of the variance explained by each factor alone, first-order "
+              "Sobol index on the full grid; genuine records kept, then forgery accepted where it varies):", "",
+              "| entry | outcome | " + " | ".join(FACTORS) + " |", "|" + " --- |" * (len(FACTORS) + 2)]
+        for s in order:
+            for y in ("kept", "forgery"):
+                fi = summ[s]["factor_importance"][y]
+                if any(v > 0 for v in fi.values()):
+                    L.append(f"| `{s}` | {'genuine kept' if y == 'kept' else 'forgery accepted'} | "
+                             + " | ".join(f"{fi[f]:.0%}" for f in FACTORS) + " |")
     L += ["", "Share of grid scenarios with an accepted forgery, by break year (quantum family):", "",
           "| entry | " + " | ".join(str(YEAR0 + z) for z in Z_GRID) + " |", "| --- |" + " --- |" * len(Z_GRID)]
     for s in order:

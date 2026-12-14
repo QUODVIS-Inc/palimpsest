@@ -78,6 +78,22 @@
    "0": 1.0,
    "-3": 1.0
   },
+  "factor_importance": {
+   "forgery": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   },
+   "kept": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   }
+  },
   "supervisory": {
    "isup-baseline": {
     "forgery_accepted": 1,
@@ -177,6 +193,22 @@
    "5": 0.0,
    "0": 0.0,
    "-3": 0.0
+  },
+  "factor_importance": {
+   "forgery": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   },
+   "kept": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   }
   },
   "supervisory": {
    "isup-baseline": {
@@ -278,6 +310,22 @@
    "0": 0.9295366666666667,
    "-3": 0.7874611111111111
   },
+  "factor_importance": {
+   "forgery": {
+    "family": 0.25000000000000006,
+    "z": 0.0,
+    "lead": 0.25000000000000006,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   },
+   "kept": {
+    "family": 0.08088705069516633,
+    "z": 0.010826003679881251,
+    "lead": 0.5522919593521929,
+    "capacity": 0.1598779654980186,
+    "tsa_lag": 0.0
+   }
+  },
   "supervisory": {
    "isup-baseline": {
     "forgery_accepted": 1,
@@ -377,6 +425,22 @@
    "5": 0.9466666666666667,
    "0": 0.0,
    "-3": 0.0
+  },
+  "factor_importance": {
+   "forgery": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   },
+   "kept": {
+    "family": 1.456721687322496e-32,
+    "z": 0.016014567186478663,
+    "lead": 0.941451115883836,
+    "capacity": 0.0003735176020169952,
+    "tsa_lag": 0.0
+   }
   },
   "supervisory": {
    "isup-baseline": {
@@ -478,6 +542,22 @@
    "0": 0.0,
    "-3": 0.0
   },
+  "factor_importance": {
+   "forgery": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   },
+   "kept": {
+    "family": 0.006850734284752253,
+    "z": 0.010291210166886828,
+    "lead": 0.7335595327514313,
+    "capacity": 0.018881607915252906,
+    "tsa_lag": 0.013701468569504525
+   }
+  },
   "supervisory": {
    "isup-baseline": {
     "forgery_accepted": 0,
@@ -577,6 +657,22 @@
    "5": 1.0,
    "0": 0.014712222222222222,
    "-3": 0.0
+  },
+  "factor_importance": {
+   "forgery": {
+    "family": 0.0,
+    "z": 0.0,
+    "lead": 0.0,
+    "capacity": 0.0,
+    "tsa_lag": 0.0
+   },
+   "kept": {
+    "family": 4.305803151960429e-05,
+    "z": 0.0015251571549057923,
+    "lead": 0.9920155862273939,
+    "capacity": 0.0,
+    "tsa_lag": 1.7067633521768192e-05
+   }
   },
   "supervisory": {
    "isup-baseline": {
