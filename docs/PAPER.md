@@ -247,7 +247,9 @@ pack (450 decisions each). Mean exposed share, against the scripted baselines on
 | Qwen2.5-0.5B-Instruct, schema-constrained | 0.5B | 0 / 450 | 0.71 |
 | Qwen2.5-0.5B-Instruct | 0.5B | 156 / 450 | 0.71 |
 
-Size is not the whole story, and compliance is not judgement. SmolLM2 at 1.7B keeps to the schema perfectly and
+Size is not the whole story, and compliance is not judgement. SmolLM2 at 1.7B emits no action the harness
+rejects — though 85 of its 450 actions omit `rewrap_to` and `rewrap_count` and so fail the published schema;
+see `AGENT_AUDIT.md` — and
 still scores near the bottom, because it chose plain X25519 — the option a quantum computer breaks — in 391 of
 450 decisions. Only Qwen2.5-1.5B comes close to the best baseline, and it does so by choosing the hybrid almost
 always rather than by reasoning about each scenario.

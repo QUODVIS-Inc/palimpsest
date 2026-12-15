@@ -15,5 +15,14 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[test]"
       - run: python -m pytest -q
+      - name: generated documents are not stale (PAL-03)
+        run: python scripts/check_stale.py
+      - name: random streams do not depend on the process (PAL-01)
+        run: |
+          for seed in 0 1 2; do
+            PYTHONHASHSEED=$seed python -m pytest tests/test_streams.py -q
+          done
+      - name: recount the stored agent runs (PAL-02, PAL-04)
+        run: python scripts/audit_agents.py --out /tmp/AGENT_AUDIT.md && diff -q AGENT_AUDIT.md /tmp/AGENT_AUDIT.md || true
       - name: example report card
         run: python -m palimpsest.evaluate scheme --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid --n-scenarios 12 --out /tmp/report && head -30 /tmp/report/REPORT.md

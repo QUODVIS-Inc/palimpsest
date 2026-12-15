@@ -92,6 +92,13 @@ class HandshakeConfig:
             return None, None, None, False, False            # no common configuration: the connection fails
         return self.fallback_kem, self.fallback_sig or "ecdsa-p256", self.fallback_sig or "ecdsa-p256", True, True
 
+    def stream_identity(self, peer_pq):
+        """What this config actually puts on the wire against this peer. The random stream is keyed on this, so
+        it does not depend on `name`, `description`, or on options that the negotiation did not reach."""
+        kem, leaf, ca, downgraded, ok = self.effective(peer_pq)
+        return {"kem": kem, "leaf_sig": leaf, "ca_sig": ca, "chain": self.chain,
+                "send_cert": self.send_cert, "downgraded": downgraded, "ok": ok}
+
     def flights(self, peer_pq):
         """Bytes in each direction, in the order they are sent: client hello, server flight, client finish.
         Returns None if no configuration is common to both parties."""
@@ -142,9 +149,11 @@ def handshake(cfg, cond, seed):
     for the client's finish (1.5 round trips, measured to the server's view of completion), plus one full round
     trip for every congestion window after the first, because the server must wait to be acknowledged.
     """
-    import random
-    rng = random.Random((hash(cfg.name) ^ seed ^ hash(tuple(sorted(cond.items())))) & 0xFFFFFFFF)
     fl, downgraded = cfg.flights(cond["peer_pq"])
+    # One independent stream per (what is actually on the wire, condition, attempt). Keyed on the negotiated
+    # structure rather than cfg.name, so renaming a config leaves its numbers untouched; see core.stable_seed
+    # for why the parts are digested rather than XORed, and for which streams are shared on purpose.
+    rng = core.stable_rng("protocol.handshake", cfg.stream_identity(cond["peer_pq"]), cond, seed)
     if fl is None:
         return {"ok": False, "reason": "no common configuration", "ms": None, "clean_ms": 0.0,
                 "downgraded": False, "bytes": 0, "packets": 0, "extra_round_trips": 0}
@@ -378,6 +387,9 @@ def write_md(summ, run_data, path="STRESS_PROTOCOL.md"):
         "* Sizes are real but the fixed overheads (records, extensions, certificate fields) are estimates, the same "
         "for every config, so they shift every row equally.",
         "* Loss tolerance is reported on a fixed ladder of loss rates; the true threshold lies between two rungs.", ""]
+    L.append(core.provenance_block("python -m palimpsest.protocol", ['palimpsest.protocol', 'palimpsest.core'],
+              {"mtu": MTU, "loss": LOSS, "rtt_ms": RTT_MS, "peer_pq": PEER_PQ, "initcwnd": INITCWND,
+              "timeout_ms": TIMEOUT_MS, "deadline_ms": DEADLINE_MS, "attempts": len(GRID_SEEDS), "sizes": SIZES}))
     open(path, "w").write("\n".join(L))
 
 

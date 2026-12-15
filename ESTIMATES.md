@@ -35,3 +35,16 @@ The last row is the reason for the rule above: a single scalar 'bits of security
 * No mapping from bits of security to a year, a probability, or a risk score.
 * No leaderboard for attacks, and no attack submissions. Palimpsest evaluates defences; an attack track would mean hosting and scoring attempts to break deployed cryptography, which is not what this benchmark is for.
 * No claim about implementations' resistance to side-channel or fault-injection attacks: see `IMPLEMENTATIONS.md` for what the implementation checks do and do not cover.
+
+
+---
+
+## Provenance
+
+* Regenerate with `python -m palimpsest.estimates`
+* Producing commit `8fd538f` (working tree had uncommitted changes)
+* Engine version 1, stream version 1
+* Input digest `b0159ddf8e84dc7e5cc14cc5d22acc836192f1478d35fe3570334a1e792e15a9` over palimpsest.core, palimpsest.estimates and the constants below
+
+The digest covers the source of those modules and these constants. `python scripts/check_stale.py`
+recomputes it and fails if this document was not regenerated after its inputs changed.

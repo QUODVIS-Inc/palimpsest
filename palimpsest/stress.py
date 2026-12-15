@@ -230,6 +230,9 @@ def _entries(summ):
                   key=lambda s: (-(summ[s]["owner_availability_min"]), sum(summ[s]["grid_mean"].values()), s))
 
 
+QUALIFIER = ('**Reading *safe from* (PAL-05).** The break-year grid steps in two-year rungs (2, 4, ... 30 years after 2026), so *safe from Z* means: of the years tested, Z is the earliest such that no tested year at or after Z fails in any condition. Years between the rungs were not tried and are not claims, and nothing is extrapolated past the last rung. Where no tested year passes, the entry is blank rather than given a year. A threshold summarises the whole curve only where failure is downward-closed.')
+
+
 def write_md(summaries, path="STRESS.md"):
     n = len(grid(next(iter(summaries)))) if summaries else 0
     L = ["# Confidentiality track: stress-test results (no break-year prior)", "",
@@ -256,7 +259,7 @@ def write_md(summaries, path="STRESS.md"):
          "the quantum family's grid, counting breaks learned by 2055.", ""]
     for pack, summ in summaries.items():
         order = _entries(summ)
-        L += [f"## Pack `{pack}`", "",
+        L += [f"## Pack `{pack}`", "", QUALIFIER, "",
               f"{PACKS[pack].description} Sensitivity {PACKS[pack].sensitivity_years} years in the headline tables; "
               "every other period is in the sensitivity table below.", "",
               "| entry | safe from (quantum) | safe from (ML-KEM flaw) | safe from (both) | grid mean q / f / b | "
@@ -319,6 +322,9 @@ def write_md(summaries, path="STRESS.md"):
     L += ["## Supervisory scenarios", ""] + [f"* `{k}`: {v}" for k, v in SUPERVISORY_NOTES.items()] + [
         "", "Year 0 is 2026. Policy-following entries move new records in 2031 (NIST IR 8547, final October 2026: "
         "quantum-vulnerable key establishment deprecated after 2030).", ""]
+    L.append(core.provenance_block("python -m palimpsest.stress", ['palimpsest.stress', 'palimpsest.conf', 'palimpsest.core'],
+              {"z_grid": Z_GRID, "leads": LEADS, "capacities": CAPACITIES, "families": FAMILIES,
+              "adversaries": ADVERSARIES, "downgrade_share": DOWNGRADE_SHARE, "sup_keys": SUP_KEYS}))
     open(path, "w").write("\n".join(L))
 
 

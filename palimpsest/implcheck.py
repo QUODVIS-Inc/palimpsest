@@ -16,6 +16,7 @@ observation with its own caveats and never as a constant-time claim.
 
     python -m palimpsest.implcheck                       # IMPLEMENTATIONS.md for every installed implementation
 """
+from . import core
 import argparse
 import hashlib
 import json
@@ -200,6 +201,8 @@ def write_md(d, path="IMPLEMENTATIONS.md"):
           "alarm, not a measurement: it can miss a real leak and can fire on scheduling noise.",
           "* Known-answer vectors for X-Wing are checked separately (`conformance/xwing_vectors.py`); "
           "cross-implementation agreement is checked in `tests/test_impls.py`.", ""]
+    L.append(core.provenance_block("python -m palimpsest.implcheck", ['palimpsest.implcheck', 'palimpsest.core'],
+              {}))
     open(path, "w").write("\n".join(L))
 
 

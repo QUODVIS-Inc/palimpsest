@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased — PR 1: measurement corrections (PAL-01 to PAL-05)
+
+Answers the external review of 1.1.0. Measurements and documentation only: no hypothesis is tested, no release
+is cut, and `docs/ERRATA.md` amends what the 1.1.0 tag claims rather than rewriting it. Full account in
+`docs/PR1_REPORT.md`.
+
+* **The protocol track was not reproducible across processes** (PAL-01). It seeded its random streams from
+  Python's `hash()`, which is randomised per process, so its tables moved between runs: the first-try count for
+  `classical` at 3% loss was 266 / 265 / 266 under `PYTHONHASHSEED` 0 / 1 / 2. `core.stable_seed` now derives
+  seeds by digest over canonical inputs, keyed on what a config actually negotiates rather than its name.
+  Protocol tables regenerated; at 3% loss `classical` 0.88, `full-pq` 0.52, `full-pq-slh-dsa` 0.26. The
+  first-try rate is now checked against its analytic value (1 − p)^n at five loss levels. The confidentiality
+  and integrity tracks were unaffected: their numbers are unchanged to the last digit.
+* **Schema compliance and harness acceptance were conflated** (PAL-02). `validate` accepts actions that
+  `ACTION_SCHEMA` does not. Recounting all 1,800 stored decisions: 156 / 0 / 2 / **85** strict violations for
+  Qwen2.5-0.5B free, 0.5B constrained, Qwen2.5-1.5B and SmolLM2-1.7B. The claim that SmolLM2 kept to the schema
+  perfectly is withdrawn; its strict conformance is 365/450 = 81.1%. Every stage of acceptance is now recorded
+  separately and published in `AGENT_AUDIT.md`. No score changes: scoring still uses `validate`.
+* **Provenance** (PAL-03). Every generated document carries its producing commit, the regeneration command and
+  an input digest over the modules and constants behind it; `scripts/check_stale.py` fails in CI when a
+  document was not regenerated after its inputs changed. The README's 87/52/27 at 3% loss disagreed with the
+  table's 88/52/25; the prose is now read out of the table by a test.
+* **Paired analysis** (PAL-04). The free and constrained 0.5B runs are paired on (pack, scenario): 15
+  trajectories, 12 identical, 2 better, 1 worse, mean difference −0.001778. "Both round to 0.71, so the check
+  confirmed the result" is withdrawn: two means that round alike are not equivalence, and 15 paired units do
+  not separate a difference this small from none.
+* **Thresholds** (PAL-05). *Safe from Z* now reads "of the years tested": both grids step in two-year rungs.
+  `core.threshold_detail` reports the bracket, censoring at either end, and whether failure is downward-closed.
+* 312 tests, up from 265.
+
+
 ## 1.1.0
 * **Schema-constrained decoding for agents** (`--llm-format schema`): the endpoint is asked to constrain decoding to the action schema, so every reply is a valid action by construction and a score measures decisions rather than formatting. Entries record which mode they used and are marked `:schema`; the two modes are different measurements and are never presented as the same one.
 * **Three more models on the agent leaderboard**, all run locally on two CPU cores with no API access, on the supervisory scenarios of every pack (450 decisions each). Mean exposed share: `hybrid-from-start` 0.19, Qwen2.5-1.5B 0.22, `follow-policy` 0.30, `react-on-warning` 0.47, SmolLM2-1.7B 0.68, do-nothing 0.70, Qwen2.5-0.5B 0.71. A cross-model table on the supervisory scenarios is the comparable view.

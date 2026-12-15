@@ -51,7 +51,7 @@ results trustworthy are made once:
 | --- | --- | --- |
 | ImageNet-C | every corruption at every severity | every break year 2028-2056 × family × warning × capacity × adversary; every loss rate × round-trip time × MTU × peer |
 | Federal Reserve stress tests | named scenarios, "not forecasts" | four or five supervisory scenarios per track |
-| Mosca's inequality | X + Y > Z | headline **safe from**: earliest break year with no failure in any condition; the simulator matches Mosca's closed form where one exists (94 tests) |
+| Mosca's inequality | X + Y > Z | headline **safe from**: the earliest *tested* break year such that no later tested year fails in any condition. Both stress grids step in two-year rungs, so untested years between rungs are not claims and nothing is extrapolated past the last rung; the simulator matches Mosca's closed form where one exists (94 tests) |
 | Global Risk Institute survey | expert odds of a quantum computer | the only probability used anywhere, and only as a secondary number |
 | CAGE Challenge (cyber defence) | blue agents against scripted red agents | agents operate the archive against four adversaries, one of which adapts to them |
 | Variance-based sensitivity analysis | first-order Sobol indices | which factor decided the outcome, printed next to every table |
@@ -97,8 +97,9 @@ Warned five years ahead they keep 100% / 95% / 79%; learning of the break when i
 against 2.4 KB in 6, and needs three extra round trips because the server's flight does not fit in the initial
 congestion window. A lost packet costs about a second whatever the link (the retransmission timer has a
 one-second floor), so the cost shows up as *how often a handshake gets through with no retransmission at all*:
-at 3% loss, 87% for classical against 52% for full post-quantum and 27% with a hash-based certificate
-signature. Suppressing the certificate chain recovers nearly all of it.
+at 3% loss, 88% for classical against 52% for full post-quantum and 26% with a hash-based certificate
+signature. Suppressing the certificate chain recovers nearly all of it. These are the figures in
+`STRESS_PROTOCOL.md`, which is the table of record; the prose here is checked against it in CI.
 
 **What decides the outcome**: confidentiality, the scenario (break year and which algorithm, about 50%) against
 the scheme itself (4%); integrity, the warning lead (73-99%); protocol, whether the peer supports post-quantum
@@ -112,7 +113,7 @@ found none, in any pack. This is evidence, not a proof.
 scenarios of every pack (450 decisions each). Mean exposed share, lower is better: `hybrid-from-start` baseline
 0.19, **Qwen2.5-1.5B 0.22**, `follow-policy` 0.30, `react-on-warning` 0.47, **SmolLM2-1.7B 0.68**, do-nothing
 baseline 0.70, **Qwen2.5-0.5B 0.71**. Size is not the whole story and compliance is not judgement: the 0.5B
-model emits 156 invalid actions, and SmolLM2 at 1.7B keeps to the schema perfectly and still picks plain
+model emits 156 actions the harness rejects, and SmolLM2 at 1.7B emits none that it rejects and still picks plain
 X25519 — the option a quantum computer breaks — in 391 of 450 decisions. Rerunning the 0.5B with decoding
 **constrained to the action schema** (`--llm-format schema`) removed every invalid action and moved its score
 not at all (0.71 either way): forced to choose, it chose X25519 in 429 of 450 decisions, which is what the

@@ -101,6 +101,8 @@ class AgentScheme(ConfScheme):
         self._new, self._rt, self._rc = X25519, None, 0
         self.log = []
         self.calls = self.invalid = 0
+        self.strict_invalid = self.unparsed = self.clipped = self.defaulted = 0
+        self.error_kinds = {}
         self.secs = 0.0
         self.tokens = {"prompt": 0, "completion": 0}
 
@@ -121,11 +123,21 @@ class AgentScheme(ConfScheme):
         self.calls += 1
         for k in ("prompt", "completion"):
             self.tokens[k] += int(getattr(self.agent, "last_usage", {}).get(k, 0) or 0)
-        nk, rt, rc, ok = validate(act, self._new)
-        self.invalid += not ok
-        self._new, self._rt, self._rc = nk, rt, min(rc, self.sc.capacity_per_year)
+        c = conformance(act, self._new, self.sc.capacity_per_year)
+        ok = c["accepted"]
+        self.invalid += not ok                       # unchanged: 1.1.0 scoring, kept for comparison
+        self.strict_invalid += not c["strict_valid"]
+        self.unparsed += not c["parsed"]
+        self.clipped += c["clipped"]
+        self.defaulted += bool(c["defaulted"])
+        for e in c["strict_errors"]:
+            self.error_kinds[e] = self.error_kinds.get(e, 0) + 1
+        self._new, self._rt, self._rc = c["applied"]["new_records_kem"], c["applied"]["rewrap_to"], c["applied"]["rewrap_count"]
         self.log.append({"year": year, "action": act, "valid": ok,
-                         "applied": {"new_records_kem": nk, "rewrap_to": rt, "rewrap_count": self._rc}})
+                         "conformance": {k: c[k] for k in
+                                         ("parsed", "strict_valid", "strict_errors", "defaulted",
+                                          "requested_rewrap_count", "clipped", "fallback")},
+                         "applied": dict(c["applied"])})
 
     def kem_for_new(self, year):
         self._decide(year)
@@ -143,8 +155,14 @@ class AgentScheme(ConfScheme):
             self.store[rid] = dict(o, wrap=self.ctx.wrap(self._rt, dek, aad))
 
     def agent_stats(self):
-        return {"calls": self.calls, "invalid_actions": self.invalid, "agent_secs": round(self.secs, 3),
-                "tokens": dict(self.tokens), "log": self.log}
+        return {"calls": self.calls, "invalid_actions": self.invalid,
+                # PAL-02: the stages of acceptance, recorded separately. `invalid_actions` is unchanged
+                # (what `validate` rejected); `strict_invalid_actions` is the published schema as written.
+                "strict_invalid_actions": self.strict_invalid, "unparsed_replies": self.unparsed,
+                "defaulted_actions": self.defaulted, "clipped_actions": self.clipped,
+                "strict_error_kinds": dict(sorted(self.error_kinds.items())),
+                "conformance_version": CONFORMANCE_VERSION,
+                "agent_secs": round(self.secs, 3), "tokens": dict(self.tokens), "log": self.log}
 
 
 # ------------------------------------------------------------------ built-in agents (baselines)
@@ -203,6 +221,67 @@ ACTION_SCHEMA = {
     "required": ["new_records_kem", "rewrap_to", "rewrap_count"],
     "additionalProperties": False,
 }
+
+
+CONFORMANCE_VERSION = "1"
+
+_SCHEMA_PROPS = set(ACTION_SCHEMA["properties"])
+_SCHEMA_REQUIRED = set(ACTION_SCHEMA["required"])
+
+
+def strict_errors(action):
+    """Every way `action` fails ACTION_SCHEMA, as sorted category labels (PAL-02).
+
+    `validate` below is deliberately lenient: it fills in the two optional-in-practice fields and ignores extra
+    keys, so what it accepts is wider than what the published schema asks for. Until 1.1.0 only `validate` was
+    recorded, so a model that always omitted `rewrap_to` and `rewrap_count` was reported as fully compliant.
+    This function is the schema as written, and is recorded alongside, never in place of, `validate`.
+    """
+    if not isinstance(action, dict):
+        return ["not-an-object"]
+    e = set()
+    if "error" in action and set(action) <= {"error", "reply"}:
+        return ["unparsed-reply"]
+    for k in sorted(_SCHEMA_REQUIRED - set(action)):
+        e.add("missing:" + k)
+    if set(action) - _SCHEMA_PROPS:
+        e.add("extra-key")
+    if "new_records_kem" in action and action["new_records_kem"] not in CHOICES:
+        e.add("bad-value:new_records_kem")
+    if "rewrap_to" in action and not (action["rewrap_to"] is None or action["rewrap_to"] in CHOICES):
+        e.add("bad-value:rewrap_to")
+    if "rewrap_count" in action:
+        v = action["rewrap_count"]
+        if isinstance(v, bool) or not isinstance(v, int):
+            e.add("bad-type:rewrap_count")
+        elif v < 0:
+            e.add("negative:rewrap_count")
+    if "rationale" in action and not isinstance(action["rationale"], str):
+        e.add("bad-type:rationale")
+    return sorted(e)
+
+
+def conformance(action, previous_kem, capacity):
+    """Each stage of accepting one action, recorded separately rather than collapsed into one flag (PAL-02).
+
+    parsed            the agent returned an object at all (an LLM reply that held no JSON did not)
+    strict_valid      the object satisfies ACTION_SCHEMA as published
+    strict_errors     why it does not
+    accepted          `validate` accepted it; this is what scoring has always used, unchanged
+    defaulted         fields the harness supplied because the action left them out
+    clipped           the requested re-wrap count exceeded capacity and was reduced
+    fallback          the action was rejected and the previous choice was kept instead
+    applied           what the archive actually did
+    """
+    parsed = isinstance(action, dict) and not ("error" in action and set(action) <= {"error", "reply"})
+    errs = strict_errors(action)
+    nk, rt, rc, accepted = validate(action, previous_kem)
+    applied_rc = min(rc, capacity)
+    defaulted = sorted(k for k in _SCHEMA_REQUIRED if accepted and isinstance(action, dict) and k not in action)
+    return {"parsed": parsed, "strict_valid": not errs, "strict_errors": errs, "accepted": accepted,
+            "defaulted": defaulted, "requested_rewrap_count": rc if accepted else None,
+            "clipped": bool(accepted and rc > capacity), "fallback": not accepted,
+            "applied": {"new_records_kem": nk, "rewrap_to": rt, "rewrap_count": applied_rc}}
 
 
 class LLMAgent:
