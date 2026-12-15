@@ -10,7 +10,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from palimpsest import core, estimates, implcheck, protocol, stress, stress_integrity   # noqa: E402,F401
+from palimpsest import (core, decisions, estimates, implcheck, protocol, rules, simulator,
+                        stress, stress_integrity, uncertain)   # noqa: E402,F401
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -37,6 +38,8 @@ DOCS = {
     "DOMINANCE.md": (["palimpsest.oracle"], lambda: _pal06_consts()),
     "H2.md": (["palimpsest.envs", "palimpsest.selectors", "palimpsest.oracle", "palimpsest.rules"],
               lambda: _h2_consts()),
+    "H456.md": (["palimpsest.uncertain", "palimpsest.decisions", "palimpsest.oracle",
+                 "palimpsest.rules", "palimpsest.simulator"], lambda: _h456_consts()),
 }
 
 
@@ -68,6 +71,10 @@ def _pal06_consts():
 
 def _h2_consts():
     return _doc_consts("H2.md", ["delivery_floor", "manifest", "min_useful_gain", "per_family", "pilot_n"]) or {}
+
+
+def _h456_consts():
+    return _doc_consts("H456.md", ["groups", "manifest", "min_useful_gain", "realisations"]) or {}
 
 
 def main():
