@@ -1,5 +1,5 @@
 {
- "manifest": "18e1de6c647325ddbb75c7a0fe15416d12cc5f1def9e3f34ac53109545e2ddf7",
+ "manifest": -0.00625,
  "confirmation": [
   {
    "family": "staged-upgrade",
@@ -25,7 +25,7 @@
     },
     "react-on-warning": {
      "choice": "react-on-warning",
-     "exposed": 0.0,
+     "exposed": 0.13333333333333333,
      "delivered": 1.0,
      "feasible": true
     },
@@ -53,15 +53,27 @@
      "delivered": 0.9666666666666667,
      "feasible": true
     },
-    "palimpsest": {
-     "choice": "react-on-warning",
+    "greedy-exact": {
+     "choice": "migrate-at-4",
      "exposed": 0.0,
-     "delivered": 1.0,
+     "delivered": 0.9666666666666667,
      "feasible": true
+    },
+    "palimpsest": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 0.9666666666666667,
+     "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.72,
+     "feasible": false
     }
    },
    "foresight": {
-    "choice": "react-on-warning",
+    "choice": "migrate-at-4",
     "exposed": 0.0
    }
   },
@@ -117,7 +129,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -181,7 +205,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.3333333333333333,
      "delivered": 1.0,
@@ -245,7 +281,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -309,11 +357,23 @@
      "delivered": 0.98,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "react-on-warning",
+     "exposed": 0.8,
+     "delivered": 0.98,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "react-on-warning",
      "exposed": 0.8,
      "delivered": 0.98,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.36666666666666664,
+     "feasible": false
     }
    },
    "foresight": {
@@ -373,7 +433,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -437,7 +509,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -501,7 +585,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.5,
      "delivered": 1.0,
@@ -565,7 +661,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.36666666666666664,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.36666666666666664,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.36666666666666664,
      "delivered": 1.0,
@@ -629,11 +737,23 @@
      "delivered": 0.9666666666666667,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "migrate-at-6",
+     "exposed": 0.4,
+     "delivered": 0.9666666666666667,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "migrate-at-6",
      "exposed": 0.4,
      "delivered": 0.9666666666666667,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
     }
    },
    "foresight": {
@@ -693,7 +813,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.52,
      "delivered": 1.0,
@@ -757,7 +889,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -821,7 +965,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -885,7 +1041,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -921,7 +1089,7 @@
     },
     "react-on-warning": {
      "choice": "react-on-warning",
-     "exposed": 0.5333333333333333,
+     "exposed": 0.6,
      "delivered": 1.0,
      "feasible": true
     },
@@ -949,7 +1117,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -1013,7 +1193,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.52,
      "delivered": 1.0,
@@ -1077,7 +1269,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -1141,7 +1345,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -1205,7 +1421,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.2,
      "delivered": 1.0,
@@ -1269,7 +1497,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -1333,7 +1573,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.95,
      "delivered": 1.0,
@@ -1397,11 +1649,23 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 1.0,
      "delivered": 1.0,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.12,
+     "delivered": 0.6,
+     "feasible": false
     }
    },
    "foresight": {
@@ -1461,11 +1725,23 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.55,
      "delivered": 1.0,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.6,
+     "feasible": false
     }
    },
    "foresight": {
@@ -1525,9 +1801,21 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "always-ml-kem",
      "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
      "delivered": 1.0,
      "feasible": true
     }
@@ -1589,7 +1877,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.76,
      "delivered": 1.0,
@@ -1653,11 +1953,23 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.95,
      "delivered": 1.0,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
     }
    },
    "foresight": {
@@ -1717,11 +2029,23 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 1.0,
      "delivered": 1.0,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
     }
    },
    "foresight": {
@@ -1781,11 +2105,23 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.55,
      "delivered": 1.0,
      "feasible": true
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
     }
    },
    "foresight": {
@@ -1845,7 +2181,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.66,
      "delivered": 1.0,
@@ -1909,7 +2257,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.65,
      "delivered": 1.0,
@@ -1973,7 +2333,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2037,7 +2409,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2101,7 +2485,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2165,7 +2561,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2229,7 +2637,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2293,7 +2713,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2357,7 +2789,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2421,7 +2865,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2485,7 +2941,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2549,7 +3017,19 @@
      "delivered": 1.0,
      "feasible": true
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0,
      "delivered": 1.0,
@@ -2599,7 +3079,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -2641,7 +3129,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -2683,7 +3179,15 @@
      "choice": "always-x25519",
      "exposed": 1.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 1.0
     }
@@ -2725,7 +3229,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.21333333333333335
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.21333333333333335
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.21333333333333335
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.21333333333333335
     }
@@ -2767,7 +3279,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.8
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.8
     }
@@ -2809,7 +3329,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -2851,7 +3379,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -2893,7 +3429,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -2935,9 +3479,17 @@
      "choice": "always-x25519",
      "exposed": 0.26666666666666666
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.26666666666666666
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.26666666666666666
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
     }
    }
   },
@@ -2977,7 +3529,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3019,7 +3579,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3061,9 +3629,17 @@
      "choice": "always-x25519",
      "exposed": 1.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 1.0
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
     }
    }
   },
@@ -3103,7 +3679,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3145,7 +3729,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3187,7 +3779,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.0
     }
@@ -3229,7 +3829,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3271,7 +3879,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3313,7 +3929,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.2
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.2
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.2
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.2
     }
@@ -3355,7 +3979,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.0
     }
@@ -3397,7 +4029,15 @@
      "choice": "always-x25519",
      "exposed": 0.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.0
     }
@@ -3439,7 +4079,15 @@
      "choice": "always-x25519",
      "exposed": 0.4666666666666667
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.4666666666666667
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.4666666666666667
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.4666666666666667
     }
@@ -3481,7 +4129,15 @@
      "choice": "always-x25519",
      "exposed": 1.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 1.0
     }
@@ -3523,9 +4179,17 @@
      "choice": "always-x25519",
      "exposed": 0.6
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.6
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.6
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
     }
    }
   },
@@ -3565,7 +4229,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.8
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.8
     }
@@ -3607,7 +4279,15 @@
      "choice": "always-ml-kem",
      "exposed": 0.3333333333333333
     },
+    "greedy-exact": {
+     "choice": "always-ml-kem",
+     "exposed": 0.3333333333333333
+    },
     "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.3333333333333333
+    },
+    "palimpsest-sim": {
      "choice": "always-ml-kem",
      "exposed": 0.3333333333333333
     }
@@ -3649,7 +4329,15 @@
      "choice": "always-x25519",
      "exposed": 0.4
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.4
     }
@@ -3691,7 +4379,15 @@
      "choice": "always-x25519",
      "exposed": 1.0
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 1.0
     }
@@ -3733,7 +4429,15 @@
      "choice": "always-x25519",
      "exposed": 0.4
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
     "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
+    "palimpsest-sim": {
      "choice": "always-x25519",
      "exposed": 0.4
     }
@@ -3775,9 +4479,17 @@
      "choice": "always-x25519",
      "exposed": 0.8
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.8
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.8
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.32
     }
    }
   },
@@ -3817,9 +4529,17 @@
      "choice": "always-x25519",
      "exposed": 0.8666666666666667
     },
+    "greedy-exact": {
+     "choice": "always-x25519",
+     "exposed": 0.8666666666666667
+    },
     "palimpsest": {
      "choice": "always-x25519",
      "exposed": 0.8666666666666667
+    },
+    "palimpsest-sim": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
     }
    }
   }
