@@ -1,5 +1,9 @@
 # Palimpsest: a stress test for the post-quantum transition
 
+> **Superseded in part.** The registered tests in `docs/FINDINGS.md` contradict two of the
+> claims this report makes for the benchmark. Read that document first; this one has not been rewritten
+> around it, and the sections it affects are marked where they occur.
+
 Sayoko Akiike (QUODVIS) · version 1.0.0 · DOI [10.5281/zenodo.25158851](https://doi.org/10.5281/zenodo.25158851)
 
 > **Research preview.** Every result below comes from a simulation whose break years are test conditions, not

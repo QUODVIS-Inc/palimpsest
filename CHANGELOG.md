@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased — PR 2 and PR 3: the registered tests, and what they found
+
+`docs/FINDINGS.md` carries the verdicts, the decision log and the unresolved questions.
+`docs/PREREGISTRATION.md` was committed before any held-out environment was scored.
+
+* **PAL-06: the agent task is trivial, and provably so.** Always choosing the hybrid is dominant on exposure
+  by a monotonicity argument, confirmed by exhaustive enumeration over 900 small worlds with 0 violations.
+  `WORST_CASE.md` found no counterexample because there is none. An agent leaderboard scored on exposure
+  alone measures whether a model can state one constant; it detects failure and nothing else.
+* **H1: supported for the named deadline rules, contradicted as a case for the simulator.** A new
+  independent oracle (`palimpsest/oracle.py`, 51 tests, agreeing with the simulator on 40 deterministic
+  conditions) scores three comparator rules. The deadline screen is wrong in 632 of 1,920 conditions and the
+  inventory-aware version in 544, always by the same mechanism: copies that left the archive before
+  migration, or under a negotiated-down transfer. But a transparent per-record calculation given the same
+  inputs is wrong in **1** of 1,920. The detection comes from the inputs, not from simulating.
+* **H2: contradicted.** Nine selection procedures on 40 held-out environments; the primary paired comparison
+  is +0.0000 [0.0000, 0.0000] against a registered minimum useful gain of 5 points, and the two primary
+  procedures chose identically in 40 of 40. Both reach the perfect-foresight bound, because an environment
+  is a deterministic function of its observable summary — so the task has nothing to decide under
+  uncertainty. That is the most consequential finding here.
+* **H3: not reached.** With no effect to transfer, the per-family tables are a description of the held-out
+  families and no transfer claim is made.
+* New: `H1.md`, `H2.md`, `DOMINANCE.md`, `AGENT_AUDIT.md`, `figures/*.svg`, `palimpsest/{oracle,rules,envs,
+  selectors}.py`, `scripts/{h1,h2,pal06,audit_agents,figures}.py`. The staleness check now covers the new
+  documents.
+* 378 tests, up from 314.
+
+
 ## Unreleased — PR 1: measurement corrections (PAL-01 to PAL-05)
 
 Answers the external review of 1.1.0. Measurements and documentation only: no hypothesis is tested, no release

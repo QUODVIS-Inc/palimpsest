@@ -44,6 +44,12 @@ fi
 cp results/protocol_summary.json leaderboard/
 
 step "provenance"
+python scripts/h1.py                                  # H1.md
+python scripts/pal06.py                               # DOMINANCE.md
+python scripts/h2.py                                  # H2.md, H3 tables
+python scripts/audit_agents.py                        # AGENT_AUDIT.md
+python scripts/figures.py                             # figures/*.svg
+python scripts/check_stale.py                         # every document is current
 python -m palimpsest.provenance
 
 printf '\nDone. Compare provenance.json with the one in the repository; any difference in a document hash\n'
