@@ -1,9 +1,10 @@
 __pycache__/
 *.pyc
 results/
+!results/primitives.json
+!results/h2_summary.json
 logs/
 report/
 *.egg-info/
 .pytest_cache/
 leaderboard/agents/*/*/run.json
-results/h2.json
