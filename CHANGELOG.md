@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.1.0
+
+Archived as DOI [10.5281/zenodo.25198723](https://doi.org/10.5281/zenodo.25198723) (released 2026-12-14, commit `8fd538f`).
+
 * **Schema-constrained decoding for agents** (`--llm-format schema`): the endpoint is asked to constrain decoding to the action schema, so every reply is a valid action by construction and a score measures decisions rather than formatting. Entries record which mode they used and are marked `:schema`; the two modes are different measurements and are never presented as the same one.
 * **Three more models on the agent leaderboard**, all run locally on two CPU cores with no API access, on the supervisory scenarios of every pack (450 decisions each). Mean exposed share: `hybrid-from-start` 0.19, Qwen2.5-1.5B 0.22, `follow-policy` 0.30, `react-on-warning` 0.47, SmolLM2-1.7B 0.68, do-nothing 0.70, Qwen2.5-0.5B 0.71. A cross-model table on the supervisory scenarios is the comparable view.
 * Finding, and the check behind it: the 0.5B model emitted 156 invalid actions of 450, which could have meant its score measured formatting rather than judgement. Rerunning it with schema-constrained decoding removed every invalid action and left the score unchanged at 0.71 — forced to choose, it chose plain X25519 in 429 of 450 decisions. Both runs are listed. SmolLM2-1.7B, with perfect schema compliance, scores barely better than doing nothing because it chooses X25519 in 391 of 450 decisions: compliance and judgement are separate abilities.
