@@ -168,4 +168,88 @@ def analytic_fine(case, policy, **_ignored):
     return ("at-risk" if share > 0 else "clear"), {"predicted_exposed_share": share}
 
 
-RULES = {"mosca": mosca, "inventory": inventory, "analytic": analytic, "analytic-fine": analytic_fine}
+def analytic_exact(case, policy, **_ignored):
+    """`analytic_fine`, carrying disjoint cohorts instead of pooling them (PAL-07).
+
+    `analytic_fine` summarises a creation year by the earliest readable year among its copies and the number
+    of records that copy covers, then takes the largest covering count. That is right while at most one
+    sub-population is readable inside the sensitive period. It is wrong when both are: if the classical and
+    the post-quantum component break in the same year, the records still on the old wrap and the records
+    already re-wrapped are *both* readable, and their union is the whole creation year while the larger of
+    the two is not. One condition in the 1,920-condition sweep is of that shape, and it is the only one.
+
+    The fix is to stop pooling. A creation year is carried as disjoint cohorts, each a count of records that
+    have shared the same wrap throughout, with the earliest year any copy of that cohort becomes readable. A
+    re-wrap splits a cohort; a copy event updates every cohort's earliest readable year. The number of
+    cohorts is bounded by the number of re-wrap events, so this is still arithmetic over
+    (creation years x copies x cohorts) and not a simulation.
+    """
+    y = case.sensitivity_years
+    cohorts = {}                    # creation year -> list of [count, wrap, earliest readable year or None]
+
+    def touch(cy, taken):
+        for co in cohorts[cy]:
+            t = _break_year(case, co[1])
+            if t is None:
+                continue
+            r = max(taken, t)
+            co[2] = r if co[2] is None else min(co[2], r)
+
+    undelivered = 0
+    for yr in range(case.horizon):
+        if yr in case.create_years:
+            want = policy.new_wrap(case, yr)
+            rpy = case.records_per_year
+            # Partial deployment. A transfer that needs post-quantum key establishment only gets it from a
+            # peer that can do it; the rest are downgraded on the wire or refused outright. The archive's
+            # stored copy keeps the strong wrap either way. Without this the baseline is blind to the one
+            # thing the deployment families vary, and the comparison is not a fair one.
+            n_ok = rpy if (case.peer_support is None or want == "x25519") else \
+                int(round(case.peer_support[min(yr, len(case.peer_support) - 1)] * rpy))
+            n_bad = rpy - n_ok
+            if n_bad and case.on_incompatible == "refuse":
+                undelivered += n_bad                     # never accepted: not exposed, not available
+                n_bad = 0
+                rpy = n_ok
+            # Each cohort carries whether its transfer was negotiated down, as a tag rather than a position:
+            # when one of the two is empty, position says nothing.
+            fresh = [(n_ok, False), (n_bad, True)]
+            cohorts[yr] = [[cnt, want, None] for cnt, _dg in fresh if cnt]
+            tags = [dg for cnt, dg in fresh if cnt]
+            if case.transit:
+                downgraded_all = yr in case.downgrade_years
+                for co, dg in zip(cohorts[yr], tags):
+                    sent = "x25519" if (downgraded_all or dg) else co[1]
+                    t = _break_year(case, sent)
+                    if t is not None:
+                        r = max(yr, t)
+                        co[2] = r if co[2] is None else min(co[2], r)
+        target = policy.rewrap_to(case, yr) if policy.rewrap_to else None
+        if target:
+            budget = case.capacity_per_year
+            for cy in sorted(cohorts):
+                if budget <= 0:
+                    break
+                moved = []
+                for co in cohorts[cy]:
+                    if budget <= 0 or co[1] == target or not case.learned(co[1], yr):
+                        continue
+                    take = min(budget, co[0])
+                    co[0] -= take
+                    budget -= take
+                    moved.append([take, target, co[2]])
+                cohorts[cy] = [co for co in cohorts[cy] if co[0] > 0] + moved
+        if yr in case.backup_years:
+            for cy in cohorts:
+                touch(cy, yr)
+    exposed = sum(co[0] for cy in case.create_years for co in cohorts.get(cy, [])
+                  if co[2] is not None and co[2] < cy + y)
+    n = len(case.create_years) * case.records_per_year
+    share = exposed / n if n else 0.0
+    return ("at-risk" if share > 0 else "clear"), {
+        "predicted_exposed_share": share,
+        "predicted_delivered_share": (n - undelivered) / n if n else 1.0}
+
+
+RULES = {"mosca": mosca, "inventory": inventory, "analytic": analytic,
+         "analytic-fine": analytic_fine, "analytic-exact": analytic_exact}

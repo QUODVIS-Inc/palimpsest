@@ -129,3 +129,57 @@ def test_oracle_agrees_with_the_simulator(scheme, oracle_name, zx, zm, capture):
     got = run_one(sc, scheme)["metrics"]["exposed_share"]
     want = exposure(c, POLICIES[oracle_name])["exposed_share"]
     assert got == pytest.approx(want, abs=1e-12), f"{scheme}: simulator {got}, oracle {want}"
+
+
+# ------------------------------------------------------------------ PAL-07: renewal order, and the exact rule
+def test_renewal_takes_the_oldest_records_first():
+    """Until PAL-07 the oracle sorted record ids as strings, so "10-0000" was renewed before "2-0000" and the
+    archive renewed its eleventh year before its third. Nothing in the model intends that."""
+    c = Case(create_years=(2, 10), records_per_year=1, sensitivity_years=30, horizon=20,
+             breaks={"x25519": 12, "ml-kem-768": None}, advisory_lead=0, capacity_per_year=1,
+             transit=False, backup_years=(12,))
+    _created, copies, _u = ledger(c, POLICIES["react-on-warning"])
+    at_backup = {rid: wrap for (y, ch, rid, wrap) in copies if ch == "backup"}
+    assert at_backup["2-0000"] == "x-wing-combiner"      # the older record is renewed first
+    assert at_backup["10-0000"] == "x25519"
+
+
+@pytest.mark.parametrize("rule", ["analytic-exact"])
+def test_the_exact_rule_matches_the_oracle_everywhere_tested(rule):
+    """PAL-07 asked whether a more precise closed form removes the last disagreement. It does."""
+    import random
+
+    from palimpsest.rules import RULES
+    pols = [POLICIES[n] for n in POLICIES] + [policy_migrate(m) for m in (0, 2, 5, 9, 13)]
+    rng = random.Random(99)
+    bad = 0
+    for _ in range(1200):
+        c = Case(create_years=tuple(range(rng.choice([5, 10, 15, 20]))),
+                 records_per_year=rng.choice([1, 7, 10]),
+                 sensitivity_years=rng.choice([1, 5, 10, 25]),
+                 breaks={"x25519": rng.choice([None] + list(range(30))),
+                         "ml-kem-768": rng.choice([None, None] + list(range(30)))},
+                 advisory_lead=rng.choice([-3, 0, 2, 5]),
+                 capacity_per_year=rng.choice([1, 2, 4, 13, 25, 1000]),
+                 transit=rng.random() < 0.6,
+                 backup_years=tuple(sorted(rng.sample(range(30), rng.choice([0, 1, 2, 5])))),
+                 downgrade_years=tuple(sorted(rng.sample(range(20), rng.choice([0, 1, 3])))),
+                 horizon=40)
+        p = rng.choice(pols)
+        t = exposure(c, p)["exposed_share"]
+        if abs(RULES[rule](c, policy=p)[1]["predicted_exposed_share"] - t) > 1e-12:
+            bad += 1
+    assert bad == 0, f"{rule} disagreed with the oracle in {bad} of 1200 random conditions"
+
+
+def test_the_pooled_rule_still_fails_where_both_components_break_together():
+    """The condition that motivated `analytic_exact`: both wraps readable at once, so the records still on
+    the old wrap and the records already renewed are both exposed and their union is the whole year."""
+    from palimpsest.rules import RULES
+    c = Case(create_years=tuple(range(15)), records_per_year=10, sensitivity_years=5,
+             breaks={"x25519": 10, "ml-kem-768": 10}, advisory_lead=3, capacity_per_year=25,
+             transit=False, backup_years=(3, 11), horizon=60)
+    p = policy_migrate(9)
+    truth = exposure(c, p)["exposed_share"]
+    assert RULES["analytic-exact"](c, policy=p)[1]["predicted_exposed_share"] == pytest.approx(truth)
+    assert RULES["analytic-fine"](c, policy=p)[1]["predicted_exposed_share"] != pytest.approx(truth)

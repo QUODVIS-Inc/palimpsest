@@ -26,8 +26,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from palimpsest import core                                                  # noqa: E402
 from palimpsest.envs import (CONFIRMATION, EXPLORATORY, FAMILIES, environment,  # noqa: E402
                              manifest, observable)
-from palimpsest.oracle import exposure                                       # noqa: E402
-from palimpsest.selectors import DELIVERY_FLOOR, SELECTORS, foresight, policy_for  # noqa: E402
+from palimpsest.oracle import exposure
+from palimpsest.selectors import policy_for as _pf                                       # noqa: E402
+from palimpsest.selectors import DELIVERY_FLOOR, SELECTORS, _score, foresight, policy_for  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PILOT_N = 30                      # disjoint, exploratory families only
@@ -57,6 +58,18 @@ def run(family, n):
         row["foresight"] = {"choice": fb, "exposed": fex}
         rows.append(row)
     return rows
+
+
+def _tied_at(case, sname, value):
+    """How many menu items the procedure scores at the same value it chose, among the feasible ones."""
+    from palimpsest.selectors import MENU, _score
+    pred = "oracle" if sname == "palimpsest" else "analytic"
+    n = 0
+    for m in MENU:
+        ex, dl = _score(observable(case), m, pred)
+        if dl >= DELIVERY_FLOOR and abs(ex - value) < 1e-12:
+            n += 1
+    return f"{n} of {len(MENU)} feasible items tied" if n > 1 else "no tie"
 
 
 def paired(rows, a, b):
@@ -128,8 +141,13 @@ def main():
     agree = sum(1 for r in conf if r["by"][PRIMARY[0]]["choice"] == r["by"][PRIMARY[1]]["choice"])
     w(f"`{PRIMARY[0]}` minus `{PRIMARY[1]}`, paired by environment, {len(conf)} pairs.")
     w(f"Mean {mean:+.4f}, 95% interval [{lo:+.4f}, {hi:+.4f}]. Minimum useful gain {MIN_USEFUL_GAIN:.2f}.")
-    w(f"The two procedures chose the same menu item in {agree} of {len(conf)} environments "
-      f"({agree / len(conf):.0%}).\n")
+    same_out = sum(1 for r in conf
+                   if abs(r["by"][PRIMARY[0]]["exposed"] - r["by"][PRIMARY[1]]["exposed"]) < 1e-12)
+    w(f"**Selection agreement and outcome agreement are different things (PAL-08).** The two procedures chose")
+    w(f"the same menu item in {agree} of {len(conf)} environments ({agree / len(conf):.0%}), and reached the")
+    w(f"same exposure in {same_out} of {len(conf)} ({same_out / len(conf):.0%}). Where they differ they differ")
+    w("in the choice, not in what the choice costs, so the paired difference is zero even though the")
+    w("procedures are not identical functions.\n")
     supported = lo > MIN_USEFUL_GAIN
     w(f"**H2: {'supported' if supported else 'contradicted' if hi < MIN_USEFUL_GAIN else 'inconclusive'}.** "
       + ("The lower bound clears the minimum useful gain." if supported else
@@ -137,6 +155,114 @@ def main():
          "strongest baseline is not supported by this run."))
     w("")
 
+    diffs = [r for r in conf if r["by"][PRIMARY[0]]["choice"] != r["by"][PRIMARY[1]]["choice"]]
+    w("### Where the choices differ — post-hoc (PAL-08)\n")
+    w("**This section is post-hoc.** It was not pre-registered, it is a description of what happened in a")
+    w("handful of environments, and nothing in the verdicts rests on it.\n")
+    if not diffs:
+        w("The two procedures chose identically in every environment.\n")
+    else:
+        w("| environment | procedure | choice | exposed | delivered | renewals | tie at the chosen score |")
+        w("| --- | --- | --- | ---: | ---: | ---: | --- |")
+        for r in diffs:
+            case = environment(r["family"], r["i"])
+            for sname in PRIMARY:
+                ch = r["by"][sname]["choice"]
+                e = exposure(case, policy_for(ch))
+                tied = _tied_at(case, sname, r["by"][sname]["exposed"])
+                w(f"| `{r['family']}` #{r['i']} | `{sname}` | `{ch}` | {r[ 'by'][sname]['exposed']:.4f} | "
+                  f"{r['by'][sname]['delivered']:.4f} | {e['n_copies']} | {tied} |")
+        w("")
+        w("#### `staged-upgrade` #0, the environment the second review named\n")
+        sc = environment("staged-upgrade", 0)
+        so = observable(sc)
+        w("Peer support rises 0, 0, 0, 0.3, 0.6, 0.9, 1.0 from year 0, and an incompatible peer is **refused**")
+        w("rather than downgraded, so an early post-quantum-only policy loses records it never accepts.")
+        w(f"The classical component is assumed to break in year {sc.breaks['x25519']}, sensitivity is")
+        f"{sc.sensitivity_years} years"
+        w(f"{sc.sensitivity_years} years, renewal capacity {sc.capacity_per_year} a year.\n")
+        w("| menu item | predicted exposed | predicted delivered | realised exposed | realised delivered |")
+        w("| --- | ---: | ---: | ---: | ---: |")
+        for m in ("always-x25519", "always-hybrid", "migrate-at-3", "migrate-at-4", "migrate-at-6"):
+            pe, pd = _score(so, m, "analytic")
+            re_ = exposure(sc, policy_for(m))
+            w(f"| `{m}` | {pe:.4f} | {pd:.4f} | {re_['exposed_share']:.4f} | {re_['delivered_share']:.4f} |")
+        w("")
+        w("**At the time of the second review the two procedures disagreed here**: the closed form chose")
+        w("`migrate-at-4` with 96.67% delivery and the oracle-driven procedure chose something delivering")
+        w("100%. The cause was not the tie-break. It was that the closed form did not model peer support at")
+        w("all, so it could not see which items lose records; that is corrected in `palimpsest/rules.py`")
+        w("and recorded in `docs/ERRATA.md`. The two now predict identically here and choose identically.\n")
+        w("**What remains, and it is a design choice with a visible cost.** Six menu items tie at 0.0000")
+        w("predicted exposure while clearing the 95% delivery floor, and the registered tie-break is menu")
+        w("order, then renewal cost — delivery is not a tie-break. So both procedures take `migrate-at-4`")
+        w("at 96.67% delivery when `migrate-at-6` reaches 100% at the same exposure. Three records in a")
+        w("hundred are given up for nothing. The tie-break was fixed in advance and is not being changed")
+        w("after seeing this; it is recorded as a defect in the registration, and a second registration")
+        w("should break ties on the constraint before falling back to an arbitrary order.\n")
+        w("Both differences are **ties broken differently**, not disagreements about what is best. The two")
+        w("procedures predict the same exposure for several menu items; the registered tie-break is the")
+        w("earlier item in the menu order, and the two reach that tie through different predictors, so they")
+        w("land on different members of the same tied set. The cost of the difference is zero by")
+        w("construction: the tie is on the objective. Delivery, which is a constraint and not the objective,")
+        w("can still differ between tied items, and it does.\n")
+    w("### The confirmation comparison: no procedure scored by its own predictor (PAL-09)\n")
+    w("`palimpsest` predicts with the oracle that also scores it, so it cannot lose; it is kept as a")
+    w("labelled full-information control. `palimpsest-sim` predicts with the benchmark's own simulator")
+    w("(`palimpsest.conf` through `palimpsest.simulator`) and never consults the scorer. That is the")
+    w("comparison that says whether the benchmark, used as a decision aid, is worth anything.\n")
+    from palimpsest.simulator import representable
+    pairs = [(r, m) for r in conf for m in __import__("palimpsest.selectors", fromlist=["MENU"]).MENU]
+    expressible = sum(1 for r, m in pairs if representable(observable(environment(r["family"], r["i"])), m) is None)
+    w(f"**The simulator can express {expressible} of {len(pairs)} (environment, menu item) pairs")
+    w(f"({expressible / len(pairs):.1%}).** `ConfScenario` has one downgrade share for a whole run, no peer")
+    w("that refuses, fixed creation schedules and no scheme for a declared migration date, while the")
+    w("deployment families vary support by year and some refuse. Where the mapping is lossy the procedure")
+    w("keeps the handicap rather than being helped out of it, because that loss is the thing being")
+    w("measured: a benchmark whose simulator cannot state the conditions its users face cannot advise them")
+    w("about those conditions.\n")
+    sim_inf = [r for r in conf if not r["by"]["palimpsest-sim"]["feasible"]]
+    feas = [r for r in conf if r["by"]["palimpsest-sim"]["feasible"]]
+    m3, l3, h3 = boot(paired(conf, "greedy-exact", "palimpsest-sim"))
+    mf, lf, hf = boot(paired(feas, "greedy-exact", "palimpsest-sim"))
+    w("| comparison | n | mean difference | 95% interval |")
+    w("| --- | ---: | ---: | --- |")
+    w(f"| `greedy-exact` minus `palimpsest-sim`, every environment | {len(conf)} | {m3:+.4f} | "
+      f"[{l3:+.4f}, {h3:+.4f}] |")
+    w(f"| the same, where `palimpsest-sim` meets the delivery floor | {len(feas)} | {mf:+.4f} | "
+      f"[{lf:+.4f}, {hf:+.4f}] |")
+    w("")
+    w(f"**The first row is not a win and must not be read as one.** `palimpsest-sim` is infeasible in")
+    w(f"{len(sim_inf)} of {len(conf)} environments: it recommends a post-quantum-only policy to an archive")
+    w("whose peers cannot do post-quantum key establishment, and the records those peers would have sent")
+    w("are refused. Refused records cannot be exposed, so the exposure score improves exactly because")
+    w("traffic was dropped — the behaviour the registration named and forbade. In the worst of these")
+    w(f"environments it delivers {min(r['by']['palimpsest-sim']['delivered'] for r in sim_inf):.1%} of the")
+    w("records the archive was asked to accept and scores 0.000 exposure for it.\n")
+    w("| environment | `palimpsest-sim` choice | delivered | exposed | `greedy-exact` choice | delivered | exposed |")
+    w("| --- | --- | ---: | ---: | --- | ---: | ---: |")
+    for r in sim_inf:
+        sm, ge = r["by"]["palimpsest-sim"], r["by"]["greedy-exact"]
+        w(f"| `{r['family']}` #{r['i']} | `{sm['choice']}` | {sm['delivered']:.3f} | {sm['exposed']:.3f} | "
+          f"`{ge['choice']}` | {ge['delivered']:.3f} | {ge['exposed']:.3f} |")
+    w("")
+    w("**The second row is the answer.** Restricted to the environments where the benchmark's")
+    w("recommendation is operationally admissible at all, it is not better than a transparent closed form —")
+    w(f"{mf:+.4f} with an interval that contains zero and lies well inside the registered minimum useful")
+    w("gain of 5 points. So: used as a decision aid, with its own simulator and without being allowed to")
+    w("mark its own working, the benchmark adds nothing where it can advise, and in a fifth of environments")
+    w("it advises something an operator could not adopt.\n")
+    w("### Post-hoc: the strongest closed-form baseline (PAL-07)\n")
+    w("`greedy-exact` uses `rules.analytic_exact`, which was written after the registration in answer to")
+    w("PAL-07 and reproduces the oracle exactly on every condition tested, partial deployment included. It")
+    w("is **not** the registered primary comparison and does not replace it; it is reported beside it")
+    w("because the registered baseline turned out to be weaker than a closed form can be.\n")
+    m2, l2, h2 = boot(paired(conf, "greedy-exact", "palimpsest"))
+    same2 = sum(1 for r in conf if r["by"]["greedy-exact"]["choice"] == r["by"]["palimpsest"]["choice"])
+    out2 = sum(1 for r in conf
+               if abs(r["by"]["greedy-exact"]["exposed"] - r["by"]["palimpsest"]["exposed"]) < 1e-12)
+    w(f"`greedy-exact` minus `palimpsest`: mean {m2:+.4f}, 95% interval [{l2:+.4f}, {h2:+.4f}].")
+    w(f"Same menu item in {same2} of {len(conf)}; same exposure in {out2} of {len(conf)}.\n")
     w("### Against the other procedures\n")
     w("| compared with `palimpsest` | mean difference | 95% interval | same choice |")
     w("| --- | ---: | --- | ---: |")

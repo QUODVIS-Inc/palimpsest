@@ -57,9 +57,9 @@ ranking that depends on one is reporting the author's exchange rate, not the mod
 ## Provenance
 
 * Regenerate with `python scripts/pal06.py`
-* Producing commit `d267064` (working tree had uncommitted changes)
+* Producing commit `6247bb8` (working tree had uncommitted changes)
 * Engine version 1, stream version 1
-* Input digest `8dc01cbaddb5d10108150088053d895f5d0a877bcf9ce464b52eca38102f9564` over palimpsest.oracle and the constants below
+* Input digest `18ec3de1070b37c7d143401448be4e95ac1580b137b623ea20b20e29e187a1fa` over palimpsest.oracle and the constants below
   * `small_worlds` = `900`
   * `violations` = `0`
 

@@ -6,7 +6,7 @@ tie-break order are fixed in `docs/PREREGISTRATION.md`.
 """
 from .envs import rebuild
 from .oracle import POLICIES, exposure, policy_migrate
-from .rules import analytic_fine
+from .rules import analytic_exact, analytic_fine
 
 MENU = (["always-x25519", "always-ml-kem", "always-hybrid", "react-on-warning"] +
         [f"migrate-at-{k}" for k in range(10)])
@@ -26,6 +26,9 @@ def _score(obs, name, predictor):
     if predictor == "oracle":
         e = exposure(case, pol)
         return e["exposed_share"], e["delivered_share"]
+    if predictor == "analytic-exact":
+        info = analytic_exact(case, policy=pol)[1]
+        return info["predicted_exposed_share"], info["predicted_delivered_share"]
     share = analytic_fine(case, policy=pol)[1]["predicted_exposed_share"]
     # the closed form does not model refusal, so delivery is taken from the deployment summary directly
     delivered = 1.0
@@ -79,13 +82,42 @@ def sensitivity_first(obs):
 
 
 def greedy_analytic(obs):
-    """The strongest baseline: pick by the transparent closed form, subject to the delivery floor."""
+    """The baseline named in the pre-registration: pick by `rules.analytic_fine`, subject to the floor."""
     return _best(obs, "analytic")
 
 
-def palimpsest(obs):
-    """Pick by the benchmark's own evaluation, subject to the same floor."""
+def greedy_exact(obs):
+    """POST-HOC, added after the registration in answer to PAL-07. `rules.analytic_exact` carries disjoint
+    cohorts and models partial deployment, so it reproduces the oracle exactly everywhere tested. It is the
+    strongest closed-form baseline, and it is reported separately from the registered primary comparison
+    rather than substituted into it."""
+    return _best(obs, "analytic-exact")
+
+
+def palimpsest_fullinfo(obs):
+    """CONTROL, not a candidate in the confirmation experiment (PAL-09).
+
+    This procedure predicts with `palimpsest.oracle`, which is also what scores it. It cannot lose: it is
+    marked by its own working. It is kept, unchanged, because the registered primary comparison names it and
+    because a full-information control is worth having — it shows what any procedure could achieve if its
+    model of the world were exactly right."""
     return _best(obs, "oracle")
+
+
+def palimpsest_sim(obs):
+    """The benchmark proper, as a selection procedure: predicts with `palimpsest.conf` through
+    `palimpsest.simulator`, and never consults the scoring oracle. This is the procedure the confirmation
+    experiment compares, and where the simulator cannot express an environment it carries that handicap
+    rather than being quietly helped out of it."""
+    from .simulator import predict
+    feasible, every = [], []
+    for name in MENU:
+        ex, dl, _lossy = predict(obs, name)
+        every.append((name, ex, dl))
+        if dl >= DELIVERY_FLOOR:
+            feasible.append((name, ex, dl))
+    pool = feasible or every
+    return min(pool, key=lambda t: (round(t[1], 12), MENU.index(t[0])))[0]
 
 
 SELECTORS = {
@@ -97,7 +129,9 @@ SELECTORS = {
     "inventory": inventory,
     "sensitivity-first": sensitivity_first,
     "greedy-analytic": greedy_analytic,
-    "palimpsest": palimpsest,
+    "greedy-exact": greedy_exact,
+    "palimpsest": palimpsest_fullinfo,
+    "palimpsest-sim": palimpsest_sim,
 }
 
 

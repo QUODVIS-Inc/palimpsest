@@ -1,5 +1,40 @@
 # Changelog
 
+## Unreleased — PR 5: measurement corrections and methodological audit
+
+Answers PAL-07 to PAL-11 of the second review and Directive 3.0's Phase A.
+
+* **PAL-07.** Confusion matrices over all 1,920 conditions, matching the review's independent recount
+  exactly. Sensitivity, specificity, precision, balanced accuracy, FNR, FPR for the binary question; MAE,
+  RMSE and maximum absolute error for the continuous one, reported separately because they are different
+  failures. `rules.analytic_exact` carries disjoint cohorts and models partial deployment: 0 errors on
+  1,920 sweep conditions, 4,000 random conditions and 3,360 deployment pairs. The one disagreement of the
+  previous rule is traced record by record: creation year 7 splits 5/5 at a backup, both wraps break in the
+  same year, and pooling by the larger sub-population undercounts the union by exactly five records.
+* **PAL-07, Mosca fidelity.** `mosca` implements the inequality as published, and the inequality is a
+  planning trigger, not an estimator of residual exposure. Its 516 misses are outside its declared scope.
+  Recorded so that this rule's coverage is not read as a refutation of Mosca's theory; `inventory` is this
+  author's strengthening and is not attributable to Mosca.
+* **PAL-07, a defect in the scorer.** The oracle renewed records in lexicographic id order, so `"10-0000"`
+  came before `"2-0000"`. Fixed. `react-on-warning` 0.2766 → 0.2816; selection agreement 38/40 → 39/40; no
+  H1 figure and no dominance result changed.
+* **PAL-08.** Selection agreement and outcome agreement reported separately (39/40 and 40/40). The
+  environment the review named is analysed in `H2.md`: the disagreement was caused by the closed form not
+  modelling peer support, now fixed. What remains is a registered tie-break that does not break ties on the
+  constraint, which gives up three records in a hundred for nothing; recorded rather than changed.
+* **PAL-09.** Six roles separated. `palimpsest-sim` predicts with the benchmark's own simulator and never
+  calls the scorer; the oracle-predicting procedure is kept as a labelled full-information control. The
+  simulator can express 6.7% of the (environment, menu item) pairs, and where its advice is admissible it
+  is not better than a closed form.
+* **PAL-10.** `docs/PREREGISTRATION_AUDIT.md`, with the fields Directive 3.0 lists. The manifest hash was
+  never fixed in advance because the generator did not exist at the registration commit.
+* **PAL-11.** `docs/THEOREM.md`: definitions, A1-A4, lemma, proof, corollaries, scope, and counterexamples
+  for dropping A2, A3 and A4, pinned in tests. Enumeration and proof kept apart.
+* **Structural probes.** `palimpsest/audit.py`, `docs/AUDIT_METHOD.md`, `AUDIT.md`: five probes with
+  positive and negative controls. Three flag this benchmark.
+* 415 tests.
+
+
 ## Unreleased — PR 2 and PR 3: the registered tests, and what they found
 
 `docs/FINDINGS.md` carries the verdicts, the decision log and the unresolved questions.
