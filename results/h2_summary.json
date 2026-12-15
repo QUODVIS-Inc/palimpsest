@@ -1,0 +1,3827 @@
+{
+ "manifest": "18e1de6c647325ddbb75c7a0fe15416d12cc5f1def9e3f34ac53109545e2ddf7",
+ "confirmation": [
+  {
+   "family": "staged-upgrade",
+   "i": 0,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.13333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.72,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.72,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.9933333333333333,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0,
+     "delivered": 0.92,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.9933333333333333,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 0.9666666666666667,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "react-on-warning",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 1,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.5333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 2,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.9066666666666666,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.3333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.3333333333333333
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 3,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.13333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.13333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 4,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.36666666666666664,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.36666666666666664,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.8,
+     "delivered": 0.98,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333,
+     "delivered": 0.7,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.26666666666666666,
+     "delivered": 0.6333333333333333,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.36666666666666664,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "react-on-warning",
+     "exposed": 0.8,
+     "delivered": 0.98,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "react-on-warning",
+     "exposed": 0.8,
+     "delivered": 0.98,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "react-on-warning",
+    "exposed": 0.8
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 5,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.92,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.92,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 6,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 7,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.9333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.9333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.5066666666666667,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.5066666666666667,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.5,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.5
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 8,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.8666666666666667,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.36666666666666664,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.36666666666666664,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.37333333333333335,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.38666666666666666,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.37333333333333335,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.38666666666666666,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.36666666666666664,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.36666666666666664,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.36666666666666664
+   }
+  },
+  {
+   "family": "staged-upgrade",
+   "i": 9,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.4666666666666667,
+     "delivered": 0.9933333333333333,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333,
+     "delivered": 0.92,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.5866666666666667,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "migrate-at-6",
+     "exposed": 0.4,
+     "delivered": 0.9666666666666667,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "migrate-at-6",
+     "exposed": 0.4,
+     "delivered": 0.9666666666666667,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "migrate-at-6",
+    "exposed": 0.4
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 0,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.52
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 1,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.41333333333333333,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.41333333333333333,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.7466666666666667,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.41333333333333333,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.7466666666666667,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 2,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.68,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.68,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 3,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.68,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 0.6133333333333333,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.68,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 4,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.6,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.5333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 5,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.52,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.52
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 6,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.3466666666666667,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 7,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 8,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.41333333333333333,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.2
+   }
+  },
+  {
+   "family": "late-upgrade",
+   "i": 9,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.68,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.3466666666666667,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.68,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 0,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.2,
+     "delivered": 0.25,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.15,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.2,
+     "delivered": 0.25,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.95
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 1,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.12,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.12,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.47,
+     "delivered": 0.74,
+     "feasible": false
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.37,
+     "delivered": 0.7,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.12,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.12,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 1.0
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 2,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.7,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.6,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.7,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.55
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 3,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.2,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 4,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.9,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.8,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.82,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.82,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.76
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 5,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.8,
+     "delivered": 0.88,
+     "feasible": false
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.25,
+     "delivered": 0.55,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.15,
+     "delivered": 0.49,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.95,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.95
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 6,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.85,
+     "delivered": 0.91,
+     "feasible": false
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.25,
+     "delivered": 0.55,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 1.0
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 7,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.2,
+     "delivered": 0.79,
+     "feasible": false
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.55,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.4,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.55,
+     "feasible": false
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.55,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.55
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 8,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.78,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.76,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.66,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-ml-kem",
+    "exposed": 0.66
+   }
+  },
+  {
+   "family": "correlated-load",
+   "i": 9,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.65,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.65
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 0,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.8,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.8,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.8666666666666667,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0,
+     "delivered": 0.84,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 1,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.4666666666666667,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 2,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.3333333333333333,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 3,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 4,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.4666666666666667,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 5,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 6,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 7,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.3333333333333333,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 8,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  },
+  {
+   "family": "no-break",
+   "i": 9,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0,
+     "delivered": 0.0,
+     "feasible": false
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0,
+     "delivered": 0.3333333333333333,
+     "feasible": false
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0,
+     "delivered": 0.2,
+     "feasible": false
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0,
+     "delivered": 1.0,
+     "feasible": true
+    }
+   },
+   "foresight": {
+    "choice": "always-x25519",
+    "exposed": 0.0
+   }
+  }
+ ],
+ "pilot": [
+  {
+   "family": "steady",
+   "i": 0,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.13333333333333333
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 1,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.2
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 2,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.9333333333333333
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 3,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.26666666666666666
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.21333333333333335
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.21333333333333335
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.24
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.21333333333333335
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.21333333333333335
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.21333333333333335
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.21333333333333335
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.21333333333333335
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 4,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.8
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.8933333333333333
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.8666666666666667
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.8
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.8
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 5,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 6,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 7,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 8,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.26666666666666666
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.26666666666666666
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.26666666666666666
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 9,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 10,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 11,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.3333333333333333
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.26666666666666666
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 12,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 13,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "steady",
+   "i": 14,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.2
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 0,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 1,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 2,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.2
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.2
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.30666666666666664
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.4666666666666667
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.2
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.2
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.2
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.2
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 3,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.5333333333333333
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.06666666666666667
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 4,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 5,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.4666666666666667
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8933333333333333
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.4666666666666667
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.4666666666666667
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.4666666666666667
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.4666666666666667
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.4666666666666667
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.4666666666666667
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.4666666666666667
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 6,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.26666666666666666
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 7,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.6
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.0
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.6
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.6
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 8,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.8
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.8266666666666667
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.8666666666666667
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.8533333333333334
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.8
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.8
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 9,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.8666666666666667
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.3333333333333333
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.3333333333333333
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.3333333333333333
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.6666666666666666
+    },
+    "inventory": {
+     "choice": "migrate-at-3",
+     "exposed": 0.3333333333333333
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.3333333333333333
+    },
+    "greedy-analytic": {
+     "choice": "always-ml-kem",
+     "exposed": 0.3333333333333333
+    },
+    "palimpsest": {
+     "choice": "always-ml-kem",
+     "exposed": 0.3333333333333333
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 10,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.13333333333333333
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.0
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 11,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.2
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.3333333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 1.0
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 12,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.4533333333333333
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.4
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.4
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.4
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.4
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.4
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.4
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 13,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.8
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.32
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.32
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.72
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.4533333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-4",
+     "exposed": 0.38666666666666666
+    },
+    "sensitivity-first": {
+     "choice": "migrate-at-5",
+     "exposed": 0.4533333333333333
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.8
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.8
+    }
+   }
+  },
+  {
+   "family": "early-break",
+   "i": 14,
+   "by": {
+    "fixed-classical": {
+     "choice": "always-x25519",
+     "exposed": 0.8666666666666667
+    },
+    "fixed-mlkem": {
+     "choice": "always-ml-kem",
+     "exposed": 0.0
+    },
+    "fixed-hybrid": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "react-on-warning": {
+     "choice": "react-on-warning",
+     "exposed": 0.19333333333333333
+    },
+    "deadline": {
+     "choice": "migrate-at-5",
+     "exposed": 0.19333333333333333
+    },
+    "inventory": {
+     "choice": "migrate-at-0",
+     "exposed": 0.0
+    },
+    "sensitivity-first": {
+     "choice": "always-hybrid",
+     "exposed": 0.0
+    },
+    "greedy-analytic": {
+     "choice": "always-x25519",
+     "exposed": 0.8666666666666667
+    },
+    "palimpsest": {
+     "choice": "always-x25519",
+     "exposed": 0.8666666666666667
+    }
+   }
+  }
+ ]
+}

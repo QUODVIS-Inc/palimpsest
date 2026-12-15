@@ -8,6 +8,12 @@ registering the question in advance was to make that possible.
 This document reports research findings about the benchmark. It does not propose a release, a preprint or a
 submission.
 
+**Raw results.** `results/h2_summary.json` carries, for every pilot and confirmation environment, the family,
+the index, each procedure's chosen menu item and its exposure, delivery and feasibility, plus the
+perfect-foresight choice and the split manifest hash. The full run files are large and regenerable
+(`bash scripts/reproduce.sh`), so they are not committed; the summary is everything the tables and figures in
+this document are computed from.
+
 ## Verdicts
 
 | | question | verdict | where |
