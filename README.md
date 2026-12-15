@@ -13,7 +13,7 @@ tags:
 - tls
 ---
 
-# Palimpsest — v1.0.0 (research preview)
+# Palimpsest — research preview
 
 **A stress test for the post-quantum transition.** The cryptography protecting today's records and connections
 may break while they still matter. Palimpsest runs archive schemes, agents (AI models or programs) that operate
@@ -30,6 +30,14 @@ Source, issues and submissions: GitHub `https://github.com/QUODVIS-Inc/palimpses
 > **Research preview.** Not for procurement, compliance or clinical decisions. Breaks are simulated (the year is
 > a test condition, not a forecast), the networks are modelled, the adversary and the domain numbers are the
 > maintainer's, and nothing here has been reviewed by a cryptographer or certified against a standard.
+
+> **What this benchmark has been shown not to do.** An external review of 1.1.0 prompted three registered
+> tests of its central claims. Two came out against it. A transparent per-record calculation, given the same
+> inputs and no simulator, reproduces the confidentiality track's answer in 1,919 of 1,920 conditions; and
+> always choosing the hybrid is provably dominant on exposure, so the agent leaderboard measures whether a
+> model can state one constant rather than whether it can decide well. Both are set out, with the evidence,
+> in [`docs/FINDINGS.md`](docs/FINDINGS.md). They are left at the front of the README on purpose: a
+> benchmark that only publishes the results that flatter it is not measuring anything.
 
 ## Three tracks, one engine
 

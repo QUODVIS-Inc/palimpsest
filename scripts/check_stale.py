@@ -33,7 +33,41 @@ DOCS = {
                                      "k_attacked": stress_integrity.K_ATTACKED}),
     "IMPLEMENTATIONS.md": (["palimpsest.implcheck", "palimpsest.core"], dict),
     "ESTIMATES.md": (["palimpsest.estimates", "palimpsest.core"], dict),
+    "H1.md": (["palimpsest.oracle", "palimpsest.rules"], lambda: _h1_consts()),
+    "DOMINANCE.md": (["palimpsest.oracle"], lambda: _pal06_consts()),
+    "H2.md": (["palimpsest.envs", "palimpsest.selectors", "palimpsest.oracle", "palimpsest.rules"],
+              lambda: _h2_consts()),
 }
+
+
+def _doc_consts(name, keys):
+    """The constants a generated document recorded, read back from its own Provenance section, so the check
+    does not have to rerun the experiment to know what it was parametrised by."""
+    import re
+    text = (ROOT / name).read_text()
+    out = {}
+    for k in keys:
+        m = re.search(rf"^  \* `{re.escape(k)}` = `(.*)`$", text, re.M)
+        if m is None:
+            return None
+        v = m.group(1)
+        try:
+            out[k] = eval(v, {"__builtins__": {}}, {})          # values this file wrote itself
+        except Exception:                                        # noqa: BLE001
+            out[k] = v
+    return out
+
+
+def _h1_consts():
+    return _doc_consts("H1.md", ["break_year", "migrate_year", "sweep_conditions"]) or {}
+
+
+def _pal06_consts():
+    return _doc_consts("DOMINANCE.md", ["small_worlds", "violations"]) or {}
+
+
+def _h2_consts():
+    return _doc_consts("H2.md", ["delivery_floor", "manifest", "min_useful_gain", "per_family", "pilot_n"]) or {}
 
 
 def main():
