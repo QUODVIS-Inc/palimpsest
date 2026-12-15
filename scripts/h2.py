@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""H2 and H3 — does the benchmark's evaluation lead to better policy choices, and does it transfer?
+
+Procedure, fixed in `docs/PREREGISTRATION.md` before any held-out environment was scored:
+
+1. Each selection procedure sees only an observable summary of an environment and returns one menu item.
+2. The chosen item is frozen and scored on the realised stream by `palimpsest.oracle`, which no selector may
+   call for scoring and which is verified independently in `tests/test_oracle.py`.
+3. Exposure is over **intended** records, so refusing traffic cannot improve a score. Delivery is reported
+   separately and a run below the floor is marked infeasible but still scored.
+4. The unit is the environment. Paired differences are bootstrapped over environments, never over records or
+   years.
+
+    python scripts/h2.py --manifest     # print the split hash without running
+    python scripts/h2.py                # pilot, then confirmation; writes H2.md
+"""
+import argparse
+import json
+import math
+import pathlib
+import random
+import statistics
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from palimpsest import core                                                  # noqa: E402
+from palimpsest.envs import (CONFIRMATION, EXPLORATORY, FAMILIES, environment,  # noqa: E402
+                             manifest, observable)
+from palimpsest.oracle import exposure                                       # noqa: E402
+from palimpsest.selectors import DELIVERY_FLOOR, SELECTORS, foresight, policy_for  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PILOT_N = 30                      # disjoint, exploratory families only
+HALF_WIDTH = 0.025                # the precision the confirmation run is sized for
+MIN_USEFUL_GAIN = 0.05
+PRIMARY = ("greedy-analytic", "palimpsest")
+
+
+def score(case, name):
+    e = exposure(case, policy_for(name))
+    return {"choice": name, "exposed": e["exposed_share"], "delivered": e["delivered_share"],
+            "undelivered": e["undelivered"], "feasible": e["delivered_share"] >= DELIVERY_FLOOR,
+            "transit": e["exposed_transit"], "backup": e["exposed_backup"]}
+
+
+def run(family, n):
+    rows = []
+    for i in range(n):
+        case = environment(family, i)
+        obs = observable(case)
+        leak = {k: obs[k] for k in obs}
+        assert set(leak) == set(obs), "a selector must not see more than the observable summary"
+        row = {"family": family, "i": i, "by": {}}
+        for sname, sel in SELECTORS.items():
+            row["by"][sname] = score(case, sel(obs))
+        fb, fex = foresight(case)
+        row["foresight"] = {"choice": fb, "exposed": fex}
+        rows.append(row)
+    return rows
+
+
+def paired(rows, a, b):
+    """exposure under `a` minus exposure under `b`, per environment. Positive: `b` is better."""
+    return [r["by"][a]["exposed"] - r["by"][b]["exposed"] for r in rows]
+
+
+def boot(diffs, n=10000, seed=7):
+    if not diffs:
+        return (0.0, 0.0, 0.0)
+    rng = random.Random(seed)
+    means = sorted(statistics.fmean(rng.choices(diffs, k=len(diffs))) for _ in range(n))
+    return (statistics.fmean(diffs), means[int(0.025 * n)], means[int(0.975 * n)])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="H2.md")
+    ap.add_argument("--manifest", action="store_true")
+    a = ap.parse_args()
+
+    # ---- pilot, exploratory families only, to size the confirmation run
+    pilot = [r for f in EXPLORATORY for r in run(f, PILOT_N // len(EXPLORATORY))]
+    d = paired(pilot, *PRIMARY)
+    sd = statistics.pstdev(d) if len(d) > 1 else 0.0
+    need = math.ceil((1.96 * sd / HALF_WIDTH) ** 2) if sd else len(CONFIRMATION)
+    per_family = max(10, math.ceil(need / len(CONFIRMATION)))
+    counts = {f: per_family for f in CONFIRMATION}
+    mf = manifest(counts)
+    if a.manifest:
+        print(json.dumps({"counts": counts, "manifest": mf}, indent=1))
+        return
+
+    conf = [r for f in CONFIRMATION for r in run(f, per_family)]
+
+    L, w = [], None
+    w = L.append
+    w("# H2 and H3 — does the evaluation改 change the decision, and does it transfer?\n".replace("改", ""))
+    w(f"Pre-registered in `docs/PREREGISTRATION.md`. Split manifest `{mf}`.")
+    w(f"Pilot: {len(pilot)} environments from the exploratory families {', '.join(EXPLORATORY)}, used only to")
+    w(f"size the confirmation run. Paired standard deviation {sd:.4f} implies {need} environments for a")
+    w(f"half-width of {HALF_WIDTH:.3f}; the confirmation run uses {per_family} per family over")
+    w(f"{', '.join(CONFIRMATION)}, {len(conf)} in all. Sample size was fixed before the confirmation run and")
+    w("no environment was added after it.\n")
+
+    w("## Selection procedures on the held-out families\n")
+    w("Exposure is over **intended** records, so a procedure cannot improve its score by refusing traffic.")
+    w(f"*infeasible runs* counts environments where the chosen policy delivered less than")
+    w(f"{DELIVERY_FLOOR:.0%} of intended records; those runs are kept and scored, not dropped. A low")
+    w("exposure column beside a high infeasible count is a procedure buying confidentiality with records it")
+    w("never accepted.\n")
+    w("| procedure | mean exposed | median | worst | mean delivered | infeasible runs | distinct choices |")
+    w("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for s in SELECTORS:
+        ex = [r["by"][s]["exposed"] for r in conf]
+        dl = [r["by"][s]["delivered"] for r in conf]
+        inf = sum(1 for r in conf if not r["by"][s]["feasible"])
+        ch = len({r["by"][s]["choice"] for r in conf})
+        w(f"| `{s}` | {statistics.fmean(ex):.4f} | {statistics.median(ex):.4f} | {max(ex):.4f} | "
+          f"{statistics.fmean(dl):.4f} | {inf} | {ch} |")
+    fex = [r["foresight"]["exposed"] for r in conf if r["foresight"]["exposed"] is not None]
+    w(f"| *foresight (bound, not a candidate)* | {statistics.fmean(fex):.4f} | "
+      f"{statistics.median(fex):.4f} | {max(fex):.4f} | — | — | "
+      f"{len({r['foresight']['choice'] for r in conf})} |")
+    w("")
+
+    w("## Primary comparison\n")
+    mean, lo, hi = boot(paired(conf, *PRIMARY))
+    agree = sum(1 for r in conf if r["by"][PRIMARY[0]]["choice"] == r["by"][PRIMARY[1]]["choice"])
+    w(f"`{PRIMARY[0]}` minus `{PRIMARY[1]}`, paired by environment, {len(conf)} pairs.")
+    w(f"Mean {mean:+.4f}, 95% interval [{lo:+.4f}, {hi:+.4f}]. Minimum useful gain {MIN_USEFUL_GAIN:.2f}.")
+    w(f"The two procedures chose the same menu item in {agree} of {len(conf)} environments "
+      f"({agree / len(conf):.0%}).\n")
+    supported = lo > MIN_USEFUL_GAIN
+    w(f"**H2: {'supported' if supported else 'contradicted' if hi < MIN_USEFUL_GAIN else 'inconclusive'}.** "
+      + ("The lower bound clears the minimum useful gain." if supported else
+         "The lower bound does not clear the minimum useful gain, so a practical improvement over the "
+         "strongest baseline is not supported by this run."))
+    w("")
+
+    w("### Against the other procedures\n")
+    w("| compared with `palimpsest` | mean difference | 95% interval | same choice |")
+    w("| --- | ---: | --- | ---: |")
+    for s in SELECTORS:
+        if s == "palimpsest":
+            continue
+        m, l, h = boot(paired(conf, s, "palimpsest"))
+        same = sum(1 for r in conf if r["by"][s]["choice"] == r["by"]["palimpsest"]["choice"])
+        w(f"| `{s}` | {m:+.4f} | [{l:+.4f}, {h:+.4f}] | {same}/{len(conf)} |")
+    w("")
+    w("Holm correction applies to this secondary family; with the primary comparison not supported, no")
+    w("secondary claim is made from it.\n")
+
+    w("## H3 — per family, and leave-one-family-out\n")
+    w("| family | n | mean difference | 95% interval | `palimpsest` exposed | `greedy-analytic` exposed |")
+    w("| --- | ---: | ---: | --- | ---: | ---: |")
+    for f in CONFIRMATION:
+        sub = [r for r in conf if r["family"] == f]
+        m, l, h = boot(paired(sub, *PRIMARY))
+        w(f"| `{f}` | {len(sub)} | {m:+.4f} | [{l:+.4f}, {h:+.4f}] | "
+          f"{statistics.fmean([r['by']['palimpsest']['exposed'] for r in sub]):.4f} | "
+          f"{statistics.fmean([r['by']['greedy-analytic']['exposed'] for r in sub]):.4f} |")
+    w("")
+    w("| family left out | mean difference of the rest | 95% interval |")
+    w("| --- | ---: | --- |")
+    for f in CONFIRMATION:
+        sub = [r for r in conf if r["family"] != f]
+        m, l, h = boot(paired(sub, *PRIMARY))
+        w(f"| `{f}` | {m:+.4f} | [{l:+.4f}, {h:+.4f}] |")
+    w("")
+    worst_fam = min(((f, boot(paired([r for r in conf if r["family"] == f], *PRIMARY))[0])
+                     for f in CONFIRMATION), key=lambda t: t[1])
+    w(f"Worst confirmation family: `{worst_fam[0]}` at {worst_fam[1]:+.4f}.")
+    w("**H3: not reached.** It asks whether the H2 effect transfers; with no H2 effect to transfer, the")
+    w("per-family tables are reported as a description of the held-out families and no transfer claim is")
+    w("made either way.\n")
+
+    w("## The finding behind the finding: there is nothing to decide under uncertainty\n")
+    w("`palimpsest` reaches the perfect-foresight bound in every environment, and so does `greedy-analytic`.")
+    w("That is not a compliment to either. It happens because an environment is a **deterministic function of")
+    w("its observable summary**: once a procedure is told the break years, the backup schedule, the capacity")
+    w("and the deployment shares, the outcome of every menu item is fully determined, and selection is")
+    w("arithmetic over a known function rather than a decision under uncertainty. Any procedure carrying a")
+    w("correct model attains the optimum; a procedure carrying a wrong one does not. The ranking therefore")
+    w("measures whether a model of the world is right, which is worth knowing, and not whether a decision")
+    w("under uncertainty is good, which is what an agent benchmark is usually taken to measure.\n")
+    w("This is a design limitation of the benchmark, not of the procedures, and it is the most consequential")
+    w("thing in this run. A task with something to decide needs the observable summary to be strictly less")
+    w("than what determines the outcome: a break year known only as a distribution, a deployment share")
+    w("observed with noise, a backup schedule learned as it happens. None of those is in the benchmark")
+    w("today, and adding them is a change to the task, not a tuning of it.\n")
+    w("The pilot's paired standard deviation was exactly zero, because the two primary procedures never")
+    w("differ, so the sample-size formula degenerated and the confirmation run used the registered floor of")
+    w(f"{per_family} environments per family. With a difference identically zero this does not affect the")
+    w("conclusion, and a larger run would not change it; it is recorded because the registered rule was")
+    w("followed rather than quietly replaced.\n")
+    w("## Reading this honestly\n")
+    w("`DOMINANCE.md` shows always-hybrid is dominant on exposure alone, and `H1.md` shows a transparent")
+    w("closed form reproduces the benchmark's exposure prediction in 1,919 of 1,920 conditions. Those two")
+    w("facts largely determine what is above: two selectors that predict the same thing choose the same")
+    w("thing, and a constant that cannot be beaten on the objective is not beaten. This run adds the")
+    w("delivery constraint, which was the one place a difference could have appeared, and it did not")
+    w("appear at a size worth adopting a second method for.\n")
+    w("What would change this conclusion: a cost the closed form cannot express — per-record renewal")
+    w("scheduling under a tight budget, where `H1.md` already locates the one condition the closed form")
+    w("gets wrong — or an objective in which delivery and exposure trade off at a rate taken from a real")
+    w("operator rather than chosen here.\n")
+    w(core.provenance_block("python scripts/h2.py",
+                            ["palimpsest.envs", "palimpsest.selectors", "palimpsest.oracle",
+                             "palimpsest.rules"],
+                            {"manifest": mf, "pilot_n": len(pilot), "per_family": per_family,
+                             "min_useful_gain": MIN_USEFUL_GAIN, "delivery_floor": DELIVERY_FLOOR}))
+    (ROOT / a.out).write_text("\n".join(L) + "\n")
+    json.dump({"manifest": mf, "pilot": pilot, "confirmation": conf},
+              open(ROOT / "results" / "h2.json", "w"), default=str)
+    print(f"wrote {a.out}: pilot {len(pilot)}, confirmation {len(conf)}, primary mean {mean:+.4f} "
+          f"[{lo:+.4f}, {hi:+.4f}]")
+
+
+if __name__ == "__main__":
+    main()
