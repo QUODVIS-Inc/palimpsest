@@ -18,10 +18,43 @@ this document are computed from.
 
 | | question | verdict | where |
 | --- | --- | --- | --- |
+| **H4** | Under what conditions does a dominant constant policy exist? | **supported** — A2 and A4 are load-bearing, A1 is not | [`H456.md`](../H456.md), [`THEOREM.md`](THEOREM.md) |
+| **H5** | When is a per-record analytic method equivalent to simulation? | **supported** | [`H456.md`](../H456.md) |
+| **H6** | Under uncertainty, does simulation-based selection add value? | **inconclusive**, and the endpoint is the reason | [`H456.md`](../H456.md) |
 | **H1** | Does the benchmark detect exposure the prior decision rules miss? | **supported** for the named deadline rules; **contradicted** as a case for the simulator | [`H1.md`](../H1.md), [figure](../figures/h1_matched.svg) |
 | **H2** | Do the detections lead to better policy choices? | **contradicted** | [`H2.md`](../H2.md), [figure](../figures/h2_benefit_cost.svg) |
 | **H3** | Does the effect transfer to environments not used in building it? | **not reached** — there is no effect to transfer | [`H2.md`](../H2.md), [figure](../figures/h3_heldout.svg) |
 | **PAL-06** | Is the agent task trivial? | **yes, provably** | [`DOMINANCE.md`](../DOMINANCE.md) |
+
+## H4, H5, H6 — the second round
+
+**H4 supported.** Dominance holds under all four assumptions (450 worlds, no reversal) and reverses when A2
+(the environment reacts to the action) or A4 (the combiner is unsound) is dropped. **A1 is not
+load-bearing**: availability constraints cost delivery and leave dominance on exposure intact, so an
+exposure-only objective cannot be rescued by adding deployment limits. That is the practically useful half
+— it says which repair works.
+
+**H5 supported.** A closed form reproduces the simulator exactly where the dynamics are deterministic given
+the parameters, the objective decomposes over records, and each record's outcome depends on its copies only
+through the earliest readable one. Violating a condition breaks the equivalence. This is the general form of
+H1 and the part of this work that is not about Palimpsest.
+
+**H6 inconclusive, and the reason is worth more than the verdict.** In a task where break years, backups,
+peer support and intake are realised after the decision and never shown, the unrestricted primary comparison
+is +0.1422 [+0.1093, +0.1775] in the simulator's favour — and is an artefact. The simulator-driven procedure
+is infeasible in 103 of 300 environments, delivers 78.9% of intended records, and scores **below the
+perfect-foresight bound** in 62 of them, which is impossible for an admissible procedure. Restricted to
+admissible runs it is +0.0548 [+0.0257, +0.0858], but that conditions on a procedure's own outcome. Neither
+is a clean test. A clean test needs an endpoint that prices delivery and exposure on one scale, and that
+exchange rate is a value judgement this benchmark cannot supply.
+
+Had the delivery floor and the foresight bound not been fixed in advance, the headline would have been
++0.1422 in the benchmark's favour, and it would have been wrong.
+
+**The unlooked-for result.** `deadline` — which ignores the belief, builds no model and performs zero model
+evaluations — is the closest procedure to the foresight bound. Hedging against a wide belief costs more than
+committing when the loss is near a step function. That is a statement about this family of decision
+problems rather than about Palimpsest, and it is the one result here that would transfer.
 
 ## H1 — supported for the named rules, contradicted as a case for the simulator
 

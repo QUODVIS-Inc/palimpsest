@@ -15,6 +15,19 @@ decision taken afterwards from being described as a decision taken in advance.
 | Confirmation families | `staged-upgrade`, `late-upgrade`, `correlated-load`, `no-break` |
 | Split manifest hash at that commit | **not computable — see below** |
 
+## Audit fields
+
+| field | H2/H3 registration | H4-H6 registration |
+| --- | --- | --- |
+| Registration commit | `d267064345b4ffa2e4b8b36d1d2d5bd489117350` | `42b061b` |
+| Commit time (Asia/Tokyo) | 2026-12-15T14:12:01+09:00 | 2026-12-15T16:38:04+09:00 |
+| Commit at which evaluation began | `ba797e1` (the run that produced `H2.md`) | `313ab98` |
+| Manifest hash in the registration | **absent** — the generator did not exist | `4e1d54894f5d1a535008d6742d6928200c68d6011416b8ee6e1bf5a1043107f6`, committed with the generator |
+| Registered hypotheses | H2, H3 with falsification conditions | H4, H5, H6 with falsification conditions |
+| Registered primary metric | exposed fraction of intended records under `greedy-analytic` minus under `palimpsest`, paired by environment, subject to a 95% delivery floor | exposed fraction under `expected-analytic` minus under `expected-sim`, paired by environment, same floor |
+| Changed after evaluation | the scoring oracle (renewal order) and the analytic baseline (cohorts, partial deployment) | none so far |
+| Differences between registration and experiment | the manifest was computed after the fact; `greedy-exact`, `palimpsest-sim` and the PAL-09 comparison were added afterwards and are labelled post-hoc | none so far |
+
 ## Fixed in advance, in prose
 
 The objective and why it is constrained; the 95% delivery floor and its external justification; the 5-point

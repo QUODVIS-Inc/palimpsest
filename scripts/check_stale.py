@@ -10,7 +10,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from palimpsest import (core, decisions, estimates, implcheck, protocol, rules, simulator,
+from palimpsest import (audit, core, decisions, estimates, implcheck, protocol, rules, simulator,
                         stress, stress_integrity, uncertain)   # noqa: E402,F401
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -40,6 +40,7 @@ DOCS = {
               lambda: _h2_consts()),
     "H456.md": (["palimpsest.uncertain", "palimpsest.decisions", "palimpsest.oracle",
                  "palimpsest.rules", "palimpsest.simulator"], lambda: _h456_consts()),
+    "AUDIT.md": (["palimpsest.audit", "palimpsest.oracle", "palimpsest.rules"], dict),
 }
 
 

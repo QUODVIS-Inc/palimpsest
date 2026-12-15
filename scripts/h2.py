@@ -28,7 +28,7 @@ from palimpsest.envs import (CONFIRMATION, EXPLORATORY, FAMILIES, environment,  
                              manifest, observable)
 from palimpsest.oracle import exposure
 from palimpsest.selectors import policy_for as _pf                                       # noqa: E402
-from palimpsest.selectors import DELIVERY_FLOOR, SELECTORS, foresight, policy_for  # noqa: E402
+from palimpsest.selectors import DELIVERY_FLOOR, SELECTORS, _score, foresight, policy_for  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PILOT_N = 30                      # disjoint, exploratory families only
@@ -173,6 +173,33 @@ def main():
                 w(f"| `{r['family']}` #{r['i']} | `{sname}` | `{ch}` | {r[ 'by'][sname]['exposed']:.4f} | "
                   f"{r['by'][sname]['delivered']:.4f} | {e['n_copies']} | {tied} |")
         w("")
+        w("#### `staged-upgrade` #0, the environment the second review named\n")
+        sc = environment("staged-upgrade", 0)
+        so = observable(sc)
+        w("Peer support rises 0, 0, 0, 0.3, 0.6, 0.9, 1.0 from year 0, and an incompatible peer is **refused**")
+        w("rather than downgraded, so an early post-quantum-only policy loses records it never accepts.")
+        w(f"The classical component is assumed to break in year {sc.breaks['x25519']}, sensitivity is")
+        f"{sc.sensitivity_years} years"
+        w(f"{sc.sensitivity_years} years, renewal capacity {sc.capacity_per_year} a year.\n")
+        w("| menu item | predicted exposed | predicted delivered | realised exposed | realised delivered |")
+        w("| --- | ---: | ---: | ---: | ---: |")
+        for m in ("always-x25519", "always-hybrid", "migrate-at-3", "migrate-at-4", "migrate-at-6"):
+            pe, pd = _score(so, m, "analytic")
+            re_ = exposure(sc, policy_for(m))
+            w(f"| `{m}` | {pe:.4f} | {pd:.4f} | {re_['exposed_share']:.4f} | {re_['delivered_share']:.4f} |")
+        w("")
+        w("**At the time of the second review the two procedures disagreed here**: the closed form chose")
+        w("`migrate-at-4` with 96.67% delivery and the oracle-driven procedure chose something delivering")
+        w("100%. The cause was not the tie-break. It was that the closed form did not model peer support at")
+        w("all, so it could not see which items lose records; that is corrected in `palimpsest/rules.py`")
+        w("and recorded in `docs/ERRATA.md`. The two now predict identically here and choose identically.\n")
+        w("**What remains, and it is a design choice with a visible cost.** Six menu items tie at 0.0000")
+        w("predicted exposure while clearing the 95% delivery floor, and the registered tie-break is menu")
+        w("order, then renewal cost — delivery is not a tie-break. So both procedures take `migrate-at-4`")
+        w("at 96.67% delivery when `migrate-at-6` reaches 100% at the same exposure. Three records in a")
+        w("hundred are given up for nothing. The tie-break was fixed in advance and is not being changed")
+        w("after seeing this; it is recorded as a defect in the registration, and a second registration")
+        w("should break ties on the constraint before falling back to an arbitrary order.\n")
         w("Both differences are **ties broken differently**, not disagreements about what is best. The two")
         w("procedures predict the same exposure for several menu items; the registered tie-break is the")
         w("earlier item in the menu order, and the two reach that tie through different predictors, so they")

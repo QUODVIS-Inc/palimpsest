@@ -170,27 +170,38 @@ def main():
     w("binary rule by its verdict.\n")
     w("### Binary classification (PAL-07)\n")
     w("Is this archive at risk at all? Truth is `exposed_share > 0`. Positives: at-risk.\n")
-    w("| rule | TP | TN | FP | FN | sensitivity | specificity | false-negative rate | false-positive rate |")
-    w("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    w("| rule | TP | TN | FP | FN | total misclassified |")
+    w("| --- | ---: | ---: | ---: | ---: | ---: |")
+    for rule in RULES:
+        c = cm[rule]
+        w(f"| `{rule}` | {c['TP']} | {c['TN']} | {c['FP']} | {c['FN']} | {c['FP'] + c['FN']} |")
+    w("")
+    w("Misses and total misclassifications are different numbers and both are reported: `mosca` misses 516")
+    w("at-risk archives and misclassifies 632 in all; `inventory` misses 342 and misclassifies 544.\n")
+    w("| rule | sensitivity (recall) | specificity | precision | balanced accuracy | FNR | FPR |")
+    w("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
     for rule in RULES:
         c = cm[rule]
         pos, neg = c["TP"] + c["FN"], c["TN"] + c["FP"]
-        w(f"| `{rule}` | {c['TP']} | {c['TN']} | {c['FP']} | {c['FN']} | "
-          f"{c['TP'] / pos:.3f} | {c['TN'] / neg:.3f} | {c['FN'] / pos:.3f} | {c['FP'] / neg:.3f} |")
+        sens, spec = c["TP"] / pos, c["TN"] / neg
+        prec = c["TP"] / (c["TP"] + c["FP"]) if (c["TP"] + c["FP"]) else float("nan")
+        w(f"| `{rule}` | {sens:.3f} | {spec:.3f} | {prec:.3f} | {(sens + spec) / 2:.3f} | "
+          f"{c['FN'] / pos:.3f} | {c['FP'] / neg:.3f} |")
     w("")
     w("### Continuous prediction (PAL-07)\n")
     w("How much is exposed? Only the two rules that predict a share are scored here; `mosca` and")
     w("`inventory` return a verdict and no quantity, so the question is not defined for them and they are")
     w("left out rather than given a zero.\n")
-    w("| rule | conditions with a non-zero error | of | mean absolute error | largest error |")
-    w("| --- | ---: | ---: | ---: | ---: |")
+    w("| rule | conditions with a non-zero error | of | MAE | RMSE | maximum absolute error |")
+    w("| --- | ---: | ---: | ---: | ---: | ---: |")
     for rule in RULES:
         if not cont[rule]:
-            w(f"| `{rule}` | — | — | not defined | not defined |")
+            w(f"| `{rule}` | — | — | not defined | not defined | not defined |")
             continue
         errs = cont[rule]
         nz = sum(1 for e in errs if e > 1e-12)
-        w(f"| `{rule}` | {nz} | {len(errs)} | {sum(errs) / len(errs):.6f} | {max(errs):.4f} |")
+        rmse = (sum(e * e for e in errs) / len(errs)) ** 0.5
+        w(f"| `{rule}` | {nz} | {len(errs)} | {sum(errs) / len(errs):.8f} | {rmse:.8f} | {max(errs):.4f} |")
     w("")
     w("**These are different failures and 1.1.0's successor documents conflated them.** `analytic` and")
     w("`analytic-fine` classify every one of the 1,920 conditions correctly — no false alarm and no missed")
@@ -200,6 +211,58 @@ def main():
     worst = max((abs(r["analytic-fine"][1] - r["truth"]) for r in sweep if r["analytic-fine"][1] is not None),
                 default=0.0)
     w(f"Largest error of the strongest baseline: {worst:.3f} on an exposed share in [0, 1].\n")
+    w("### The one disagreement, traced record by record (PAL-07)\n")
+    w("The condition: renewal capacity 25 a year against an intake of 10 a year, backups in years 3 and 11,")
+    w("both components breaking in year 10, no transfers retained, warning lead 3, migration declared for")
+    w("year 9, sensitivity 5 years. Truth 0.333333, `analytic-fine` 0.300000, a gap of exactly five records")
+    w("in one creation year.\n")
+    from palimpsest.oracle import ledger as _ledger
+    tc = Case(**dict(BASE, breaks={"x25519": 10, "ml-kem-768": 10}, advisory_lead=3,
+                     capacity_per_year=25, transit=False, backup_years=(3, 11), downgrade_years=()))
+    tp = policy_migrate(9)
+    created, copies, _u = _ledger(tc, tp)
+    by_year = {}
+    for taken, ch, rid, wrap in copies:
+        if taken == 11:
+            by_year.setdefault(created[rid], {}).setdefault(wrap, []).append(rid)
+    truth = exposure(tc, tp)
+    w("At the year-11 backup, creation years split between the wrap they still held and the wrap they had")
+    w("been renewed to. Both wraps are readable from year 10, so a copy of either is readable at year 11.\n")
+    w("| creation year | still on `x25519` | renewed to `x-wing-combiner` | sensitive until | exposed |")
+    w("| ---: | ---: | ---: | ---: | ---: |")
+    for cy in sorted(by_year):
+        old = len(by_year[cy].get("x25519", []))
+        new = len(by_year[cy].get("x-wing-combiner", []))
+        exp = sum(1 for rid in created if created[rid] == cy and rid in truth["exposed"])
+        w(f"| {cy} | {old} | {new} | {cy + tc.sensitivity_years} | {exp} |")
+    w("")
+    split = [cy for cy, d in by_year.items() if len(d) > 1]
+    w(f"Creation year {split[0] if split else '?'} is the one that is split. `analytic_fine` summarises a")
+    w("creation year by the largest number of records any single readable copy covers, and takes the")
+    w("larger of the two sub-populations. That is right while only one of them is readable in time. Here")
+    w("both are, because the classical and the post-quantum component break in the same year, so the")
+    w("correct answer is their **union** and the larger of the two undercounts it by exactly the smaller.")
+    w("`analytic_exact` carries the two as disjoint cohorts and adds them, which is why it has no error.\n")
+    w("### Is `mosca` a fair implementation of Mosca's inequality?\n")
+    w("Partly, and the gap matters for how the table above should be read.\n")
+    w("Mosca's inequality (Mosca, *Cybersecurity in an Era with Quantum Computers*, IEEE Security & Privacy")
+    w("16(5), 2018, doi:10.1109/MSP.2018.3761723) asks one question of an organisation: if **X**, the time")
+    w("your data must stay secret, plus **Y**, the time your migration takes, exceeds **Z**, the time until")
+    w("the cryptography falls, then you already have a problem. It is a **planning trigger**: a binary")
+    w("answer about whether to start now. It was never offered as an estimator of how many records of an")
+    w("archive end up readable, and it does not mention copies held by other parties at all.\n")
+    w("`mosca` here implements that inequality faithfully — X as the declared migration year, Y as the")
+    w("sensitivity period, Z as the assumed break year of the classical component — and then scores it")
+    w("against a question it was not written to answer: *does any record of this archive end up exposed*.")
+    w("Its 516 misses are almost all of one shape, and that shape is outside its declared scope: a copy")
+    w("that left the archive before migration, or left under a negotiated-down transfer, is readable inside")
+    w("its sensitive period even though the migration finished on time.\n")
+    w("**So the table is evidence about this rule's coverage of residual exposure, and not evidence that")
+    w("Mosca's theory is wrong.** The honest claim is narrower than it first looks: deadline reasoning,")
+    w("applied as published, does not characterise residual exposure, because it was not meant to. What")
+    w("this work can add is a statement of *which* residual exposure it misses and under what conditions —")
+    w("not a refutation. `inventory` is this author's strengthening of the rule and is not attributable to")
+    w("Mosca at all.\n")
     w("## What this supports, and what it does not\n")
     w("**The named deadline rules do miss exposure, and the mechanism is identifiable.** On the matched set")
     w("they miss every at-risk case but one. Both misses have the same shape: the archive migrated on time")

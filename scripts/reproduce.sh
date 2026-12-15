@@ -49,6 +49,7 @@ python scripts/pal06.py                               # DOMINANCE.md
 python scripts/h2.py                                  # H2.md, H3 tables
 python scripts/audit_agents.py                        # AGENT_AUDIT.md
 python scripts/h456.py                                # H456.md (about 5 minutes)
+python scripts/audit_demo.py                          # AUDIT.md
 python scripts/figures.py                             # figures/*.svg
 python scripts/check_stale.py                         # every document is current
 python -m palimpsest.provenance
