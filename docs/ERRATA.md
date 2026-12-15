@@ -35,7 +35,10 @@ decisions — but it can no longer be supported by a claim of perfect compliance
 not updated when the table was regenerated, and until this release the protocol track seeded its random streams
 from Python's `hash()`, which is randomised per process — so the numbers also moved between runs. Both are
 fixed: streams are digest-derived (`core.stable_seed`), every generated document carries an input digest, and
-`tests/test_documents_agree.py` fails if the prose and the table disagree again.
+`tests/test_documents_agree.py` fails if the prose and the table disagree again. A third cause, found only
+when CI ran the new staleness check against the fixed tree: the measured ECDSA signature size was taken from a
+single DER-encoded probe and so varied between 70 and 72 bytes per run. It is now the worst case over 64
+probes. No published figure changes.
 
 ## 1.1.0 — "safe from year Z" read as a statement about every year
 

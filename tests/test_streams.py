@@ -86,3 +86,22 @@ def test_clean_timing_is_one_and_a_half_round_trips_plus_windows():
     r = protocol.handshake(cfg, {"mtu": 1500, "loss": 0.0, "rtt_ms": 100, "peer_pq": True}, 0)
     assert r["extra_round_trips"] == 0
     assert r["ms"] == pytest.approx(150.0)
+
+
+def test_measured_sizes_are_reproducible():
+    """PAL-01/PAL-03: an ECDSA signature is DER-encoded and 70-72 bytes depending on the random r and s, so a
+    single probe gave a different constant on every run. Sizes are the worst case over many probes."""
+    from palimpsest.protocol import _sizes
+    runs = [_sizes() for _ in range(3)]
+    assert all(r == runs[0] for r in runs)
+    assert runs[0]["sig"]["ecdsa-p256"] == (91, 72)          # the longest DER encoding
+    assert runs[0]["sig"]["ml-dsa-65"] == (1952, 3309)       # fixed by the specification
+    assert runs[0]["kem"]["ml-kem-768"] == (1184, 1088)
+
+
+def test_a_single_probe_would_not_have_been_reproducible():
+    """The defect itself, so that reverting the fix fails a test rather than CI three commits later."""
+    from palimpsest.protocol import _sizes
+    seen = {_sizes(probes=1)["sig"]["ecdsa-p256"][1] for _ in range(40)}
+    assert len(seen) > 1, "ECDSA DER lengths no longer vary; this test has outlived its purpose"
+    assert max(seen) <= 72

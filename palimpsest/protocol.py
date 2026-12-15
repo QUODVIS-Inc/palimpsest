@@ -51,17 +51,28 @@ CERT_FIXED = 450                        # the parts of a certificate that do not
 GRID_SEEDS = tuple(range(300))          # attempts per condition (loss is random; enough that the ladder is stable)
 
 
-def _sizes():
-    """Measure, once, the real sizes of what a handshake carries."""
+SIZE_PROBES = 64
+
+
+def _sizes(probes=SIZE_PROBES):
+    """Measure, once, the real sizes of what a handshake carries.
+
+    Sizes are measured from the same implementations the other tracks use, never assumed. One measurement is
+    not enough for every algorithm: an ECDSA signature is DER-encoded, and the encoding is 70, 71 or 72 bytes
+    depending on whether the random r and s have a high bit set, so a single probe gives a different constant
+    on every run. That made this module's input digest unstable and could move a packet count at a boundary.
+    Each size is therefore the **worst case over `probes` measurements**, which is what a party must be able
+    to carry, and which is reproducible. Fixed-size algorithms are unaffected: the maximum is the only value.
+    """
     out = {"kem": {}, "sig": {}}
     for name, k in KEMS.items():
         pk, _sk = k.keygen()
         _ss, ct = k.encaps(pk)
-        out["kem"][name] = (len(pk), len(ct))
+        out["kem"][name] = (len(pk), len(ct))                # KEM sizes are fixed by the specification
     for name, a in ALGS.items():
         try:
             pk, sk = a.keygen()
-            out["sig"][name] = (len(pk), len(a.sign(sk, b"size probe")))
+            out["sig"][name] = (len(pk), max(len(a.sign(sk, b"size probe %d" % i)) for i in range(probes)))
         except Exception:                                    # an implementation that is not installed
             continue
     return out

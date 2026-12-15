@@ -31,6 +31,14 @@ config leaves its numbers unchanged. The first-try rate is checked against the a
 (1 − p)^n at five loss levels over 4,000 attempts each, within four standard errors — the simulator now agrees
 with the closed form it should satisfy. All protocol tables regenerated.
 
+**A second source of drift, found by the fix.** With the streams pinned, CI still disagreed with the local
+tree. The cause was in the measured sizes, not the streams: an ECDSA signature is DER-encoded and is 70, 71 or
+72 bytes depending on whether the random `r` and `s` have a high bit set, and `SIZES` took one probe per
+algorithm at import. So a constant the whole track depends on differed on every run, and could have moved a
+packet count at an MTU boundary. `_sizes` now takes the worst case over 64 probes — what a party must be able
+to carry, and reproducible. Fixed-size algorithms are unaffected. The tables do not move: `ecdsa-p256` goes
+from 70-72 to 72 bytes, which crosses no packet boundary at any MTU in the grid.
+
 **Effect on results.** The first-try table moves by up to 4 points. At 3% loss: `classical` 0.88,
 `full-pq` 0.52, `full-pq-slh-dsa` 0.26. No ordering changes; the qualitative claim — a hash-based certificate
 signature is the expensive case, suppressing the chain recovers nearly all of it — is unchanged.

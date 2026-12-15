@@ -18,7 +18,7 @@ Every combination of loss (0.0, 0.001, 0.003, 0.01, 0.03, 0.05, 0.1, 0.2), round
 | `ml-kem-768` (KEM) | 1,184 B | 1,088 B |
 | `x-wing-combiner` (KEM) | 1,216 B | 1,120 B |
 | `x-wing` (KEM) | 1,216 B | 1,120 B |
-| `ecdsa-p256` (signature) | 91 B | 71 B |
+| `ecdsa-p256` (signature) | 91 B | 72 B |
 | `ml-dsa-65` (signature) | 1,952 B | 3,309 B |
 | `slh-dsa-sha2-128f` (signature) | 32 B | 17,088 B |
 
@@ -26,11 +26,11 @@ Every combination of loss (0.0, 0.001, 0.003, 0.01, 0.03, 0.05, 0.1, 0.2), round
 
 | config | loss tolerance (first try) | loss tolerance (at all) | first try (mean) | handshake | packets | extra round trips | median ms (clean / mean) | legacy peer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `classical` | 0.3% | 20% | 0.82 | 2,409 B | 6 | 0 | 130 / 260 | unaffected |
+| `classical` | 0.3% | 20% | 0.82 | 2,412 B | 6 | 0 | 130 / 260 | unaffected |
 | `full-pq-cached-cert` | 0.3% | 20% | 0.80 | 3,386 B | 7 | 0 | 130 / 274 | fails |
-| `hybrid-kem` | 0.3% | 20% | 0.77 | 4,681 B | 10 | 0 | 130 / 347 | fails |
-| `hybrid-kem-fallback` | 0.3% | 20% | 0.77 | 4,681 B | 10 | 0 | 130 / 347 | downgrades 100% |
-| `pq-kem-only` | 0.3% | 20% | 0.77 | 4,617 B | 10 | 0 | 130 / 347 | fails |
+| `hybrid-kem` | 0.3% | 20% | 0.77 | 4,684 B | 10 | 0 | 130 / 347 | fails |
+| `hybrid-kem-fallback` | 0.3% | 20% | 0.77 | 4,684 B | 10 | 0 | 130 / 347 | downgrades 100% |
+| `pq-kem-only` | 0.3% | 20% | 0.77 | 4,620 B | 10 | 0 | 130 / 347 | fails |
 | `full-pq` | 0.1% | 10% | 0.59 | 18,117 B | 35 | 3 | 274 / 1139 | fails |
 | `full-pq-slh-dsa` | 0.0% | 5% | 0.48 | 43,755 B | 83 | 7 | 477 / 2289 | fails |
 
@@ -124,9 +124,9 @@ Every combination of loss (0.0, 0.001, 0.003, 0.01, 0.03, 0.05, 0.1, 0.2), round
 ## Provenance
 
 * Regenerate with `python -m palimpsest.protocol`
-* Producing commit `8fd538f` (working tree had uncommitted changes)
+* Producing commit `d181cde` (working tree had uncommitted changes)
 * Engine version 1, stream version 1
-* Input digest `5b0f655c0a93bfb1550b15f164f61e8bd6bf08376fcbceb66542eb496786f0c7` over palimpsest.core, palimpsest.protocol and the constants below
+* Input digest `59c8a449b7aae29e788c1789aced65beb99e15bacf50022cf8ede132a5042888` over palimpsest.core, palimpsest.protocol and the constants below
   * `attempts` = `300`
   * `deadline_ms` = `10000`
   * `initcwnd` = `10`
@@ -134,7 +134,7 @@ Every combination of loss (0.0, 0.001, 0.003, 0.01, 0.03, 0.05, 0.1, 0.2), round
   * `mtu` = `(1500, 1280, 576)`
   * `peer_pq` = `(True, False)`
   * `rtt_ms` = `(10, 50, 200)`
-  * `sizes` = `{'kem': {'x25519': (32, 32), 'ml-kem-768': (1184, 1088), 'x-wing-combiner': (1216, 1120), 'x-wing': (1216, 1120)}, 'sig': {'ecdsa-p256': (91, 71), 'ml-dsa-65': (1952, 3309), 'slh-dsa-sha2-128f': (32, 17088)}}`
+  * `sizes` = `{'kem': {'x25519': (32, 32), 'ml-kem-768': (1184, 1088), 'x-wing-combiner': (1216, 1120), 'x-wing': (1216, 1120)}, 'sig': {'ecdsa-p256': (91, 72), 'ml-dsa-65': (1952, 3309), 'slh-dsa-sha2-128f': (32, 17088)}}`
   * `timeout_ms` = `1000`
 
 The digest covers the source of those modules and these constants. `python scripts/check_stale.py`
