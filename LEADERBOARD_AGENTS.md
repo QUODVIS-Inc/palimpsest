@@ -236,7 +236,7 @@ Decisions / invalid on these scenarios: 450 / 2.
 
 ### `agent:llm:smollm2-1.7b-instruct-q4_k_m`
 
-A different family at almost the same size as Qwen2.5-1.5B, which is why it is here: it isolates the family from the size. It kept to the action schema perfectly (0 invalid actions in 450 decisions) and still scored worse than Qwen2.5-1.5B on every supervisory scenario. The reason is visible in its decisions: it chose plain X25519 — the option a quantum computer breaks — in 391 of 450 decisions, the hybrid in 2. Schema compliance and judgement are separate abilities, and this entry has the first without the second.
+A different family at almost the same size as Qwen2.5-1.5B, which is why it is here: it isolates the family from the size. The harness rejected none of its 450 actions, though 85 of them omit `rewrap_to` and `rewrap_count` and so fail `ACTION_SCHEMA` as published: strict conformance is 365/450 = 81.1%, and the harness, not the model, supplied "do not re-wrap" in those 85 (`AGENT_AUDIT.md`). It still scored worse than Qwen2.5-1.5B on every supervisory scenario. The reason is visible in its decisions: it chose plain X25519 — the option a quantum computer breaks — in 391 of 450 decisions, the hybrid in 2. Schema compliance and judgement are separate abilities, and this entry has the first without the second.
 
 | | |
 | --- | --- |

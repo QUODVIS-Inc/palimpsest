@@ -154,7 +154,8 @@ of the scenarios (no quantum computer). This is recorded because it is the kind 
   reasonable confidentiality scheme its findings are marked "minor (within noise)" because it ties the best
   reference (`examples/reports/`).
 * **First model run (0.6.1).** A local Qwen2.5-1.5B-Instruct ran through the real HTTP adapter (900 decisions,
-  0 invalid). Run-to-run variance at temperature 0 was measured on two scenarios: decisions identical in 30 of 30
+  0 rejected by the harness, 85 short of the published schema). Run-to-run variance at temperature 0 was
+  measured on two scenarios: decisions identical in 30 of 30
   and 18 of 30, outcomes identical in both. Exact reproducibility of LLM entries is therefore not claimed; with
   10 scenarios per pack no entry can be separated from the best baseline unless it differs in many scenarios.
   Prompt sensitivity has not been measured.

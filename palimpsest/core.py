@@ -11,10 +11,59 @@ here, and the tracks inherit them.
 
 Nothing in this module knows about cryptography.
 """
+import json
+import pathlib
+import os
+import hashlib
 import itertools
 import math
 import random
 from collections import defaultdict
+
+
+# ---------------------------------------------------------------- deterministic random streams
+#
+# Python's built-in hash() is randomised per process for str and bytes (PEP 456), so any random stream seeded
+# from it differs between runs unless PYTHONHASHSEED is pinned. Everything in this benchmark that draws random
+# numbers seeds from `stable_seed` instead, which depends only on the values passed to it.
+#
+# Stream sharing. `stable_seed` mixes its parts through one digest rather than combining them with XOR, so two
+# different (config, condition, attempt) triples get unrelated streams; with XOR they can cancel and share one.
+# Streams are shared *deliberately* in exactly one place: the same `attempt` index under the same condition is
+# reused across configs, so configs are compared on paired draws. Pass the structural identity of a submission,
+# never its display label, so that renaming a submission does not change its numbers.
+#
+# STREAM_VERSION is part of every digest. Bump it only when the streams are meant to change; results carry it so
+# a table can be matched to the stream that produced it.
+STREAM_VERSION = "1"
+
+
+def _canonical(obj):
+    """A JSON-stable rendering of `obj`. Booleans are kept distinct from the integers they equal."""
+    if isinstance(obj, bool):
+        return ["bool", obj]
+    if isinstance(obj, float) and obj.is_integer():
+        return ["float", repr(obj)]
+    if isinstance(obj, float):
+        return ["float", repr(obj)]
+    if isinstance(obj, (list, tuple)):
+        return [_canonical(x) for x in obj]
+    if isinstance(obj, dict):
+        return {str(k): _canonical(v) for k, v in sorted(obj.items(), key=lambda kv: str(kv[0]))}
+    return obj
+
+
+def stable_seed(*parts, version=STREAM_VERSION):
+    """A 64-bit seed derived from `parts` by digest. Identical in every process and on every platform."""
+    payload = json.dumps(["palimpsest-stream", version, [_canonical(p) for p in parts]],
+                         sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return int.from_bytes(hashlib.blake2b(payload.encode("utf-8"), digest_size=8).digest(), "big")
+
+
+def stable_rng(*parts, version=STREAM_VERSION):
+    """A `random.Random` on the stream `stable_seed(*parts)` names."""
+    return random.Random(stable_seed(*parts, version=version))
+
 
 ENGINE_VERSION = "1"
 
@@ -71,6 +120,99 @@ def threshold(worst_by_level, levels, good=lambda v: v == 0):
         else:
             break
     return out
+
+
+def input_digest(module_names, constants=None):
+    """A digest of everything a generated document depends on: the source of the modules that produce it and
+    the constants that parametrise it (PAL-03). Recorded in the document, so a reader can tell which inputs
+    produced it and CI can tell when a document has gone stale."""
+    import importlib
+    import inspect
+    h = hashlib.sha256()
+    for name in sorted(module_names):
+        mod = importlib.import_module(name)
+        h.update(name.encode())
+        h.update(hashlib.sha256(inspect.getsource(mod).encode()).digest())
+    h.update(json.dumps(_canonical(constants or {}), sort_keys=True, separators=(",", ":")).encode())
+    return h.hexdigest()
+
+
+def git_commit():
+    import subprocess
+    try:
+        r = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
+                           cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        d = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True, timeout=10,
+                           cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        if r.returncode:
+            return None, False
+        return r.stdout.strip(), bool(d.stdout.strip())
+    except Exception:                                            # noqa: BLE001
+        return None, False
+
+
+def provenance_block(command, module_names, constants=None, extra=None):
+    """The footer every generated document carries (PAL-03): what produced it, from which inputs, and the one
+    command that reproduces it. `input-digest` is what CI compares to find a document whose inputs have moved
+    on without it being regenerated."""
+    commit, dirty = git_commit()
+    dig = input_digest(module_names, constants)
+    L = ["", "---", "", "## Provenance", "",
+         f"* Regenerate with `{command}`",
+         f"* Producing commit `{(commit or 'unknown')[:7]}`{' (working tree had uncommitted changes)' if dirty else ''}",
+         f"* Engine version {ENGINE_VERSION}, stream version {STREAM_VERSION}",
+         f"* Input digest `{dig}` over {', '.join(sorted(module_names))} and the constants below"]
+    for k, v in sorted((constants or {}).items()):
+        L.append(f"  * `{k}` = `{v}`")
+    for line in (extra or []):
+        L.append(f"* {line}")
+    L.append("")
+    L.append("The digest covers the source of those modules and these constants. `python scripts/check_stale.py`")
+    L.append("recomputes it and fails if this document was not regenerated after its inputs changed.")
+    L.append("")
+    return "\n".join(L)
+
+
+def read_input_digest(path):
+    """The digest recorded in a generated document, or None."""
+    import re
+    try:
+        m = re.search(r"Input digest `([0-9a-f]{64})`", pathlib.Path(path).read_text())
+    except OSError:
+        return None
+    return m.group(1) if m else None
+
+
+def threshold_detail(worst_by_level, levels, good=lambda v: v == 0):
+    """`threshold`, with what the grid can and cannot say about it (PAL-05).
+
+    The stress grids step in twos, so "safe from year Z" always means "from the earliest *tested* year Z such
+    that every tested year at or after Z passes". Untested years between the rungs are not claims. This returns
+    that value together with:
+
+    value        the threshold, or None if no tested level qualifies
+    tested       the levels actually tried, in order
+    step         the spacing, when the levels are evenly spaced; otherwise None
+    bracket      (last failing tested level, value): the threshold lies somewhere in this half-open interval
+    censored     "left" if the mildest tested level already passes (the true threshold may be milder, outside
+                 the grid), "right" if no tested level passes, None otherwise
+    monotone     whether failure is a downward-closed set, i.e. once it passes it keeps passing. The threshold
+                 is only a summary of the whole curve when this holds; when it is False the curve must be read.
+    """
+    lv = list(levels)
+    ok = {l: bool(good(worst_by_level[l])) for l in lv}
+    value = threshold(worst_by_level, lv, good)
+    steps = {b - a for a, b in zip(lv, lv[1:])} if len(lv) > 1 else set()
+    first_pass = next((i for i, l in enumerate(lv) if ok[l]), None)
+    monotone = first_pass is not None and all(ok[l] for l in lv[first_pass:])
+    if value is None:
+        censored, bracket = "right", (lv[-1], None)
+    elif value == lv[0]:
+        censored, bracket = "left", (None, value)
+    else:
+        censored, bracket = None, (lv[lv.index(value) - 1], value)
+    return {"value": value, "tested": lv, "step": steps.pop() if len(steps) == 1 else None,
+            "bracket": bracket, "censored": censored, "monotone": monotone}
 
 
 def factor_importance(rows, factors, key="y"):

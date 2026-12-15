@@ -18,6 +18,7 @@ So this module does two things and refuses a third:
 
     python -m palimpsest.estimates           # ESTIMATES.md
 """
+from . import core
 import argparse
 
 ESTIMATES_VERSION = "1"
@@ -128,6 +129,8 @@ def write_md(path="ESTIMATES.md"):
           "benchmark is for.",
           "* No claim about implementations' resistance to side-channel or fault-injection attacks: see "
           "`IMPLEMENTATIONS.md` for what the implementation checks do and do not cover.", ""]
+    L.append(core.provenance_block("python -m palimpsest.estimates", ['palimpsest.estimates', 'palimpsest.core'],
+              {}))
     open(path, "w").write("\n".join(L))
 
 
