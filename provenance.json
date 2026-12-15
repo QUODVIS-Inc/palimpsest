@@ -1,10 +1,10 @@
 {
  "provenance_version": "1",
  "palimpsest": "1.1.0",
- "recorded_utc": "2026-12-14T14:55:42Z",
+ "recorded_utc": "2026-12-15T07:32:26Z",
  "git": {
-  "commit": "719e1039432120b62a4a9d8f5e695a5550d81e73",
-  "describe": "v1.0.0-5-g719e103",
+  "commit": "4297d2a4c2786b896579e7e2be05d63af5699934",
+  "describe": "v1.1.0-12-g4297d2a",
   "dirty": true
  },
  "python": "3.13.18",
@@ -65,28 +65,28 @@
  },
  "artefacts": {
   "STRESS.md": {
-   "sha256": "6ed0b06b9013c1ab7e198437a6a5b80d8a280b0b257ede793ec98cd56316a8ce",
-   "bytes": 21375,
+   "sha256": "796c15113a70fa14a0807269d99712614bc9b9295257063f23789583efc8d218",
+   "bytes": 23398,
    "command": "python -m palimpsest.stress --schemes all+agents"
   },
   "STRESS_INTEGRITY.md": {
-   "sha256": "fa1d6bf1d7b5c963244209d76464686c77c5e9b3f8b7146598885949f9bdb27b",
-   "bytes": 5228,
+   "sha256": "9790a4c60b9f1e60332913e5fe17bdccaa4b3d452732a6f5adbdef876818ad75",
+   "bytes": 6517,
    "command": "python -m palimpsest.stress_integrity"
   },
   "STRESS_PROTOCOL.md": {
-   "sha256": "a34674da15070330c40248e6be5f6627a42fce0e7392c5b675a4a6950c6d7390",
-   "bytes": 8357,
+   "sha256": "f671f97d5efc339bf4b82aec6b06e918245f2504081f84019f03dd5e04cb93aa",
+   "bytes": 9351,
    "command": "python -m palimpsest.protocol"
   },
   "IMPLEMENTATIONS.md": {
-   "sha256": "08057808cf6ddbac464b10dfbfc06e9320c9f00599f27abfd8f80a254de0f5d6",
-   "bytes": 8507,
+   "sha256": "9d43c5baf995c437ef37896cdb03e3750d51749f47a0a140917a733200c87285",
+   "bytes": 9018,
    "command": "python -m palimpsest.implcheck"
   },
   "ESTIMATES.md": {
-   "sha256": "a23519f33ad8a424c38d1352fcdf538c46518e33e798630b9695d9e90833d220",
-   "bytes": 5387,
+   "sha256": "919666e340a9f45fe102970d687ebb85982f56428b89fc9fab15cb930308c8e9",
+   "bytes": 5901,
    "command": "python -m palimpsest.estimates"
   },
   "WORST_CASE.md": {
@@ -95,8 +95,8 @@
    "command": "python scripts/worst_case.py"
   },
   "LEADERBOARD_AGENTS.md": {
-   "sha256": "6c95a96044e1f9a0750980fe5e9bbc8797d19057a8f85548689651db9d7488d8",
-   "bytes": 23991,
+   "sha256": "7e246a8f133ee35e9c32760f7801d98a74c08beed14e9a50af2f6c009f361715",
+   "bytes": 24185,
    "command": "python scripts/agents_leaderboard.py"
   },
   "leaderboard/stress_summary.json": {

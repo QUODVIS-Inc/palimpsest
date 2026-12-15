@@ -107,8 +107,11 @@ def main():
             matched.append(row(f"{factor}: {label}", build(**over), policy, MIGRATE_YEAR))
     controls = [row(f"control: {label}", build(**kw), policy, MIGRATE_YEAR) for label, kw in CONTROLS]
 
-    # the sweep that decides whether the simulator adds anything over the strongest baseline
+    # the sweep that decides whether the simulator adds anything over the strongest baseline.
+    # PAL-07: binary classification and continuous prediction are different errors and are counted apart.
     sweep, mismatch = [], {r: 0 for r in RULES}
+    cm = {r: {"TP": 0, "TN": 0, "FP": 0, "FN": 0} for r in RULES}
+    cont = {r: [] for r in RULES}
     grid = itertools.product([1, 3, 7, 10, 25, 150], [(), (9,), (10,), (3, 11), tuple(range(15))],
                              [(8, None), (8, 14), (None, 7), (10, 10)], [True, False], [0, 3],
                              [0, 2, 5, 9])
@@ -122,10 +125,15 @@ def main():
             v, info = fn(c, policy_migrate_year=mig, policy=p)
             pred = info.get("predicted_exposed_share")
             rec[name] = (v, pred)
-            if pred is not None and abs(pred - truth) > 1e-12:
-                mismatch[name] += 1
             tv = "at-risk" if truth > 0 else "clear"
-            if pred is None and v != tv:
+            cell = {("at-risk", "at-risk"): "TP", ("clear", "clear"): "TN",
+                    ("clear", "at-risk"): "FP", ("at-risk", "clear"): "FN"}[(tv, v)]
+            cm[name][cell] += 1
+            if pred is not None:
+                cont[name].append(abs(pred - truth))
+                if abs(pred - truth) > 1e-12:
+                    mismatch[name] += 1
+            elif v != tv:
                 mismatch[name] += 1
         sweep.append(rec)
 
@@ -160,11 +168,35 @@ def main():
     w("break years for either family, whether transfers are retained, warning lead and declared migration")
     w("date. Each rule is scored against the oracle: a continuous rule by its predicted exposed share, a")
     w("binary rule by its verdict.\n")
-    w("| rule | conditions it gets wrong | of | rate |")
-    w("| --- | ---: | ---: | ---: |")
+    w("### Binary classification (PAL-07)\n")
+    w("Is this archive at risk at all? Truth is `exposed_share > 0`. Positives: at-risk.\n")
+    w("| rule | TP | TN | FP | FN | sensitivity | specificity | false-negative rate | false-positive rate |")
+    w("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for rule in RULES:
-        w(f"| `{rule}` | {mismatch[rule]} | {len(sweep)} | {mismatch[rule] / len(sweep):.1%} |")
+        c = cm[rule]
+        pos, neg = c["TP"] + c["FN"], c["TN"] + c["FP"]
+        w(f"| `{rule}` | {c['TP']} | {c['TN']} | {c['FP']} | {c['FN']} | "
+          f"{c['TP'] / pos:.3f} | {c['TN'] / neg:.3f} | {c['FN'] / pos:.3f} | {c['FP'] / neg:.3f} |")
     w("")
+    w("### Continuous prediction (PAL-07)\n")
+    w("How much is exposed? Only the two rules that predict a share are scored here; `mosca` and")
+    w("`inventory` return a verdict and no quantity, so the question is not defined for them and they are")
+    w("left out rather than given a zero.\n")
+    w("| rule | conditions with a non-zero error | of | mean absolute error | largest error |")
+    w("| --- | ---: | ---: | ---: | ---: |")
+    for rule in RULES:
+        if not cont[rule]:
+            w(f"| `{rule}` | — | — | not defined | not defined |")
+            continue
+        errs = cont[rule]
+        nz = sum(1 for e in errs if e > 1e-12)
+        w(f"| `{rule}` | {nz} | {len(errs)} | {sum(errs) / len(errs):.6f} | {max(errs):.4f} |")
+    w("")
+    w("**These are different failures and 1.1.0's successor documents conflated them.** `analytic` and")
+    w("`analytic-fine` classify every one of the 1,920 conditions correctly — no false alarm and no missed")
+    w("risk. Their errors are entirely in *how much* is exposed, and only in the regime named below. A")
+    w("sentence that says a rule is \"wrong in 1 of 1,920\" without saying at which question is not a")
+    w("statement a reader can check.\n")
     worst = max((abs(r["analytic-fine"][1] - r["truth"]) for r in sweep if r["analytic-fine"][1] is not None),
                 default=0.0)
     w(f"Largest error of the strongest baseline: {worst:.3f} on an exposed share in [0, 1].\n")

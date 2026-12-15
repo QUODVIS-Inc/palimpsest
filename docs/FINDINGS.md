@@ -53,7 +53,9 @@ author's reading of what their sources prescribe; a practitioner may implement t
 Primary comparison, registered in advance: exposure under `greedy-analytic` minus exposure under
 `palimpsest`, paired by environment, over 40 held-out environments. **+0.0000, 95% interval [0.0000,
 0.0000]**, against a registered minimum useful gain of 5 points. The two procedures chose the same menu item
-in 40 of 40 environments. No secondary claim is made from a family whose primary comparison failed.
+in 39 of 40 environments and reached the same exposure in 40 of 40; selection agreement and outcome
+agreement are different quantities and an earlier version of this document conflated them
+(`docs/ERRATA.md`). No secondary claim is made from a family whose primary comparison failed.
 
 Both procedures also reach the **perfect-foresight bound**. The reason is the most consequential thing in
 this work: an environment is a deterministic function of its observable summary. Once a procedure is told the

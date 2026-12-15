@@ -1,5 +1,49 @@
 # Errata
 
+## Unreleased — "the two procedures chose the same menu item in 40 of 40"
+
+**Wrong.** `docs/FINDINGS.md` and the body of pull request #2 said the two primary selection procedures chose
+identically in 40 of 40 held-out environments. The generated `H2.md` said 38 of 40, which was correct for the
+code as it then stood. The error was mine, in transcribing a generated number into prose by hand — the same
+class of error PAL-03 was raised about, made in the document that reports on PAL-03.
+
+**Right.** Selection agreement was 38 of 40 before the oracle fix below and is 39 of 40 after it. Outcome
+agreement was and is 40 of 40. The primary comparison was +0.0000 with a zero-width interval throughout.
+`H2.md` now reports selection agreement and outcome agreement as separate quantities, because they are.
+
+**How it was found.** The second external review recounted the stored results and reported 38 of 40.
+
+## Unreleased — the scoring oracle renewed records in the wrong order
+
+**Wrong.** `palimpsest/oracle.py` chose which records to re-wrap with `sorted(store)`, which sorts record
+ids as strings, so `"10-0000"` came before `"2-0000"` and an archive renewed its eleventh year before its
+third. Nothing in the model intends that; it was an artefact of how an id is written. The defect was in the
+oracle that every other result is checked against.
+
+**Right.** Oldest record first. The fix is visible only where capacity drains a creation year part-way and a
+copy is taken mid-drain. It changed `react-on-warning`'s mean exposure in H2 from 0.2766 to 0.2816 and
+selection agreement from 38 of 40 to 39 of 40. It did not change the primary comparison, the dominance
+result, or any H1 figure.
+
+**How it was found.** Following up PAL-07's question about the one condition where the closed form
+disagreed with the oracle. The disagreement was the oracle's fault, not the closed form's.
+
+**Consequence.** The scorer changed after the pre-registration. That is recorded in
+`docs/PREREGISTRATION_AUDIT.md` rather than absorbed quietly.
+
+## Unreleased — "the analytic baseline is given the same metadata"
+
+**Wrong.** H1 said the closed-form baselines were given the same observable metadata as the benchmark. They
+were not: `palimpsest/rules.py` modelled `downgrade_years` but not `peer_support`, so in every environment
+with partial deployment the baseline was blind to the one thing those families vary. The H1 sweep never
+included partial deployment, so the gap did not show there; it showed in H2, where the baseline mispredicted
+badly in deployment-limited environments.
+
+**Right.** `rules.analytic_exact` now models partial deployment and refusal, and reproduces the oracle
+exactly on all 3,360 (environment, menu item) pairs, exposure and delivery alike. The comparison is fair
+only from this point on.
+
+
 Corrections to figures or claims already published under a release tag. Each entry says what was wrong, what is
 right, how it was found, and whether any score changed. Released artefacts are not rewritten: the tagged
 commits and their Zenodo records stand as published, and these entries are how they are amended.

@@ -51,6 +51,19 @@ class Case:
     # deployment survey is used anywhere in this repository.
     peer_support: Optional[Tuple[float, ...]] = None
     on_incompatible: str = "downgrade"
+    # PAL-11. The dominance theorem needs three assumptions; these two switches drop one each, so that the
+    # conditions under which the theorem fails can be exhibited rather than only described.
+    # `capture_rule`: "always" is assumption A2, the copy schedule does not depend on the policy. "pq-only"
+    # drops it: an adversary that retains a transfer only when it carries post-quantum key establishment,
+    # because that is what looks worth keeping.
+    # `combiner`: "sound" is the lattice assumption, a hybrid is readable only when every component is
+    # broken. "unsound" drops it: a combiner that leaks the shared secret when any component falls, which is
+    # what a badly built one does.
+    capture_rule: str = "always"
+    combiner: str = "sound"
+
+    def captured(self, wrap):
+        return self.capture_rule != "pq-only" or "ml-kem-768" in COMPONENTS[wrap]
 
     def capable(self, year, index):
         """Deterministic, so that every policy meets the same peers in the same order."""
@@ -64,7 +77,10 @@ class Case:
         return b is not None and t >= b
 
     def readable(self, wrap, t):
-        return all(self.broken(c, t) for c in COMPONENTS[wrap])
+        parts = COMPONENTS[wrap]
+        if self.combiner == "unsound":
+            return any(self.broken(c, t) for c in parts)
+        return all(self.broken(c, t) for c in parts)
 
     def learned(self, wrap, y):
         """The operator distrusts a wrap once any component of it is known to be heading for a break."""
@@ -123,16 +139,25 @@ def ledger(case, policy):
                 if case.transit:
                     # the transfer itself may be negotiated down; the stored copy keeps the strong wrap
                     sent = "x25519" if (y in case.downgrade_years or not ok) else want
-                    copies.append((y, "transit", rid, sent))
+                    if case.captured(sent):
+                        copies.append((y, "transit", rid, sent))
         target = policy.rewrap_to(case, y) if policy.rewrap_to else None
         if target:                                 # maintenance: re-wrap what is distrusted, within capacity
-            todo = [rid for rid in sorted(store)
+            # Oldest record first. Until this was fixed the order was `sorted(store)`, which sorts the record
+            # ids as strings, so "10-0000" came before "2-0000" and the archive renewed its eleventh year
+            # before its third. Nothing in the model intends that; it was an artefact of how an id is
+            # written. It is visible only where capacity drains a creation year part-way and a copy is taken
+            # mid-drain, which is the same narrow regime as everything else in this corner, but it is a
+            # defect in the thing every other result is checked against, so it is fixed and everything that
+            # depends on it has been regenerated.
+            todo = [rid for rid in sorted(store, key=lambda r: (created[r], r))
                     if store[rid] != target and case.learned(store[rid], y)]
             for rid in todo[:case.capacity_per_year]:
                 store[rid] = target
         if y in case.backup_years:                 # the whole archive as it stands now
             for rid in sorted(store):
-                copies.append((y, "backup", rid, store[rid]))
+                if case.captured(store[rid]):
+                    copies.append((y, "backup", rid, store[rid]))
     return created, copies, undelivered
 
 
