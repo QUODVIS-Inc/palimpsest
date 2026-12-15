@@ -6,3 +6,4 @@ report/
 *.egg-info/
 .pytest_cache/
 leaderboard/agents/*/*/run.json
+results/h2.json

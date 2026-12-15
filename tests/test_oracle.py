@@ -79,14 +79,14 @@ def test_capacity_limits_how_much_is_rewrapped_in_a_year():
              breaks={"x25519": 6, "ml-kem-768": None}, advisory_lead=0, capacity_per_year=3,
              transit=False, backup_years=(7,))
     # the warning arrives in year 6; 3 records a year are re-wrapped, so by the year-7 backup 6 of 10 are
-    _created, copies = ledger(c, POLICIES["react-on-warning"])
+    _created, copies, _und = ledger(c, POLICIES["react-on-warning"])
     wraps = sorted(w for (_y, ch, _r, w) in copies if ch == "backup")
     assert wraps.count("x-wing-combiner") == 6 and wraps.count("x25519") == 4
 
 
 def test_a_declared_migration_date_is_honoured():
     c = case(breaks={"x25519": 20, "ml-kem-768": None}, create_years=(0, 1, 2), records_per_year=1)
-    _created, copies = ledger(c, policy_migrate(2))
+    _created, copies, _und = ledger(c, policy_migrate(2))
     transit = {y: w for (y, ch, _r, w) in copies if ch == "transit"}
     assert transit == {0: "x25519", 1: "x25519", 2: "x-wing-combiner"}
 

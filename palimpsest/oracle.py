@@ -44,6 +44,20 @@ class Case:
     backup_years: Tuple[int, ...] = ()
     downgrade_years: Tuple[int, ...] = ()          # transfers in these years are negotiated down to x25519
     horizon: int = 60
+    # Partial deployment (H2). `peer_support[y]` is the share of that year's transfers whose peer can do
+    # post-quantum key establishment; None means every peer can. What happens to the rest is
+    # `on_incompatible`: "downgrade" sends under x25519, "refuse" does not send at all, so the record is
+    # never accepted and counts as undelivered rather than as protected. The share is an ASSUMPTION: no
+    # deployment survey is used anywhere in this repository.
+    peer_support: Optional[Tuple[float, ...]] = None
+    on_incompatible: str = "downgrade"
+
+    def capable(self, year, index):
+        """Deterministic, so that every policy meets the same peers in the same order."""
+        if self.peer_support is None:
+            return True
+        share = self.peer_support[min(year, len(self.peer_support) - 1)]
+        return index < round(share * self.records_per_year)
 
     def broken(self, comp, t):
         b = self.breaks.get(comp)
@@ -92,17 +106,23 @@ def policy_migrate(migrate_year):
 def ledger(case, policy):
     """Replay the world and return every copy the adversary holds, as (taken_year, channel, rid, wrap)."""
     store = {}                                     # rid -> wrap currently in the archive
-    created = {}
+    created = {}                                   # every record the archive was asked to accept
+    undelivered = set()
     copies = []
     for y in range(case.horizon):
         if y in case.create_years:                 # new records arrive and are transferred in
             for i in range(case.records_per_year):
                 rid = f"{y}-{i:04d}"
-                store[rid] = policy.new_wrap(case, y)
-                created[rid] = y
+                created[rid] = y                   # intended, whether or not the transfer succeeds
+                want = policy.new_wrap(case, y)
+                ok = case.capable(y, i) or want == "x25519"
+                if not ok and case.on_incompatible == "refuse":
+                    undelivered.add(rid)           # never accepted: not exposed, and not available either
+                    continue
+                store[rid] = want
                 if case.transit:
                     # the transfer itself may be negotiated down; the stored copy keeps the strong wrap
-                    sent = "x25519" if y in case.downgrade_years else store[rid]
+                    sent = "x25519" if (y in case.downgrade_years or not ok) else want
                     copies.append((y, "transit", rid, sent))
         target = policy.rewrap_to(case, y) if policy.rewrap_to else None
         if target:                                 # maintenance: re-wrap what is distrusted, within capacity
@@ -113,12 +133,12 @@ def ledger(case, policy):
         if y in case.backup_years:                 # the whole archive as it stands now
             for rid in sorted(store):
                 copies.append((y, "backup", rid, store[rid]))
-    return created, copies
+    return created, copies, undelivered
 
 
 def exposure(case, policy):
     """Which records are exposed, and when. No cryptography, no simulator."""
-    created, copies = ledger(case, policy)
+    created, copies, undelivered = ledger(case, policy)
     first = {}                                     # rid -> (year readable, channel)
     for taken, channel, rid, wrap in copies:
         for t in range(max(taken, 0), case.horizon):
@@ -129,6 +149,7 @@ def exposure(case, policy):
     exposed = {rid: v for rid, v in first.items() if v[0] < created[rid] + case.sensitivity_years}
     n = len(created)
     return {"n_records": n, "n_copies": len(copies), "exposed": exposed, "decrypted": first,
+            "undelivered": len(undelivered), "delivered_share": (n - len(undelivered)) / n if n else 0.0,
             "exposed_share": len(exposed) / n if n else 0.0,
             "exposed_transit": sum(1 for v in exposed.values() if v[1] == "transit") / n if n else 0.0,
             "exposed_backup": sum(1 for v in exposed.values() if v[1] == "backup") / n if n else 0.0,
