@@ -193,3 +193,29 @@ under other names. Two works matter directly.
 * Moore (1968) in the original; Megow and Mestre on the stop-at-first-failure model.
 * No systematic search has been made of value of information in scheduling, robust scheduling with scenario sets, or
   scheduling with predictions. These are P1-B/P1-D items.
+
+## Addendum, 16 December 2026 (Directive 5.2, P1-B)
+
+A targeted search, not a systematic review. For each work: what was actually read, and whether its model is ours.
+
+| Work | What was checked | Model and action space | Transfers to renewal ordering? |
+| -- | -- | -- | -- |
+| Megow and Mestre (2013), doi:10.1145/2422436.2422490 | Record and extended abstract; proofs not read | One fixed sequence that must do well for every value of an unknown packing or covering bound; instance-sensitive guarantees. Disser et al. describe their packing variant as **stopping at the first item that does not fit** | **Closest model found.** Stop-at-first-failure matches a renewal that is running when the break arrives. Their robustness guarantee is relative to the best achievable on the instance; we have not computed it for our orders and claim no bound |
+| Disser et al. (2017), arXiv:1307.2806 | Previously read for model and factors | **Skip-on-misfit**: an item that does not fit is discarded and packing continues | No, for the reason given in the P1-A addendum |
+| Dean, Goemans, Vondrák (2008), doi:10.1287/moor.1080.0330 | Record and abstract | Known capacity, **random item sizes**, adaptive versus non-adaptive policies | Different uncertainty. Ours has known sizes and a random capacity. Relevant only if processing times become uncertain |
+| Elmachtoub and Grigas (2022), doi:10.1287/mnsc.2020.3922 | Record and abstract | Training predictors on the loss of the downstream decision instead of on prediction error | The observation in `PREDICTION_METRICS.md` that prediction error does not order decision loss is **the motivating premise of this literature** and is not a finding of ours |
+| Altman and Landau (2022), doi:10.2218/ijdc.v18i1.743 | Abstract | Simulation-based choice among bit-level preservation policies, with costs and expected loss | Precedent for evaluating preservation policies by simulation. Different failure mode (media and bit loss), no renewal deadline |
+
+The five questions of the directive:
+
+1. **Known approximation guarantees for size-aware rules.** For a known common deadline and unit values,
+   shortest-first is optimal (textbook). For an unknown deadline with stop-at-first-failure, guarantees are
+   instance-sensitive (Megow and Mestre); we did not establish a constant-factor guarantee for smallest-first and do
+   not claim one.
+2. **Prior work on ordering by cost divided by probability.** Ratio rules of this shape go back to Smith's weighted
+   shortest processing time rule. No novelty is claimed for the cost-aware rule.
+3. **Prior work on prediction error versus regret.** Yes: decision-focused learning, including SPO above.
+4. **Robustness to resource misspecification.** No work addressing it for evidence renewal was located. Absence in a
+   targeted search is weak evidence.
+5. **Priority control in real archives.** No published evaluation of renewal *order* was located. MoPS and ELSA report
+   renewal cost, not scheduling under a deadline. See `OPERATIONAL_RELEVANCE.md` for what public software does.

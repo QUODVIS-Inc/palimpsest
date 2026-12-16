@@ -63,3 +63,15 @@ equivalence conditions (H5 in `H456.md`). Both are currently supported by one ca
 
 At minimum: (1) a documented real workflow in which renewal is per-record and capacity-limited; (2) measured
 values or published ranges for that capacity; (3) a third-party run of the artefact. None of the three is in hand.
+
+## Update after Directive 5.2, P1-B
+
+| Statement | Novelty status |
+| -- | -- |
+| Smallest-first is good when a deadline is short and cost scales with size | **None.** Textbook for a known deadline; universal-sequencing literature for an unknown one (doi:10.1145/2422436.2422490) |
+| The cost-aware ratio rule | **None.** A WSPT-shaped rule |
+| Prediction error does not order decision loss | **None.** Premise of decision-focused learning (doi:10.1287/mnsc.2020.3922) |
+| Which RFC 4998 operation a size-aware order can affect at all (hash-tree renewal, not timestamp renewal) | Follows from reading the standard. Useful, not a research contribution on its own |
+| Measured, calibrated regime map: when ordering, an earlier start, or more throughput is the effective lever for hash-tree renewal | **The remaining candidate.** Not located in the works read. Currently rests on one host, a non-archival size sample and simulated deadlines |
+
+No algorithmic contribution is claimed.
