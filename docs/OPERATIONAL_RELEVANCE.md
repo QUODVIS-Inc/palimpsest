@@ -65,6 +65,7 @@ absence.
 ## Update, Directive 5.3: the unit of commitment
 
 The table above asks whether an operator can choose the *order*. A prior question decides whether the order matters at
-all: when the new timestamp is obtained. BSI TR-03125 Anlage M.3 §2.4.4 describes hash-tree renewal as new hashes for all
-stored objects, one new tree, one closing timestamp. In that mode no object is protected until all are. Sources, levels of
+all: when the new evidence becomes usable. BSI TR-03125 Anlage M.3 requires re-hashing all covered objects and speaks of one
+or several hash trees (`STANDARDS_INTERPRETATION.md`). In the limiting case of one commitment for the whole archive, no
+object is protected until all are. Whether operating systems work that way was not established. Sources, levels of
 evidence and results are in `EVIDENCE_COMMITMENT.md`.

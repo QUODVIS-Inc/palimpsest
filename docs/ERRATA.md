@@ -269,3 +269,27 @@ to 1e-9 on some machines and differs on others by up to about 0.02 points (seen 
 commit: one passed, one failed). The published script and file are left unchanged. `check_results.py` compares the
 scenario B and C cells of that file to 0.1 and everything else as before. PAL-40 and PAL-45 break ties by file
 position and are compared at full precision. Numbers from those cells that are quoted to one decimal can move in that decimal. No conclusion depends on this.
+
+## Unreleased — TR-03125 read as mandating a single commitment (PAL-48)
+
+**Overstated.** Documents and the report of Directive 5.3 described TR-03125 hash-tree renewal as one tree and one closing
+timestamp for the whole archive, and listed that structure as required by the guideline. The text requires re-hashing all
+covered objects and speaks of one or several hash trees. Whole-archive commitment is now presented as a limiting case
+motivated by the guideline. No computation changes. See `STANDARDS_INTERPRETATION.md`. (The PAL-42 entry above is kept as
+written.)
+
+## Unreleased — random unit order quoted from a single draw (PAL-49)
+
+**Unrepresentative.** For fixed units (PyPI projects, host profile, lambda = 2) a random unit order was reported to protect
+25.0% of objects, against 95.2% for ordering by processing time per file. 25.0% was one draw. Over 2,000 unit orders the
+mean is 47.7% and 95% of orders lie between 12.3% and 84.6%. `results/pal42.json` is unchanged and correct for that draw.
+See `REFERENCE_ORDER_AUDIT.md`.
+
+## Unreleased — the 0.1 comparison tolerance was not unit-safe (PAL-50)
+
+**Weak check, now removed.** The tolerance introduced for scenario B and C cells of `pal31_calibrated.json` was applied to
+every float in those cells, including utilities stored as fractions, so an error of up to 10 percentage points in such a
+field would have passed CI. The cause of the original mismatch is now identified: it reproduces on one machine by
+disabling AVX-512 in numpy, and it is a change of input assignment (tied sizes), not rounding. The historical file is
+frozen by digest, `results/pal31_calibrated_v2.json` replaces it for new work, and tolerances are by unit. See
+`RESULT_TOLERANCES.md`. The largest change in any cell's mean smallest-first gain between the two files is 0.0006 points.

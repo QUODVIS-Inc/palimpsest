@@ -235,6 +235,22 @@
         "results/pal31_calibrated.json": "b2856371f10a426a68c0a3bd5723af221eb37e549bd9deca61f540509100b97c"
       }
     },
+    "pal31_calibrated_v2": {
+      "command": "python scripts/pal31_calibrated_v2.py",
+      "seeds": {
+        "cells": 39
+      },
+      "inputs": {
+        "scripts/pal31_calibrated_v2.py": "378a76de518ee56f5b3e90ebbc9fe469c0ac82dace31255371ecf37fdea1fcba",
+        "scripts/pal31_calibrated.py": "4807121eeeb3c17fdae9c2e4fd98593a72c80f621c7f56d06c6fec4d02636c16",
+        "scripts/regime.py": "4482636a8d3cab70ad86a5a13c88a57ab48a040a1fedbb5a8631c441fb24940b",
+        "data/pypi_sample/files.csv": "767573b789e042cc6a88ce40e3b6f02c6ccf13c3842fb0801187a84e9d07f09d",
+        "results/pal25.json": "0abc97ac5482872516b394da67ced43ff4676a5a5b597bd160aacdf1320bde3b"
+      },
+      "output": {
+        "results/pal31_calibrated_v2.json": "15f313056dc8419939d234ab2d088698a21af2e40f1c60aa12b603da29a2a936"
+      }
+    },
     "pal31_controls": {
       "command": "python scripts/pal31_controls.py",
       "seeds": "none (exact)",
@@ -272,6 +288,7 @@
       "inputs": {
         "scripts/pal40.py": "ed08da4a556cb3d8ac13d7158a68810048d1b3e58ea16967c278e74228216ea3",
         "scripts/pal31_calibrated.py": "4807121eeeb3c17fdae9c2e4fd98593a72c80f621c7f56d06c6fec4d02636c16",
+        "results/pal31_calibrated.json": "b2856371f10a426a68c0a3bd5723af221eb37e549bd9deca61f540509100b97c",
         "scripts/regime.py": "4482636a8d3cab70ad86a5a13c88a57ab48a040a1fedbb5a8631c441fb24940b",
         "data/pypi_sample/files.csv": "767573b789e042cc6a88ce40e3b6f02c6ccf13c3842fb0801187a84e9d07f09d",
         "results/pal25.json": "0abc97ac5482872516b394da67ced43ff4676a5a5b597bd160aacdf1320bde3b"
@@ -364,6 +381,27 @@
       },
       "output": {
         "results/pal45.json": "1142a54166183077e9da9bdae1d0323f2b77426b122260a6505d724007c0b561"
+      }
+    },
+    "pal49": {
+      "command": "python scripts/pal49.py",
+      "seeds": {
+        "object_orders": "[49, k]",
+        "unit_orders": "[4902, k]",
+        "orders": 2000,
+        "historical": [
+          53,
+          43
+        ]
+      },
+      "inputs": {
+        "scripts/pal49.py": "ef4c695f973d321031878747ba5f7bad2b55f8fcbe27ee0f664a5b58458c8df0",
+        "scripts/regime.py": "4482636a8d3cab70ad86a5a13c88a57ab48a040a1fedbb5a8631c441fb24940b",
+        "data/pypi_sample/files.csv": "767573b789e042cc6a88ce40e3b6f02c6ccf13c3842fb0801187a84e9d07f09d",
+        "results/pal25.json": "0abc97ac5482872516b394da67ced43ff4676a5a5b597bd160aacdf1320bde3b"
+      },
+      "output": {
+        "results/pal49.json": "057d647997f163b6d8ef0c0b8733d5713e9ac466a7e3e9216707cb51fe2b5037"
       }
     }
   }

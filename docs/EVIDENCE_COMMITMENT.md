@@ -5,10 +5,14 @@ Written 2026-12-16. Read this before any result about renewal order.
 ## Summary
 
 Re-hashing an object protects nothing by itself. The object is protected when a new archive timestamp covering it
-exists. Every renewal-order result in this repository up to Directive 5.2 assumed that this happens object by object.
-The German federal guideline for this operation describes the opposite: one new tree over all stored objects, closed by
-one timestamp. **For an archive renewed that way, the order of objects does not change how many are protected at any
-break time** (with one exception below, through deletions).
+exists. Every renewal-order result in this repository up to Directive 5.2 assumed that this happens object by object. If
+instead renewed evidence for all objects becomes usable at one common commitment event, **the order of objects does not
+change how many are protected at any break time** (assumptions: `COMMITMENT_PROPOSITION.md`).
+
+We analyze whole-archive commitment as a limiting case motivated by the hash-tree renewal procedures described in BSI
+TR-03125. The guideline requires re-hashing all covered objects and speaks of one or several hash trees; it is not read
+here as mandating a single commitment. See `STANDARDS_INTERPRETATION.md`. (Corrected in Directive 6.0; the first version
+of this file stated the guideline's requirement more strongly.)
 
 ## Four structures
 
@@ -30,7 +34,7 @@ Three levels are kept apart: a standard **permits** it, a public library **can e
 | G1 | RFC 6283 §4.2.2 begins by selecting the archive objects to renew, and an evidence record belongs to one archive object. We read this as allowing a renewal that covers one object. RFC 4998 §5.2 is worded in terms of the objects referred to by the initial Archive Timestamp; we read it the same way for a record over one object, with less confidence | Bouncy Castle `bf18de6`: `ERSEvidenceRecord.generateHashRenewalRequest` and `renewHash` take one `ERSData` | No. One timestamp per object is at odds with RFC 4810 §5 (minimise the number of timestamps) | **Not established** |
 | G2 | Yes: a data object group is hashed and proved as a unit (RFC 4998 §4.2, RFC 6283) | Bouncy Castle: the `ERSData` can be a group | Not examined separately | **Not established** |
 | G3 | Sharing one new timestamp among several objects through reduced hash trees is the normal construction in both RFCs. Renewing an archive in several instalments is not forbidden by the clauses read and not described by them either | Requires integrator code | Not as such. TR-03125 foresees separate hash trees for separate tenants, which partitions an archive by owner | **Not established** |
-| G4 | Yes | Yes | **Yes.** BSI TR-03125 Anlage M.3 (ArchiSig), §2.4.4 and A4.8-1: new hash values for all archive objects held in the storage and covered by the middleware, entered into a new hash tree, which is then closed with a qualified timestamp. The same section notes that protection is incomplete until the whole renewal has finished, that this can take months for very large archives, and recommends parallel trees with different hash algorithms | Conforming products exist; **no measurement of a renewal was found** |
+| G4 | Yes | Yes | **Not as a mandate.** TR-03125 M.3 requires new hash values for all covered archive objects (A4.8-1), speaks of one or several hash trees (§4.8), warns of a protection gap while renewal runs and recommends redundant trees (§2.4.4). G4 is a limiting case motivated by this text | Conforming products exist; **no measurement of a renewal and no observation of its commitment structure was found** |
 
 ### How these sources were read
 
@@ -60,8 +64,11 @@ Host profile (read + hash measured on one VM, size-dependent share 0.97):
 
 High-latency profile (200 ms per object, share 0.07): G1 gains 1.1 to 3.9 points, G4 gains 0.
 
-G2, with the 1,500 PyPI projects as units, host profile, lambda = 2: random unit order protects 25.0%; ordering units
-by processing time per file protects 95.2%; changing only the order *inside* units changes nothing.
+G2, with the 1,500 PyPI projects as units, host profile, lambda = 2: ordering units by processing time per file protects
+95.2%; a random unit order protects 47.7% on average over 2,000 orders (95% of orders between 12.3% and 84.6%); changing
+only the order *inside* units changes nothing. The 25.0% first reported for a random unit order was a single draw
+(PAL-49, `REFERENCE_ORDER_AUDIT.md`). The "size-free order" of the table above is one size-independent random order
+(seed 53); the mean gain over 2,000 orders at lambda = 2 is +47.0 for G1.
 
 The expectation written down beforehand that the G3 gain shrinks as B grows was **not** borne out: at B = 10,000 (five
 batches) it is larger than G1 at lambda up to 1.5. With few, large batches the size-aware order also moves whole batch

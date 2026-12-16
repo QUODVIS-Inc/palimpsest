@@ -1,17 +1,18 @@
 # Research status
 
-Last updated 2026-12-16 (Directive 5.3: PAL-39 to PAL-47; all exploratory). One page: what is established, at what strength, and
+Last updated 2026-12-16 (Directive 6.0: PAL-48 to PAL-52; all exploratory). For the short paper start at `PAPER_EVIDENCE.md`. One page: what is established, at what strength, and
 what is not.
 
-**Read first.** Results about renewal *order* assume that new evidence is committed per object, per unit or per batch. BSI
-TR-03125 describes hash-tree renewal as one tree over the whole archive, closed by one timestamp. For an archive renewed
-that way, reordering objects changes nothing unless deletions shorten the pass. See `EVIDENCE_COMMITMENT.md`.
+**Read first.** Results about renewal *order* assume that new evidence becomes usable per object, per unit or per batch. If
+it becomes usable for the whole archive at one commitment event, reordering objects changes nothing under the assumptions
+in `COMMITMENT_PROPOSITION.md`. Whole-archive commitment is a limiting case motivated by BSI TR-03125, not a structure the
+guideline is shown to mandate (`STANDARDS_INTERPRETATION.md`).
 
 ## Established in the model
 
 | Claim | Kind of evidence | Where | Reproduce |
 | --- | --- | --- | --- |
-| What reordering is worth depends on when evidence is committed: at lambda = 2 on observed sizes, +46 points with per-object commitment or batches of 1,000, and exactly 0 with one commit for the whole archive | **Exploratory** semi-synthetic runs + elementary argument + a counterexample for the deletion exception | `docs/EVIDENCE_COMMITMENT.md`, `results/pal42.json` | `python scripts/pal42.py` |
+| What reordering is worth depends on when evidence is committed: at lambda = 2 on observed sizes, +47 points on average over 2,000 size-independent reference orders with per-object commitment or batches of 1,000 (`docs/REFERENCE_ORDER_AUDIT.md`), and exactly 0 with one commit for the whole archive | **Exploratory** semi-synthetic runs + elementary argument + a counterexample for the deletion exception | `docs/EVIDENCE_COMMITMENT.md`, `results/pal42.json` | `python scripts/pal42.py` |
 | With measured read+hash speed and no renormalisation, the 41,000-file sample needs about 2 minutes and ordering is worth 0; double-digit gains need roughly 10^7 objects with a 1-hour window or 10^9 with a week | **Exploratory**; sizes observed or resampled, one host measured | `docs/PHYSICAL_CALIBRATION.md`, `results/pal39.json` | `python scripts/pal39.py` |
 | The best order for objects, for bytes and for complete groups is a different order | **Exploratory**, six orders, one sample | `docs/OBJECTIVE_DEPENDENCE.md`, `results/pal43.json` | `python scripts/pal43.py` |
 | Size-dependent share and lambda do not determine the gain of smallest-first: at the same values it is +46 on observed sizes, +10 on uniform sizes, 0 on constant sizes | **Exploratory**, counterexamples | `docs/REGIME_MAP.md`, `results/pal45.json` | `python scripts/pal45.py` |
