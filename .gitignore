@@ -15,6 +15,7 @@ results/*
 !results/pal29.json
 !results/pal30.json
 !results/pal31.json
+!results/pal31_calibrated.json
 !results/pal32.json
 !results/pal33.json
 !results/pal34.json
