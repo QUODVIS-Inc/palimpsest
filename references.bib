@@ -1,0 +1,206 @@
+% References for Palimpsest. Every entry was checked against the publisher's or the IETF's own page
+% during the literature review of 2026-12-16; none is reproduced from memory. Where a status is
+% uncertain it is stated in a note rather than guessed.
+
+@article{mosca2018,
+  author  = {Michele Mosca},
+  title   = {Cybersecurity in an Era with Quantum Computers: Will We Be Ready?},
+  journal = {IEEE Security \& Privacy},
+  volume  = {16},
+  number  = {5},
+  pages   = {38--41},
+  year    = {2018},
+  doi     = {10.1109/MSP.2018.3761723},
+  note    = {States the inequality X + Y > Z as a planning trigger for an organisation's own
+             migration. Does not address copies held by other parties, and is not offered as an
+             estimator of residual exposure.}
+}
+
+@techreport{nistir8547,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Transition to Post-Quantum Cryptography Standards},
+  number      = {NIST IR 8547},
+  institution = {NIST},
+  year        = {2026},
+  doi         = {10.6028/NIST.IR.8547},
+  note        = {Final, published 27 October 2026, replacing the initial public draft of
+                 November 2024. Quantum-vulnerable public-key algorithms are deprecated after 2030
+                 and disallowed under NIST standards and guidelines after 2035, at every key size.}
+}
+
+@techreport{nistcswp39,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Considerations for Achieving Crypto Agility: Strategies and Practices},
+  number      = {NIST CSWP 39upd1},
+  institution = {NIST},
+  year        = {2026},
+  note        = {Final, 29 June 2026.}
+}
+
+@techreport{rfc3161,
+  author      = {C. Adams and P. Cain and D. Pinkas and R. Zuccherato},
+  title       = {Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)},
+  number      = {RFC 3161},
+  institution = {IETF},
+  year        = {2001},
+  doi         = {10.17487/RFC3161},
+  note        = {Proposed Standard; updated by RFC 5816.}
+}
+
+@techreport{rfc4810,
+  title       = {Long-Term Archive Service Requirements},
+  number      = {RFC 4810},
+  institution = {IETF},
+  year        = {2007},
+  doi         = {10.17487/RFC4810},
+  note        = {Informational. The requirements RFC 4998 and RFC 6283 are written against.}
+}
+
+@techreport{rfc4998,
+  author      = {T. Gondrom and R. Brandner and U. Pordesch},
+  title       = {Evidence Record Syntax (ERS)},
+  number      = {RFC 4998},
+  institution = {IETF},
+  year        = {2007},
+  doi         = {10.17487/RFC4998},
+  note        = {Standards Track, August 2007. Archive Timestamps over single objects or hash trees
+                 of object groups, with two renewal modes: Timestamp Renewal and Hash-Tree Renewal.
+                 Explicitly does not specify a protocol for interacting with an archive.}
+}
+
+@techreport{rfc6283,
+  author      = {A. Jerman Blazic and S. Saljic and T. Gondrom},
+  title       = {Extensible Markup Language Evidence Record Syntax (XMLERS)},
+  number      = {RFC 6283},
+  institution = {IETF},
+  year        = {2011},
+  doi         = {10.17487/RFC6283},
+  note        = {Standards Track, July 2011. The same problem as RFC 4998 in XML; not a direct
+                 transformation of the ASN.1 syntax.}
+}
+
+@techreport{rfc5276,
+  title       = {Using the Server-Based Certificate Validation Protocol (SCVP) to Convey Long-Term
+                 Evidence Records},
+  number      = {RFC 5276},
+  institution = {IETF},
+  year        = {2008},
+  doi         = {10.17487/RFC5276},
+  note        = {Proposed Standard, August 2008.}
+}
+
+@techreport{etsi119511,
+  author      = {{ETSI}},
+  title       = {Electronic Signatures and Trust Infrastructures (ESI); Policy and security
+                 requirements for trust service providers providing long-term preservation of
+                 digital signatures or general data using digital signature techniques},
+  number      = {TS 119 511 V1.2.1},
+  institution = {ETSI},
+  year        = {2025},
+  note        = {Version 1.2.1, October 2025, superseding V1.1.1 (2019-06). Builds on
+                 ETSI EN 319 401. States policy requirements, not how to meet them.}
+}
+
+@techreport{etsi119512,
+  author      = {{ETSI}},
+  title       = {Electronic Signatures and Infrastructures (ESI); Protocols for trust service
+                 providers providing long-term data preservation services},
+  number      = {TS 119 512 V1.2.1},
+  institution = {ETSI},
+  year        = {2023},
+  note        = {Version 1.2.1, May 2023. Complements TS 119 511.}
+}
+
+@inproceedings{lincos2017,
+  author    = {Johannes Braun and Johannes Buchmann and Denise Demirel and Mikio Fujiwara and
+               Matthias Geihs and Shiho Moriai and Masahide Sasaki and Atsushi Waseda},
+  title     = {{LINCOS}: A Storage System Providing Long-Term Integrity, Authenticity, and
+               Confidentiality},
+  booktitle = {Proceedings of the 2017 ACM Asia Conference on Computer and Communications Security
+               (AsiaCCS)},
+  year      = {2017},
+  doi       = {10.1145/3052973.3053043},
+  note      = {Full paper also at IACR ePrint 2016/742. Proactive secret sharing for
+               confidentiality at rest, the COPRIS integrity scheme with information-theoretically
+               hiding commitments, and quantum key distribution with one-time-pad encryption for
+               the private channels.}
+}
+
+@article{elsa2020,
+  author  = {Matthias Geihs and Johannes Buchmann},
+  title   = {{ELSA}: efficient long-term secure storage of large datasets},
+  journal = {EURASIP Journal on Information Security},
+  year    = {2020},
+  doi     = {10.1186/s13635-020-00108-9},
+  note    = {Renewable vector commitments with renewable timestamps and proactive secret sharing.
+             Author list taken from the journal page; verify before submission.}
+}
+
+@article{gridpqcgraph2026,
+  title   = {Explainable temporal relational learning for constraint-aware {PQC} migration in a
+             constructed energy-sector benchmark},
+  journal = {Discover Artificial Intelligence},
+  year    = {2026},
+  doi     = {10.1007/s44163-026-02760-5},
+  note    = {GridPQC-Graph. A constructed energy-sector benchmark of 769 assets, 5,242 directed
+             relations and 110,736 controlled trials; 53 time-indexed features into calibrated
+             histogram gradient boosting; average precision 0.8884 and Brier score 0.1178 on a
+             held-out 300-bus case over 20 seeds; the planner retires 0.3210 +/- 0.0351 of initial
+             indexed exposure. The paper states its graph is too small to establish large-network
+             runtime scaling.}
+}
+
+@misc{pqcmigratebench2026,
+  author = {Krishna Upadhyay and Daniel Liu and A. B. Siddique and Umar Farooq},
+  title  = {{PQCMigrate-Bench}: Can {LLM} Agents perform Real-World Post-Quantum Cryptographic
+            Migrations?},
+  year   = {2026},
+  eprint = {2612.06106},
+  archivePrefix = {arXiv},
+  note   = {22 tasks from 17 open-source repositories in nine languages, graded by hidden tests,
+            with migrated software required to stay compatible with classical peers. Preprint;
+            peer-review status not established here.}
+}
+
+@inproceedings{abc2025,
+  author    = {Yuxuan Zhu and others},
+  title     = {Establishing Best Practices for Building Rigorous Agentic Benchmarks},
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025),
+               Datasets and Benchmarks Track},
+  year      = {2025},
+  eprint    = {2507.02825},
+  archivePrefix = {arXiv},
+  note      = {The Agentic Benchmark Checklist. Of ten benchmarks assessed, seven had task-validity
+               flaws, seven outcome-validity flaws, and all ten reporting limitations. A do-nothing
+               agent passes 38 percent of tau-bench Airline tasks. Full author list not transcribed
+               here; complete it from the proceedings before submission.}
+}
+
+@misc{constructvalidity2025,
+  title  = {Measuring what Matters: Construct Validity in Large Language Model Benchmarks},
+  year   = {2025},
+  eprint = {2511.04703},
+  archivePrefix = {arXiv},
+  note   = {Systematic review of 445 LLM benchmarks by 29 expert reviewers; about 53.4 percent
+            explicitly discuss construct validity.}
+}
+
+@misc{raji2021,
+  author = {Inioluwa Deborah Raji and Emily M. Bender and Amandalynne Paullada and
+            Emily Denton and Alex Hanna},
+  title  = {{AI} and the Everything in the Whole Wide World Benchmark},
+  year   = {2021},
+  eprint = {2111.15366},
+  archivePrefix = {arXiv}
+}
+
+@misc{pqcplan2026,
+  author = {C. Yanes-Perez and P. Caballero-Gil and H. Reboso-Morales},
+  title  = {Scheduling the Migration of Cryptographic Assets to Post-Quantum Cryptography to
+            Minimise Quantum Exposure},
+  year   = {2026},
+  note   = {Models PQC migration as a multi-mode multi-skill resource-constrained project
+            scheduling problem minimising expected quantum exposure accumulated until each asset is
+            switched over; serial SGS with priority rules, simulated annealing and CP-SAT. Stated by
+            its repository as submitted to IEEE TIFS; not verified as published.}
+}
