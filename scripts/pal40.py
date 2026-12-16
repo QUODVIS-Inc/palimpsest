@@ -48,7 +48,7 @@ def cell(rng, sizes, kinds, a, b, scenario, lam):
         size, kind = sizes[pick], kinds[pick]
         cost = a + b * size
         p = C.PASS * cost / cost.sum()
-        expiry = C.deadlines(rng, scenario, size, kind)
+        expiry = C.deadlines(rng, scenario, R.tie_free(size), kind)
         created = rng.uniform(-10, 0, C.N)
         train = rng.uniform(.5 * w, 1.5 * w, C.TRAIN)
         test = rng.uniform(.5 * w, 1.5 * w, C.TEST)

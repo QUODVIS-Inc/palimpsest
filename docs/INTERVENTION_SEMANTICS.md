@@ -15,7 +15,7 @@ could therefore re-hash objects that did not exist yet: up to 33% of the objects
 
 Both assume the operator chose to start before any public warning existed. How they would know is not modelled.
 
-**Result.** On all 60 predeclared cells, S reproduces the committed numbers exactly, and **G gives the same numbers as
+**Result.** On all 60 predeclared cells, S reproduces the committed numbers to within 0.001 points (the difference is the tie-breaking among equal file sizes, fixed here; see ERRATA), and **G gives the same numbers as
 S**. The defect did not move any recorded result. The reason: objects were created over the 10 years before the warning,
 so there was always other work to do, and every object that had to wait was caught up before the earliest possible
 break. The same objects were done by the time it mattered, in a different order.

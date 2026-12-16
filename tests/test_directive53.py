@@ -71,6 +71,15 @@ def test_without_creation_constraints_the_scheduler_equals_the_old_one_including
         assert np.allclose(pal40.commits_available(o, p, e, np.full(30, -99.), 0.), C.commits(o, p, e))
 
 
+def test_tie_free_ranks_fix_the_deadlines_whatever_the_sort_does_with_equal_sizes():
+    size = np.repeat([10., 20., 30.], 200)
+    r = R.tie_free(size)
+    assert r.tolist() == list(range(600))
+    a = C.deadlines(np.random.default_rng(0), "B", r, None)
+    b = C.deadlines(np.random.default_rng(0), "B", r.astype(float) * 7 + 3, None)
+    assert np.array_equal(a, b)
+
+
 # ------------------------------------------------------------------ PAL-42: commitment structures
 def test_commit_times_by_structure():
     t, o = np.array([1., 2., 3., 4.]), np.arange(4)

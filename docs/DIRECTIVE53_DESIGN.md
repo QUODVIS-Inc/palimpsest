@@ -115,3 +115,7 @@ the headline and no feature is added to work around it.
 3. **PAL-45 under G2**: "smallest-first" and "largest-first" are not defined for units with several members. The
    size-aware rule used is units in ascending processing time per unit of the objective (per file for U1, per byte
    for U2). Members inside a unit are in file order.
+4. **PAL-40 and PAL-45 deadlines**: found by CI after the results were first committed. `pal31_calibrated.deadlines`
+   ranks file sizes with numpy's default sort, so which of two equally large files gets the earlier deadline depends
+   on the CPU. The new scripts pass it ranks with ties broken by file position. This moves PAL-40's arm S by at most
+   0.001 points from the older committed values. No conclusion changes.

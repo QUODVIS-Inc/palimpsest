@@ -25,6 +25,14 @@ def load():
     return size, project
 
 
+def tie_free(size):
+    """Ranks of the sizes with ties broken by position.
+
+    pal31_calibrated.deadlines ranks sizes with numpy's default sort, whose order among equal sizes depends on the CPU.
+    Passing it these ranks instead of the sizes gives the same deadlines on every machine."""
+    return np.argsort(np.argsort(size, kind="stable"))
+
+
 def lef_order(n, seed=53):
     """Latest-expiration-first when retention ends are independent of size."""
     return np.argsort(-np.random.default_rng(seed).uniform(.5, 20., n), kind="stable")

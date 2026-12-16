@@ -82,7 +82,7 @@ def retention(size):
                 s = size[rng.integers(0, len(size), n)]
                 t = a + b * s
                 t = C.PASS * t / t.sum()
-                expiry = C.deadlines(rng, scenario, s, None)
+                expiry = C.deadlines(rng, scenario, R.tie_free(s), None)
                 w = C.PASS / lam
                 zs = R.GRID * w
                 one = np.ones(n)
