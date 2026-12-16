@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — PR 6: literature review and novelty assessment
+
+`docs/RELATED_WORK.md`, `docs/NOVELTY_MATRIX.md`, `references.bib`. Every document checked against the
+publisher's or the IETF's own page; nothing cited from memory; uncertain statuses stated rather than
+guessed, and a test enforces that.
+
+**The review went against the project.** LINCOS (AsiaCCS 2017) and ELSA (2020) already combine long-term
+integrity and confidentiality with information-theoretic guarantees. GridPQC-Graph (Discover AI 2026,
+769 assets, 110,736 trials, held-out topology testing) already does constrained PQC migration planning on a
+constructed benchmark. pqcplan already models capacity-limited migration as a resource-constrained
+scheduling problem — the analysis Phase D proposed to derive. PQCMigrate-Bench (arXiv 2612.06106) already
+benchmarks LLM agents on real PQC migrations. RFC 4998 already specifies timestamp and hash-tree renewal
+normatively, and NIST IR 8547 became **final on 27 October 2026**.
+
+What survives is methodological: the dominance theorem with its necessity analysis, and the
+analytic/simulation equivalence conditions. Both apply to the competing works as readily as to this one.
+
+
 ## Unreleased — PR 5: measurement corrections and methodological audit
 
 Answers PAL-07 to PAL-11 of the second review and Directive 3.0's Phase A.

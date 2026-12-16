@@ -14,6 +14,21 @@ perfect-foresight choice and the split manifest hash. The full run files are lar
 (`bash scripts/reproduce.sh`), so they are not committed; the summary is everything the tables and figures in
 this document are computed from.
 
+## The literature review changed the picture
+
+`docs/RELATED_WORK.md` and `docs/NOVELTY_MATRIX.md`, written after the second review, found that most of
+what this project presents as its subject is occupied: **LINCOS** (AsiaCCS 2017) and **ELSA** (2020) already
+protect long-term integrity and confidentiality together with information-theoretic guarantees;
+**GridPQC-Graph** (2026) already does constrained PQC migration planning on a constructed benchmark with
+held-out topology evaluation; **pqcplan** already models capacity-limited migration as a scheduling problem;
+**PQCMigrate-Bench** (2026) already benchmarks agents on real PQC migrations; and **RFC 4998** already
+specifies the renewal mechanism the integrity track models.
+
+What that leaves is narrower than the project has been describing, and it is methodological rather than
+archival: the dominance theorem with its necessity analysis, and the conditions under which a closed form
+must reproduce an event-level simulator. Both apply to the competitors above as readily as to this
+benchmark, which is how they can be tested outside it.
+
 ## Verdicts
 
 | | question | verdict | where |
