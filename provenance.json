@@ -1,10 +1,10 @@
 {
  "provenance_version": "1",
  "palimpsest": "1.1.0",
- "recorded_utc": "2026-12-15T23:47:16Z",
+ "recorded_utc": "2026-12-16T00:24:15Z",
  "git": {
-  "commit": "313ab983ffa4ce7471915ef2d51ca70abbca749f",
-  "describe": "v1.1.0-16-g313ab98",
+  "commit": "2740b0022ffef1c5832b297398817e0eefff2ce9",
+  "describe": "v1.1.0-20-g2740b00",
   "dirty": true
  },
  "python": "3.13.18",
@@ -70,8 +70,8 @@
    "command": "python -m palimpsest.stress --schemes all+agents"
   },
   "STRESS_INTEGRITY.md": {
-   "sha256": "9790a4c60b9f1e60332913e5fe17bdccaa4b3d452732a6f5adbdef876818ad75",
-   "bytes": 6517,
+   "sha256": "5e7572db8a4c7b73e720ee66c295e2259ecf03345f47636c9e69b7a4e4e8876d",
+   "bytes": 7067,
    "command": "python -m palimpsest.stress_integrity"
   },
   "STRESS_PROTOCOL.md": {
