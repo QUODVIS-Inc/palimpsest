@@ -66,12 +66,13 @@ def usable(c, y, z):
     return y == c if c >= z else c <= y < z
 
 
-def simulate(model, order, policy, z, lead, C, lag, R, readiness="external"):
-    """Records kept per cohort, as {creation year: count}."""
+def simulate(model, order, policy, z, lead, C, lag, R, readiness="external", years=None):
+    """Records kept per cohort, as {creation year: count}. `years` overrides the policy's renewal years."""
     legacy, safe = cohorts_of(model, z)
     d = MODELS[model]
     until = z + d if isinstance(d, int) else z
-    years = renewal_years(policy, z, lead, lag, until, readiness)
+    if years is None:
+        years = renewal_years(policy, z, lead, lag, until, readiness)
     kept = {c: (N if c + R <= HORIZON else 0) for c in safe}
     for c in legacy:
         kept[c] = 0 if needs_token(c, z, R) or c + R > HORIZON else N
