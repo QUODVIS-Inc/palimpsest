@@ -47,6 +47,9 @@ paid API/GPU use without the PI's decision. Hugging Face sync is on hold. No pat
 GitHub pull requests #1–#5 exist. The merge commits titled "Merge pull request #6" and "#7" were made locally and have
 no corresponding GitHub pull request. Do not cite them as PRs.
 
+The correctness review of 2026-12-16 (planned as "PR 8") is GitHub pull request **#6**, because that was the next free
+number. It is unrelated to the local merge commit titled "#6".
+
 ## Next, in order
 
 1. **Scope the capacity model against a real workflow.** Find a documented process in which renewal is per record
