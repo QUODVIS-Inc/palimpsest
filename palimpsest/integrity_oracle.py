@@ -251,65 +251,65 @@ def evaluate(ar, policy_name, attacked_share=0.05):
 def analytic_exact(ar, policy_name):
     """The fraction with an unbroken chain, by counting rather than replay, honouring the renewal order.
 
-    Still arithmetic over (creation years x renewal years), with no record objects and no replay: the
-    archive is carried as a count per creation year. This is the integrity analogue of
-    `palimpsest.rules.analytic_exact`, and H5's question — when does a closed form reproduce an
-    event-level simulation — is asked of the integrity track here rather than assumed.
+    Arithmetic over (creation years x renewal years), with no record objects and no replay: the archive is
+    carried as a count of not-yet-renewed records per creation year. It equals `evaluate(...)
+    ["evidence_continuity"]` under the assumptions of Theorem I1 in `docs/INTEGRITY_THEORY.md`: distinct
+    creation years, only the starting algorithms can break, and every retention period ends within the
+    horizon. The proof is that records of one creation year are exchangeable and both renewal orders sort
+    by creation year first, so the replay's state lumps exactly onto the per-year counts.
+
+    Two defects were fixed here under PAL-16: post-break renewal years gave their whole budget to the
+    cohort created that year, although older unrenewed records are ahead of it in the queue; and the
+    `after-break` schedule ignored whether the timestamp authority was ready.
     """
     z = ar.breaks.first()
     per_year = ar.n_records // len(ar.create_years) if ar.create_years else 0
-    if z is None or not ar.n_records:
+    cohorts = [c for c in ar.create_years if 0 <= c < ar.horizon]
+    n = per_year * len(cohorts)
+    if not n:
+        return 0.0
+    if z is None:
         return 1.0
     ready = _tsa_ready_year(ar, (ar.next_sig, ar.next_hash))
-    years = _renewal_years(ar, policy_name, z, ready)
-    # A record first anchored under the new algorithms in the year it was created never depended on the
-    # old ones, so it is covered whatever the break year. This matters only for records created at or
-    # after the break, which an archive renewing late still protects going forward.
-    late = {c for c in ar.create_years if c in _all_renewal_years(ar, policy_name, ready) and c >= z}
-    outstanding = {c: per_year for c in ar.create_years}
-    renewed = {c: 0 for c in ar.create_years}
-    # Renewal years before the break repair any record already in the archive. A renewal in the very year
-    # a record is created also covers it even after the break, because that record never depended on the
-    # old algorithms; those years are added and restricted to their own creation year.
-    schedule = [(y, None) for y in years] + [(c, c) for c in sorted(late)]
-    for y, only in sorted(schedule):
+    order = [c for c in _order(ar, z) if c in cohorts]
+    outstanding = {c: per_year for c in cohorts}
+    covered = {c: 0 for c in cohorts}
+    for y in sorted(_all_renewal_years(ar, policy_name, ready)):
         budget = ar.capacity_per_year
-        for c in _order(ar, z):
+        for c in order:
             if budget <= 0:
                 break
-            if c > y or (only is not None and c != only):
+            if c > y:
                 continue
             take = min(budget, outstanding[c])
             outstanding[c] -= take
-            renewed[c] += take
             budget -= take
-    kept = 0
-    for c in ar.create_years:
-        if c + ar.retention_years <= z:
-            kept += per_year            # anchored under the new algorithms at birth, or expired in time
-        else:
-            kept += renewed[c]
-    return kept / ar.n_records
+            # A link helps if it is laid before the break on a record that predates the break, or in the
+            # creation year of a record born at or after it. Any other renewal spends budget for nothing.
+            if (c < z and y < z) or (c >= z and y == c):
+                covered[c] += take
+    kept = sum(per_year if (c < z and c + ar.retention_years <= z) else covered[c] for c in cohorts)
+    return kept / n
 
 
 def _all_renewal_years(ar, policy_name, ready):
-    """Every year the policy issues renewals, including after the break."""
+    """Every year in which the policy can issue renewals, including after the break."""
+    z = ar.breaks.first()
     if policy_name == "no-renewal":
-        return set()
-    if policy_name == "after-break":
-        z = ar.breaks.first()
-        return {y for y in range(z if z is not None else ar.horizon, ar.horizon) if not ar.tsa_down(y)}
-    if policy_name == "on-warning":
-        z = ar.breaks.first()
-        return {y for y in range(max(z - ar.advisory_lead, ready, 0), z) if not ar.tsa_down(y)}
-    if policy_name.startswith("deadline-"):
-        start = max(int(policy_name.rsplit("-", 1)[1]), ready, 0)
-        return {y for y in range(start, ar.horizon) if not ar.tsa_down(y)}
-    if policy_name.startswith("periodic-"):
+        ys = ()
+    elif policy_name == "after-break":
+        ys = range(z, ar.horizon) if z is not None else ()
+    elif policy_name == "on-warning":
+        falls = [b for b in list(ar.breaks.signature.values()) + list(ar.breaks.hash.values()) if b is not None]
+        ys = {y for b in falls for y in range(b - ar.advisory_lead, b)}
+    elif policy_name.startswith("deadline-"):
+        ys = range(int(policy_name.rsplit("-", 1)[1]), ar.horizon)
+    elif policy_name.startswith("periodic-"):
         every = int(policy_name.rsplit("-", 1)[1])
-        return {y for y in range(max(ready, 0), ar.horizon)
-                if y > 0 and y % every == 0 and not ar.tsa_down(y)}
-    return set()
+        ys = (y for y in range(ar.horizon) if y > 0 and y % every == 0)
+    else:
+        raise ValueError(policy_name)
+    return {y for y in ys if max(ready, 0) <= y < ar.horizon and not ar.tsa_down(y)}
 
 
 def _order(ar, z):
@@ -321,20 +321,7 @@ def _order(ar, z):
 
 def _renewal_years(ar, policy_name, z, ready):
     """The years in which a renewal operation can actually be issued, before the break."""
-    if policy_name in ("no-renewal", "after-break"):
-        return []
-    if policy_name == "on-warning":
-        start = max(z - ar.advisory_lead, ready, 0)
-        ys = range(start, z)
-    elif policy_name.startswith("deadline-"):
-        start = max(int(policy_name.rsplit("-", 1)[1]), ready, 0)
-        ys = range(start, z)
-    elif policy_name.startswith("periodic-"):
-        every = int(policy_name.rsplit("-", 1)[1])
-        ys = [y for y in range(max(ready, 0), z) if y > 0 and y % every == 0]
-    else:
-        return []
-    return [y for y in ys if not ar.tsa_down(y)]
+    return sorted(y for y in _all_renewal_years(ar, policy_name, ready) if y < z)
 
 
 def analytic_kept(ar, policy_name):

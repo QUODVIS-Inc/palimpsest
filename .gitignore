@@ -8,3 +8,4 @@ report/
 *.egg-info/
 .pytest_cache/
 leaderboard/agents/*/*/run.json
+!results/pal16.json
