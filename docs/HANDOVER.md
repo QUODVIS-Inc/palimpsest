@@ -72,8 +72,8 @@ number. It is unrelated to the local merge commit titled "#6".
 ## Next, in order
 
 1. Research Lead decides the output (paper, short paper, technical report, stop).
-2. Before any external write-up: a person with the BSI TR-03125 M.3 PDF checks section 2.4.4 and A4.8-1 end to end. It was
-   read here through search excerpts only.
+2. Before any submission: a person with the current BSI TR-03125 M.3 PDF checks section 2.4.4 and section 4.8 end to end,
+   and whether a version later than 1.3 is in force. See `STANDARDS_INTERPRETATION.md`.
 3. If the generalisation test goes ahead, review and freeze `CONFIRMATION_PROTOCOL_DRAFT.md` first. PAL-26 as previously
    proposed was not adopted and must not be run as is.
 4. The single most valuable new input would be a measured hash-tree renewal of an operating archive, with its commitment

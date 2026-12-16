@@ -82,6 +82,6 @@ No algorithmic contribution is claimed.
 | --- | --- |
 | Smallest-first maximises objects finished before an unknown common break time | Known scheduling fact. Not a contribution |
 | Regime map over lambda and phi | Descriptive. Useful as exposition; incomplete without size dispersion; not validated on held-out sources |
-| Renewal-order results for ERS are conditional on the evidence-commitment structure, and vanish for whole-archive renewal as described in TR-03125 | The strongest candidate. Elementary once stated; not found stated in a bounded search (`RELATED_WORK.md`, PAL-47). No priority claim |
+| Renewal-order results for ERS are conditional on the evidence-commitment structure, and vanish in the limiting case of a single commitment for the whole archive (a case motivated by TR-03125, not shown to be mandated by it) | The strongest candidate. Elementary once stated; not found stated in a bounded search (`RELATED_WORK.md`, PAL-47). No priority claim |
 | Object, byte and group objectives select different orders | Expected from scheduling theory; documented on one sample |
 | Reproducible benchmark, errata trail and tests | Software contribution, independent of the above |
