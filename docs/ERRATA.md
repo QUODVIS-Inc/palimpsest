@@ -1,5 +1,22 @@
 # Errata
 
+## Unreleased — the H2 split manifest was published as -0.00625 (PAL-12)
+
+**Wrong.** `results/h2_summary.json` recorded `"manifest": -0.00625`, and so did the Provenance section of
+`H2.md`. In `scripts/h2.py` the variable `mf` held the split hash and was then reused for the bootstrap mean
+of the feasible-only comparison; everything written after that line got the mean. The header of `H2.md`,
+written before the reuse, carried the correct hash. Present from `ebf939d`/`313ab98` through `cf96f46`.
+
+**Right.** `18e1de6c647325ddbb75c7a0fe15416d12cc5f1def9e3f34ac53109545e2ddf7`, recomputed from
+`palimpsest.envs.manifest`. Regenerating changed the manifest and the input digest that includes it, and
+nothing else: every per-environment row of `h2_summary.json` is identical and no reported result moved.
+
+**Why CI did not catch it.** `scripts/check_stale.py` reads a document's constants back from that document
+before recomputing its digest, so a corrupted constant agreed with itself. It now recomputes both split
+manifests. Separately, no committed code produced `h2_summary.json`; `scripts/h2.py` now writes it.
+
+**How it was found.** Independent review by the Research Lead. Regression tests: `tests/test_manifests.py`.
+
 ## Unreleased — "the two procedures chose the same menu item in 40 of 40"
 
 **Wrong.** `docs/FINDINGS.md` and the body of pull request #2 said the two primary selection procedures chose

@@ -78,6 +78,37 @@ def _h456_consts():
     return _doc_consts("H456.md", ["groups", "manifest", "min_useful_gain", "realisations"]) or {}
 
 
+def manifest_errors():
+    """PAL-12: the other constants are read back from the document, so a corrupted one agrees with itself.
+    A split manifest can be recomputed cheaply, so it is."""
+    import importlib.util
+    import json
+    import re
+    from collections import Counter
+
+    from palimpsest.envs import manifest
+    summ = json.loads((ROOT / "results" / "h2_summary.json").read_text())
+    want = manifest(dict(Counter(r["family"] for r in summ["confirmation"])))
+    spec = importlib.util.spec_from_file_location("_h456", ROOT / "scripts" / "h456.py")
+    h456 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h456)
+    h2doc = (ROOT / "H2.md").read_text()
+    found = {"results/h2_summary.json": (summ["manifest"], want)}
+    for label, text, pat, expected in (
+            ("H2.md header", h2doc, r"Split manifest `([^`]*)`", want),
+            ("H2.md provenance", h2doc, r"^  \* `manifest` = `([^`]*)`$", want),
+            ("H456.md provenance", (ROOT / "H456.md").read_text(), r"^  \* `manifest` = `([^`]*)`$", h456.manifest())):
+        m = re.search(pat, text, re.M)
+        found[label] = (m.group(1) if m else None, expected)
+    out = []
+    for label, (got, expected) in found.items():
+        if not (isinstance(got, str) and re.fullmatch(r"[0-9a-f]{64}", got)):
+            out.append(f"{label}: manifest is not a 64-character hex string: {got!r}")
+        elif got != expected:
+            out.append(f"{label}: manifest {got} does not match the regenerated split {expected}")
+    return out
+
+
 def main():
     bad = []
     for name, (mods, consts) in sorted(DOCS.items()):
@@ -95,7 +126,12 @@ def main():
     if bad:
         print("\nRegenerate the documents above, or explain the change. "
               "The command is in each document's Provenance section.", file=sys.stderr)
-    return 1 if bad else 0
+    errors = manifest_errors()
+    for e in errors:
+        print(f"MANIFEST  {e}", file=sys.stderr)
+    if not errors:
+        print("ok     split manifests match their regenerated values")
+    return 1 if bad or errors else 0
 
 
 if __name__ == "__main__":
