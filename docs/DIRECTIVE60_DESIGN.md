@@ -52,3 +52,9 @@ No new experiment. Counterexamples are two- or three-object instances written as
 ## Figures
 
 Four paper figures drawn from committed JSON only. Figure 2 shows the PAL-49 mean and order range, not the seed-53 value.
+
+## Deviations
+
+1. **PAL-49, added after the first run of arms 1-6.** The intervention comparison of PAL-41 (start 25% earlier, double
+   bandwidth, half overhead) is also evaluated over the same 2,000 orders, so that Figure 3 and Figure 2 are measured
+   against the same reference. The interventions themselves are unchanged. Nothing from arms 1-6 was altered.

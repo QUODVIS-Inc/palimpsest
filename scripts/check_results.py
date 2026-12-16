@@ -51,6 +51,7 @@ ARTIFACTS = {
     "pal43": {"inputs": ["scripts/pal43.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "random": 4301, "weights": 4302}},
     "pal44": {"inputs": ["scripts/pal44.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "file": 4401, "cluster": 4402, "tails": 4403}},
     "pal45": {"inputs": ["scripts/pal45.py", "scripts/pal31_calibrated.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "groups": 4501, "sizes": 4502, "retention": 4503}},
+    "pal49": {"inputs": ["scripts/pal49.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"object_orders": "[49, k]", "unit_orders": "[4902, k]", "orders": 2000, "historical": [53, 43]}},
 }
 PROVENANCE = ROOT / "results" / "PROVENANCE.json"
 
@@ -68,7 +69,7 @@ UNITS = [   # first match wins; matched against the JSON path
                       r"|^\$\.(grid|same_phi_same_lambda_different_sizes)\[\d+\]\.phi$"
                       r"|^\$\.skip_counterexample\.(processing_time|retention_end|break_time)"),
     ("points", r"points|_minus_|\.gain_(min|max)$"),
-    ("fraction", r"utility|\.u1[_.]|\.u_base$|\.phi($|\.)|share"),
+    ("fraction", r"utility|share_of_orders|\.u1[_.]|\.u_base$|\.phi($|\.)|share"),
 ]
 ABSOLUTE = {"points": 1e-8, "fraction": 1e-10}
 
