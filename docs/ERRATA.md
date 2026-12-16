@@ -202,3 +202,46 @@ defined in PAL-19 and PAL-21 it starts at `max(5, z - lead + lag)`, so it depend
 **Right.** Comparisons of `deadline-5` with `on-warning` are comparisons under warning-dependent service readiness. With
 a service ready by year 3, a true year-5 calendar policy gets 46.8% macro at-risk continuity against 32.9% for
 `on-warning`, where `deadline-5` gets 24.0% (`docs/TEMPORAL_RESOLUTION.md` section 3). No recorded number changes.
+
+## Unreleased — "the information needed is size" stated too broadly (PAL-32)
+
+**Overstated.** The P1-A report read the success of the size-aware rules as showing that object size is the information
+a planner needs.
+
+**Right.** On the synthetic PAL-31 archives, under the byte model, a ratio rule with size alone recovers most of the
+gain of that policy class (+15.7 points over no information). Under the record model size is worth nothing, under high
+fixed per-object cost it is worth close to nothing, and under a byte-weighted utility smallest-first is a bad rule. See
+`INFORMATION_SETS.md` and `EMPIRICAL_CALIBRATION.md`. No recorded number changes.
+
+## Unreleased — "a single size-aware rule is within 0.4 points" (PAL-35)
+
+**Underspecified.** `RESEARCH_STATUS.md`, `NOVELTY_MATRIX.md` and the P1-A report gave this without naming the rule or
+the statistic.
+
+**Right.** It holds for the *cost-aware* rule, which uses expiry dates and training break times as well as size, and it
+is a statement about the *mean* (0.01, 0.37 and 0.39 points under the byte, record and batch models). Archive-level
+losses reach 5.4 points. Smallest-live-first, which uses size only, is 0.44, 1.62 and 1.76 points behind on average and
+up to 10.6 behind in a single archive. See `ROBUSTNESS_AUDIT.md`.
+
+## Unreleased — the 13.94-point loss quoted without its normalization (PAL-33)
+
+**Underspecified.** PAL-31 scales every model so that a full pass takes 4 time units. 13.94 is a loss at equal
+normalized pass time on synthetic archives. It is not a loss predicted for an archive of given size on given hardware.
+See `NORMALIZATION_AUDIT.md`.
+
+## Unreleased — PAL-31's batch "offline optimum" was not optimal (PAL-34)
+
+**Wrong.** `scripts/pal31.py` computes a clairvoyant reference that submits all at-risk records and flushes a batch only
+when it is full or the list ends. A planner that knows the break time can end its list early and commit a partial batch.
+
+**Right.** On the same archives and break times the optimum is 66.40%, against 64.99% recorded: 1.40 points higher on
+average and up to 3.10. The batch entries `offline_optimum` and `gap_best_in_class_to_offline_points` in
+`results/pal31.json` are affected. No comparison between planners uses them. The recorded file is left unchanged; the
+corrected values are in `results/pal34.json`. See `BATCH_AUDIT.md`.
+
+## Unreleased — scope of the size-dependent results (PAL-37)
+
+**Unscoped.** Several documents discuss ordering of "evidence renewal" when presenting byte-model results.
+
+**Right.** In RFC 4998 only hash-tree renewal reads the data objects. Timestamp renewal does not, so results driven by
+object size do not apply to it. See `OPERATIONAL_RELEVANCE.md`.

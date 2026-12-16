@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — Directive 5.2, Phase P1-B (exploratory)
+
+* **PAL-32, 33, 35, 36.** Information-set ablation, the order effect without time normalization, archive-level tails of
+  the PAL-31 comparisons, and false-safe rates against decision loss.
+* **PAL-25.** Public data search, a predeclared sample of 41,000 file sizes, host measurements with held-out validation
+  of a time model, and a re-evaluation on 60 predeclared cells (`docs/EMPIRICAL_CALIBRATION.md`).
+* **PAL-37.** What RFC 4998 and three public codebases allow an operator to choose (`docs/OPERATIONAL_RELEVANCE.md`).
+* **PAL-34.** Why the batch model produced no reversals, and a correction to its clairvoyant reference.
+* **PAL-38.** Value of size and of per-archive selection, with the fixed rule chosen on development archives.
+* PAL-26 has not been run. A protocol is proposed for review.
+
 ## Unreleased — Directive 5.1, Phase P1-A
 
 * **PAL-29.** Macro, micro and paired estimands for the renewal-order effect, separated (`docs/ESTIMANDS.md`).

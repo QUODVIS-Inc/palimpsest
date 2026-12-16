@@ -1,6 +1,6 @@
 # Handover
 
-For the next implementer. Last updated 2026-12-16 (Directive 5.1, P1-A). Read `docs/RESEARCH_STATUS.md` first for what is and is not
+For the next implementer. Last updated 2026-12-16 (Directive 5.2, P1-B). Read `docs/RESEARCH_STATUS.md` first for what is and is not
 claimed.
 
 ## Setup
@@ -33,6 +33,11 @@ cannot see, six sandbox tests fail for that reason alone.
 | Resource-sensitive renewal (profiles A/B/C) | `palimpsest/resources.py`, `scripts/pal24.py` | `docs/RESOURCE_MODELS.md`, `results/pal24.json` |
 | Time resolution, readiness, awareness | `scripts/pal30.py` | `docs/TEMPORAL_RESOLUTION.md`, `results/pal30.json` |
 | Resource-model misspecification (exploratory) | `scripts/pal31.py`, `scripts/pal31_controls.py` | `docs/MODEL_MISSPECIFICATION.md`, `results/pal31*.json` |
+| Information sets, tails, false-safe audit, physical units | `scripts/pal32.py`, `pal33.py`, `pal35.py`, `pal36.py` | `docs/INFORMATION_SETS.md`, `NORMALIZATION_AUDIT.md`, `ROBUSTNESS_AUDIT.md`, `PREDICTION_METRICS.md` |
+| Observed sizes and host measurements | `scripts/pal25_fetch_pypi.py`, `pal25_measure.py` (network / timing, run by hand), `pal25.py` (deterministic) | `data/pypi_sample/`, `data/measurements/`, `docs/DATA_SEARCH_LOG.md`, `results/pal25.json` |
+| Calibrated re-evaluation | `scripts/pal31_calibrated.py` | `docs/EMPIRICAL_CALIBRATION.md`, `results/pal31_calibrated.json` |
+| Batch audit, value of information | `scripts/pal34.py`, `scripts/pal38.py` | `docs/BATCH_AUDIT.md`, `docs/VALUE_OF_INFORMATION.md` |
+| What operators can choose | — | `docs/OPERATIONAL_RELEVANCE.md` |
 | Real renewal operations, parameter sources | — | `docs/RENEWAL_SEMANTICS.md`, `docs/PARAMETER_PROVENANCE.md` |
 | Prior work | — | `docs/RELATED_WORK.md`, `docs/NOVELTY_MATRIX.md`, `references.bib` |
 | Past errors | — | `docs/ERRATA.md` |
@@ -64,12 +69,11 @@ number. It is unrelated to the local merge commit titled "#6".
 
 ## Next, in order
 
-P0 of Directive 5.0 is done and is to be reviewed by the Research Lead before P1 starts, because PAL-22 changes what P1
-should be (see "Proposed design change" in `docs/RENEWAL_SEMANTICS.md`).
+Phase P1-B is done and waits for the Research Lead's review. **Do not run PAL-26 before that review.**
 
-1. **PAL-24, resource models**, split into signature-side (batch) and hash-side (bytes) renewal.
-2. **PAL-25, calibration.** In order of value: see the end of `docs/PARAMETER_PROVENANCE.md`.
-3. **PAL-26, held-out confirmation**, registered before running. Use the at-risk denominator and the
-   `oldest-live-first` baseline (`docs/BORN_BROKEN_AUDIT.md`).
-4. **PAL-27, multiple breaks.** Theorems I3 and I4 both assume one.
-5. Still unread at clause level: ETSI TS 119 512 normative text, the LINCOS conference paper's proofs.
+1. Research Lead's decision on direction (continue ordering / reframe as a simple-policy result / pivot to start time
+   and batching / stop) and on the PAL-26 protocol proposed at the end of `docs/EMPIRICAL_CALIBRATION.md`.
+2. If continuing: observed retention or renewal end dates together with sizes is the input that would change the
+   conclusions most. None was found in P1-B (`docs/DATA_SEARCH_LOG.md`).
+3. PAL-27, multiple breaks. Theorems I3 and I4 both assume one.
+4. Still unread at clause level: ETSI TS 119 512 normative text, the LINCOS conference paper's proofs.
