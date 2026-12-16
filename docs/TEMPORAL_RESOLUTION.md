@@ -72,7 +72,8 @@ grid (M1, newest-first, macro at-risk continuity over the 2,520 eligible environ
 
 So any earlier sentence of the form "a fixed calendar date does worse than acting on the warning" is a statement about
 warning-dependent readiness. With a service that is ready by year 3, the same calendar date gets 46.8% against 32.9% for
-acting on the warning, and the comparison reverses at short leads by a wide margin. These policies also differ in when
+acting on the warning: the overall comparison reverses. It reverses at leads of 5 years or less and not at leads of 8
+or 12. These policies also differ in when
 they stop and therefore in how much capacity they spend; no cost is charged here, so the table is not a recommendation
 to start early.
 
