@@ -33,23 +33,29 @@ conformance with it, and the word "compliant" should not appear near it.
 
 ## 2. Long-term secure storage: the systems
 
-| System | Venue | Integrity | Confidentiality | Mechanism |
-| --- | --- | --- | --- | --- |
-| **LINCOS** (Braun, Buchmann, Demirel, Fujiwara, Geihs, Moriai, Sasaki, Waseda) | AsiaCCS 2017 | yes | yes | Proactive secret sharing at rest; COPRIS with information-theoretically hiding commitments; QKD with one-time-pad for the private channels. **The first system to combine long-term integrity, authenticity and confidentiality.** |
-| **ELSA** (Geihs, Buchmann) | EURASIP J. Inf. Security 2020 | yes | yes | Renewable vector commitments with renewable timestamps and proactive secret sharing, for large datasets |
-| PROPYLA, SAFE, ArchiveSafe LT | various | yes | yes | Named in the ELSA and ArchiveSafe LT literature; all rely on information-theoretic secret sharing for confidentiality |
+Re-read on 2026-12-16 (PAL-17). The first version of this section said that LINCOS and ELSA give
+information-theoretic protection "that does not depend on any break year at all". That is true of their
+confidentiality and **false of their integrity**, and the distinction is the one that matters here.
 
-**This is the most uncomfortable row of the review.** LINCOS and ELSA already protect long-term
-confidentiality *and* integrity together, with information-theoretic guarantees that do not depend on any
-break year at all. If an archive can run proactive secret sharing, the question Palimpsest asks —
-when does a computational assumption fail and what does that cost — does not arise for the data it protects.
+| System | Confidentiality | Integrity | What integrity is conditional on | Behaviour if renewal is late | Renewal capacity modelled? |
+| --- | --- | --- | --- | --- | --- |
+| **LINCOS** (Braun et al., AsiaCCS 2017) | Information-theoretic (proactive secret sharing at rest, hiding commitments, QKD + one-time pad in transit) | **Computational and renewable** (COPRIS: hiding commitments under renewable timestamps) | Each timestamp and binding scheme holding until it has been renewed | Not covered by its guarantee | No |
+| **ELSA** (Geihs and Buchmann 2018; journal version Muth et al. 2020) | Statistical, given statistically hiding sharing and commitments (Theorem 7) | **Computational and renewable** (Theorem 6: forgery bound is a sum of unforgeability and extractable-binding terms, each evaluated at that scheme's breakage time) | Signature keys and schemes within their usage periods; a PKI trust anchor; the owner's key | No guarantee is stated after a scheme's breakage time | No. `RenewTs` renews the whole dataset with one commitment and one timestamp; `RenewCom` recommits every file |
+| **RFC 4998 / RFC 6283** | None | Computational and renewable | Renewal before the algorithms of the latest Archive Timestamp become weak (RFC 4998 section 5.2); how weakness is learned is out of scope | No positive guarantee; section 7 notes that weaknesses may be discovered retrospectively and recommends redundant evidence records | No scheduling or throughput model |
 
-Palimpsest's remaining ground is narrow and should be stated narrowly: **archives that cannot deploy
-information-theoretic schemes**, because they exchange records with parties that will not, because the data
-is too large or too distributed for proactive secret sharing, or because the copies that matter already
-left under whatever was on the wire at the time. LINCOS and ELSA say how to build an archive that does not
-have this problem. Palimpsest is about archives that already have it. That is a real distinction, and it is
-much smaller than "long-term archival security".
+Conclusions that follow, and no more than these:
+
+1. For **confidentiality**, LINCOS and ELSA remove the question for archives that can deploy them. Palimpsest's
+   confidentiality track is about archives that cannot, and about copies that left before they did.
+2. For **integrity**, they do not remove the question. Their guarantees have the premise "renewal was completed
+   before the break". The quantity studied by the integrity track, the share of records that keep valid evidence
+   when that premise fails for part of the archive, is outside their theorems.
+3. **A threat to the integrity track's own premise.** Under RFC 4998 and in ELSA, *timestamp* renewal is batched:
+   one timestamp over a hash tree renews arbitrarily many evidence records. A capacity of "C records per year" is
+   therefore **not** a natural model of timestamp renewal. It is a natural model of *hash-tree* renewal (every data
+   object must be read and re-hashed), of migrations that need per-record validation or retrieval from cold
+   storage, and of re-encryption. Any paper built on the capacity results must state this scope, and a
+   signature-break scenario with batched renewal should behave as if C were unbounded.
 
 ## 3. Post-quantum migration
 
@@ -58,7 +64,7 @@ much smaller than "long-term archival security".
 | **Mosca (2018)**, IEEE S&P 16(5) | peer-reviewed | X + Y > Z as a planning trigger for an organisation's own migration | The deadline rule Palimpsest compares against. **Mosca's scope is the forward plan, not residual exposure of copies in other hands**; see `H1.md` |
 | **NIST IR 8547** | **Final, 27 Oct 2026** | Quantum-vulnerable public-key algorithms deprecated after 2030, disallowed after 2035, at every key size | The source of the "policy migrate year" the benchmark uses. The draft of Nov 2024 is withdrawn; anything citing the draft's dates as provisional is now out of date |
 | **NIST CSWP 39upd1** | Final, 29 Jun 2026 | Considerations for achieving crypto agility | The framing of agility as a property to design for, which Palimpsest's renewal-capacity parameter is a crude proxy for |
-| **GridPQC-Graph** (Discover AI, 2026) | peer-reviewed | Constrained migration planning over a constructed energy-sector benchmark: 769 assets, 5,242 relations, 110,736 trials; held-out topology and later-epoch testing; AP 0.8884, Brier 0.1178; retires 0.3210 ± 0.0351 of initial indexed exposure | **Direct competitor on method.** Constructed benchmark, constrained planning, unseen-configuration evaluation. Its exposure is asset-indexed; Palimpsest's is record-indexed and counts copies that already left |
+| **GridPQC-Graph** (Gupta, Discover AI 6:1880, 17 Nov 2026; a Correction appeared 8 Dec 2026, 6:2084) | peer-reviewed | Constrained migration planning over a constructed energy-sector benchmark: 769 assets, 5,242 relations, 110,736 trials; held-out topology and later-epoch testing; AP 0.8884, Brier 0.1178; retires 0.3210 ± 0.0351 of initial indexed exposure | **Direct competitor on method.** Constructed benchmark, constrained planning, unseen-configuration evaluation. Its exposure is asset-indexed; Palimpsest's is record-indexed and counts copies that already left |
 | **pqcplan** (Yanes-Perez, Caballero-Gil, Reboso-Morales) | submitted, not verified as published | PQC migration as a multi-mode multi-skill RCPSP minimising expected quantum exposure until each asset is switched over; serial SGS, simulated annealing, CP-SAT | **Direct competitor on the scheduling question** this project's Phase D was about to re-derive. Renewal capacity under a deadline is a scheduling problem with an existing literature, and it should be cited rather than rediscovered |
 | **PQCMigrate-Bench** (arXiv 2612.06106) | preprint | 22 tasks from 17 repositories in nine languages, hidden tests, compatibility with classical peers required | **Occupies the "LLM agents do PQC migration" ground.** Any claim of priority there is unavailable |
 
@@ -66,6 +72,29 @@ much smaller than "long-term archival security".
 them first: constrained migration planning with held-out evaluation (GridPQC-Graph), capacity-constrained
 migration scheduling (pqcplan), and agentic PQC migration (PQCMigrate-Bench). The scheduling result the
 Phase D plan proposed to derive analytically is an RCPSP, and RCPSP under deadlines is a mature field.
+
+### 3.1 Is Palimpsest a special case of pqcplan?
+
+Checked against the pqcplan repository at commit `4f598168c1fd383ad387aa408207e2337b408149` (README,
+`pqcplan/risk.py`, `pqcplan/model.py`), not against the unpublished paper.
+
+| | pqcplan | Palimpsest integrity track |
+| --- | --- | --- |
+| Unit of work | A cryptographic asset (PKI, library, service, application) | A stored record |
+| Decision | Start, mode, team and switch-over period of each asset | Which records receive one of the C renewal operations in each year |
+| Objective | Minimise expected discounted monetary exposure accumulated until switch-over, under a Weibull CRQC arrival | Maximise the number of retained records whose evidence chain is unbroken, for a given break year |
+| Cost of finishing after the break | Keeps accruing until switch-over; migrating late still helps | **Irreversible**: a record not renewed before the break gains nothing from being renewed later |
+| Resources | Multi-skill workers, multiple modes | C identical unit operations per year |
+| Precedence | Dependency graph, clusters, vendor dates | None; records arrive at their creation year |
+| Information | Planned offline against a probability distribution | Online: the policy acts from the warning year plus the TSA lag |
+| Solution method | SGS priority rules, SA, LNS, CP-SAT | Closed form (`docs/INTEGRITY_THEORY.md`) |
+
+With the break year known, the integrity problem is scheduling unit jobs with release dates and a deadline on C
+identical machines to maximise the number of on-time jobs. That is a classical problem and it is expressible as a
+degenerate RCPSP (single mode, no precedence, one renewable resource, step cost at the deadline). So the honest
+answer is: **the combinatorial core is a special case of a well-known class that contains pqcplan's model; it is
+not a special case of the cost tables pqcplan ships**, which have no irreversible step. Palimpsest should not claim
+a new scheduling algorithm or a new scheduling result of general interest.
 
 ## 4. Evaluation methodology
 
@@ -77,28 +106,40 @@ Phase D plan proposed to derive analytically is an RCPSP, and RCPSP under deadli
 
 ## 5. What is left
 
-Stated as plainly as the evidence allows.
-
 **Not novel.** Long-term integrity renewal (RFC 4998). Combined long-term integrity and confidentiality
 (LINCOS, ELSA). Constrained PQC migration planning with held-out evaluation (GridPQC-Graph).
-Capacity-constrained migration scheduling (pqcplan). Agentic PQC migration (PQCMigrate-Bench). Deadline
-reasoning (Mosca, NIST IR 8547). Trivial-baseline reporting (ABC).
+Capacity-constrained migration scheduling (pqcplan), and unit-job deadline scheduling (classical). Agentic PQC
+migration (PQCMigrate-Bench). Deadline reasoning (Mosca, NIST IR 8547). Trivial-baseline reporting (ABC).
 
-**Possibly novel, in decreasing order of confidence.**
+**Candidates for a contribution, in decreasing order of confidence.** "Candidate" means not found in the works
+read for this review; it is not a claim that a systematic search has excluded prior statements.
 
-1. **The dominance theorem with its necessity analysis** (`docs/THEOREM.md`). A statement of when a
-   migration benchmark with an exposure objective cannot discriminate between policies, which assumptions
-   are load-bearing (A2 and A4) and which is not (A1). The author has not found this stated anywhere.
-2. **The analytic/simulation equivalence conditions** (H5). When a per-record closed form must reproduce an
-   event-level simulator. GridPQC-Graph and pqcplan both run models that these conditions would ask
-   questions of, which is a route to testing the claim outside this repository.
-3. **Record-indexed residual exposure after an on-time migration.** The quantity GridPQC-Graph's
-   asset-indexed exposure does not capture: copies that left the archive before the migration, or under a
-   negotiated-down transfer, and remain readable inside their sensitive period. This is Palimpsest's
-   actual subject, and it is narrower than the project has been describing it.
+1. **The dominance theorem with its necessity analysis** (`docs/THEOREM.md`).
+2. **Failure semantics of renewable integrity under incomplete renewal**: the exact retained share as a function
+   of creation schedule, retention, warning lead, service lag and capacity, including the region in which capacity
+   has no effect at all (`docs/INTEGRITY_THEORY.md`). The mathematics is elementary. The contribution, if there is
+   one, is the reduction and what it says about evaluations that vary these factors on a grid
+   (`docs/FACTOR_SENSITIVITY.md`): factor rankings can be reversed by the choice of levels.
+3. **Record-indexed residual exposure after an on-time migration**, including copies that left beforehand.
+4. **The analytic/simulation equivalence conditions** (H5).
 
-**Honest summary.** The benchmark framing is largely occupied. The theorem and the equivalence conditions
-are about *evaluation methodology*, not about post-quantum archives, and that is where the defensible
-contribution now looks to be. A paper titled *Evaluating the Resilience of Long-Term Archives to
-Cryptographic Breaks* would have to compete with LINCOS, ELSA and GridPQC-Graph on their own ground; a
-paper about when such an evaluation can and cannot discriminate would not.
+**Assessment.** The previous version of this review concluded that the only defensible contribution is
+methodological. After reading the guarantees of LINCOS and ELSA precisely, that is too strong on one point:
+integrity under incomplete renewal is a substantive archival-security question they do not answer. It is still too
+early to claim it as a result, because (a) point 3 of section 2 restricts where the capacity model applies, and
+(b) no parameter in this repository is calibrated against a real archive.
+
+## 6. Verification status of the sources (PAL-17)
+
+| Source | How it was checked on 2026-12-16 |
+| --- | --- |
+| ELSA | arXiv:1810.11888 full text read; authors of the journal version checked against the EURASIP PDF listing |
+| LINCOS | Bibliographic records and abstracts (ACM DOI, IACR ePrint 2016/742) and the description in ELSA; **full proofs not re-read** |
+| pqcplan | Repository cloned and read at the commit above; the paper itself is unpublished and was not read |
+| GridPQC-Graph | Springer article page read; the Correction's existence and date checked, its content not compared |
+| PQCMigrate-Bench | arXiv:2612.06106 PDF read |
+| NIST IR 8547 | CSRC publication page read (Final, 27 October 2026) |
+| RFC 4998 | RFC text read |
+| RFC 6283 | RFC Editor page (abstract, contents) |
+| RFC 3161, RFC 4810 | Carried over from the previous review; **not re-read** in this pass |
+| ETSI TS 119 511 / 119 512 | Version and date from ETSI listings; **normative text not read**. A draft EN 319 511 exists (2026), and Implementing Regulation (EU) 2025/1946 references TS 119 511 V1.1.1 |
