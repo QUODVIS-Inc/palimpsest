@@ -183,3 +183,22 @@ the break the maximum is 70 under either policy, and 72% of the net `deadline-5`
 (`docs/BORN_BROKEN_AUDIT.md`). The pre-break figure is the one to quote.
 
 **How it was found.** The Research Lead asked for the ingestion models to be separated (PAL-21).
+
+## Unreleased — "about 9–10 points" without the name of the average (PAL-29)
+
+**Underspecified.** `RESEARCH_STATUS.md` and the P0 report gave the advantage of newest-first over oldest-live-first as
+"about 9–10 points of at-risk continuity".
+
+**Right.** 9.38 (`on-warning`) and 9.71 (`deadline-5`) points are macro averages over 2,520 environments. The micro
+averages over 170,640 at-risk records are 6.75 and 6.98, and the median environment has a difference of 0. Both averages
+are correct and they answer different questions; see `docs/ESTIMANDS.md`.
+
+## Unreleased — `deadline-5` described as a fixed calendar policy (PAL-30)
+
+**Misleading.** The name `deadline-5` suggests renewal from year 5 regardless of warning. With external readiness as
+defined in PAL-19 and PAL-21 it starts at `max(5, z - lead + lag)`, so it depends on the break year and the warning lead.
+`INTEGRITY_THEORY.md` and `BORN_BROKEN_AUDIT.md` already said so; how much it changes the comparison had not been measured.
+
+**Right.** Comparisons of `deadline-5` with `on-warning` are comparisons under warning-dependent service readiness. With
+a service ready by year 3, a true year-5 calendar policy gets 46.8% macro at-risk continuity against 32.9% for
+`on-warning`, where `deadline-5` gets 24.0% (`docs/TEMPORAL_RESOLUTION.md` section 3). No recorded number changes.

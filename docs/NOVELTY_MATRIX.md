@@ -49,6 +49,16 @@ equivalence conditions (H5 in `H456.md`). Both are currently supported by one ca
   bytes read, not by records, and the clearest per-record unit-cost case is an individually time-stamped document
   (PAdES-B-LTA). See `docs/RENEWAL_SEMANTICS.md`.
 
+## Update after Directive 5.1, P1-A
+
+* Renewal ordering with unequal costs and an unknown break time is an instance of the questions studied as universal
+  sequencing (doi:10.1137/110844210) and packing under unknown capacity (arXiv:1307.2806). **No novelty is claimed for
+  the existence of the problem, for I5, or for the size-blind lower bound.**
+* The PAL-31 exploratory run found that a single size-aware ratio rule is within 0.4 points of choosing with the correct
+  resource model. This weakens any prospective claim of the form "a new model or a learned policy is needed".
+* What remains a candidate: a calibrated account of which resource model describes which standard renewal operation, and
+  how large the decision loss is under measured parameters. It is empirical and currently has no measured parameters.
+
 ## What would have to be true for the archival claim to stand
 
 At minimum: (1) a documented real workflow in which renewal is per-record and capacity-limited; (2) measured

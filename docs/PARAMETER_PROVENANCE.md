@@ -21,3 +21,18 @@ What a calibration (PAL-25) would need, in order of value: (1) bytes per second 
 evidence-preserving archive, with its size distribution; (2) TSA token quota and price for per-document renewal;
 (3) the distribution of retention end dates in one real archive; (4) historical lead times between a published
 weakness and a practical break, for hash and signature algorithms separately.
+
+## Parameters introduced in Phase P1-A
+
+All of the following are **synthetic (class D)**. None is measured or taken from a deployment.
+
+| parameter | where | values | status |
+| --- | --- | --- | --- |
+| evidence read and per-record update times | `scripts/pal24.py` | 2e-7 and 2e-8 days | invented, illustrative |
+| read bandwidth, hash throughput, token latency | `scripts/pal24.py`, `palimpsest/resources.py` callers | small round numbers | invented, illustrative |
+| scenario distribution for the time-resolution study | `scripts/pal30.py` | full pass 1 week–10 years, window 0.05–5 years | chosen; TR-03125 M.3 §2.4.4 supports only that "months" is a relevant scale |
+| service readiness year | `scripts/pal30.py` | 0, 3, 8 | chosen |
+| size dispersion, size–retention correlation, lambda, cost shares, batch size, break-time distribution | `scripts/pal31.py` | see `MODEL_MISSPECIFICATION.md` section 1 | chosen |
+
+PAL-31 makes one calibration question more valuable than the others: the joint distribution of object size and
+retention end date in a real archive. The estimated loss moves from 1.7 to 39.9 points across the chosen strata.

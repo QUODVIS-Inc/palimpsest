@@ -1,6 +1,6 @@
 # Handover
 
-For the next implementer. Last updated 2026-12-16 (Directive 5.0, P0). Read `docs/RESEARCH_STATUS.md` first for what is and is not
+For the next implementer. Last updated 2026-12-16 (Directive 5.1, P1-A). Read `docs/RESEARCH_STATUS.md` first for what is and is not
 claimed.
 
 ## Setup
@@ -8,6 +8,7 @@ claimed.
 ```bash
 git clone https://github.com/QUODVIS-Inc/palimpsest && cd palimpsest
 python3 -m pip install -r requirements.lock     # must be visible to the interpreter the sandbox tests spawn
+python3 -m pip install numpy matplotlib         # for pal15 and pal31; PAL-31's tests are skipped without numpy
 python3 -m pytest -q
 python3 scripts/check_stale.py
 python3 scripts/check_results.py                # recomputes results/pal*.json in a scratch copy, about 2-3 min
@@ -28,6 +29,10 @@ cannot see, six sandbox tests fail for that reason alone.
 | Renewal order | `scripts/pal19.py` | `results/pal19.json` |
 | Records created after the break | `scripts/pal21.py` | `docs/BORN_BROKEN_AUDIT.md`, `results/pal21.json` |
 | Heterogeneous retention | `scripts/pal23.py` | `docs/HETEROGENEOUS_RETENTION.md`, `results/pal23.json` |
+| Estimands for the renewal-order effect | `scripts/pal29.py` | `docs/ESTIMANDS.md`, `results/pal29.json` |
+| Resource-sensitive renewal (profiles A/B/C) | `palimpsest/resources.py`, `scripts/pal24.py` | `docs/RESOURCE_MODELS.md`, `results/pal24.json` |
+| Time resolution, readiness, awareness | `scripts/pal30.py` | `docs/TEMPORAL_RESOLUTION.md`, `results/pal30.json` |
+| Resource-model misspecification (exploratory) | `scripts/pal31.py`, `scripts/pal31_controls.py` | `docs/MODEL_MISSPECIFICATION.md`, `results/pal31*.json` |
 | Real renewal operations, parameter sources | — | `docs/RENEWAL_SEMANTICS.md`, `docs/PARAMETER_PROVENANCE.md` |
 | Prior work | — | `docs/RELATED_WORK.md`, `docs/NOVELTY_MATRIX.md`, `references.bib` |
 | Past errors | — | `docs/ERRATA.md` |
