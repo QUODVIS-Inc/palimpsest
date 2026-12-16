@@ -245,3 +245,18 @@ corrected values are in `results/pal34.json`. See `BATCH_AUDIT.md`.
 
 **Right.** In RFC 4998 only hash-tree renewal reads the data objects. Timestamp renewal does not, so results driven by
 object size do not apply to it. See `OPERATIONAL_RELEVANCE.md`.
+
+## Unreleased — early-start arms ignored creation times (PAL-40)
+
+**Wrong code, unaffected results.** `scripts/pal31_calibrated.py` started processing before the warning without checking
+that the objects existed yet (up to 33% of objects in a cell). Recomputed with creation times respected, all 60 cells
+give the same early-start gains, because those archives always had older work to do. For archives created mostly inside
+the early-start period the old arithmetic overstates the gain, up to tenfold in a constructed case. See
+`INTERVENTION_SEMANTICS.md`. No recorded number changes.
+
+## Unreleased — ordering results stated without the commitment structure (PAL-42)
+
+**Unscoped.** Documents and reports through Directive 5.2 gave gains from renewal order (smallest-first and others) for
+hash-tree renewal without stating that they assume new evidence is committed per object. BSI TR-03125 describes one tree
+and one timestamp for the whole archive, under which those gains are 0 (deletions aside). The computations are unchanged;
+their scope is narrower. See `EVIDENCE_COMMITMENT.md`.

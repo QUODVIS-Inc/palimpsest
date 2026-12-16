@@ -1,6 +1,6 @@
 # Handover
 
-For the next implementer. Last updated 2026-12-16 (Directive 5.2, P1-B). Read `docs/RESEARCH_STATUS.md` first for what is and is not
+For the next implementer. Last updated 2026-12-16 (Directive 5.3). Read `docs/RESEARCH_STATUS.md` first for what is and is not
 claimed.
 
 ## Setup
@@ -37,6 +37,8 @@ cannot see, six sandbox tests fail for that reason alone.
 | Observed sizes and host measurements | `scripts/pal25_fetch_pypi.py`, `pal25_measure.py` (network / timing, run by hand), `pal25.py` (deterministic) | `data/pypi_sample/`, `data/measurements/`, `docs/DATA_SEARCH_LOG.md`, `results/pal25.json` |
 | Calibrated re-evaluation | `scripts/pal31_calibrated.py` | `docs/EMPIRICAL_CALIBRATION.md`, `results/pal31_calibrated.json` |
 | Batch audit, value of information | `scripts/pal34.py`, `scripts/pal38.py` | `docs/BATCH_AUDIT.md`, `docs/VALUE_OF_INFORMATION.md` |
+| Regime study, Directive 5.3 (exploratory) | `scripts/regime.py`, `pal39.py` to `pal45.py`, `scripts/figures53.py`, `tests/test_directive53.py` | `docs/DIRECTIVE53_DESIGN.md` (read first), `EVIDENCE_COMMITMENT.md`, `PHYSICAL_CALIBRATION.md`, `INTERVENTION_SEMANTICS.md`, `OBJECTIVE_DEPENDENCE.md`, `REGIME_MAP.md`, `docs/figures/d53/` |
+| Unexecuted generalisation test | — | `docs/CONFIRMATION_PROTOCOL_DRAFT.md` (awaiting review; do not run before) |
 | What operators can choose | — | `docs/OPERATIONAL_RELEVANCE.md` |
 | Real renewal operations, parameter sources | — | `docs/RENEWAL_SEMANTICS.md`, `docs/PARAMETER_PROVENANCE.md` |
 | Prior work | — | `docs/RELATED_WORK.md`, `docs/NOVELTY_MATRIX.md`, `references.bib` |
@@ -69,11 +71,10 @@ number. It is unrelated to the local merge commit titled "#6".
 
 ## Next, in order
 
-Phase P1-B is done and waits for the Research Lead's review. **Do not run PAL-26 before that review.**
-
-1. Research Lead's decision on direction (continue ordering / reframe as a simple-policy result / pivot to start time
-   and batching / stop) and on the PAL-26 protocol proposed at the end of `docs/EMPIRICAL_CALIBRATION.md`.
-2. If continuing: observed retention or renewal end dates together with sizes is the input that would change the
-   conclusions most. None was found in P1-B (`docs/DATA_SEARCH_LOG.md`).
-3. PAL-27, multiple breaks. Theorems I3 and I4 both assume one.
-4. Still unread at clause level: ETSI TS 119 512 normative text, the LINCOS conference paper's proofs.
+1. Research Lead decides the output (paper, short paper, technical report, stop).
+2. Before any external write-up: a person with the BSI TR-03125 M.3 PDF checks section 2.4.4 and A4.8-1 end to end. It was
+   read here through search excerpts only.
+3. If the generalisation test goes ahead, review and freeze `CONFIRMATION_PROTOCOL_DRAFT.md` first. PAL-26 as previously
+   proposed was not adopted and must not be run as is.
+4. The single most valuable new input would be a measured hash-tree renewal of an operating archive, with its commitment
+   structure.

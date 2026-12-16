@@ -51,3 +51,18 @@ retention end date in a real archive. The estimated loss moves from 1.7 to 39.9 
 
 Item (1) of the calibration list above is now partly filled for a general-purpose VM and not at all for a real
 evidence-preserving archive. Items (2), (3) and (4) are still empty.
+
+## Parameters introduced in Directive 5.3
+
+| Parameter | Values | Source | Class |
+| --- | --- | --- | --- |
+| Object sizes | 41,000 files | PyPI sample, PAL-25 | observed |
+| Object counts 10^6 to 10^9 | resampled from the above, block-aggregated | chosen scale | extrapolated |
+| Cost profiles (a, b) | host: fitted on one VM; remote: 20 ms, 100 MB/s; high-latency: 200 ms, 200 MB/s | `results/pal25.json`; assumed | measured (host) / assumed |
+| Usable windows | 1 h to 365 d | chosen, exogenous | assumed |
+| Break-time law | uniform on [0.5 W, 1.5 W], 401-point grid | chosen | assumed |
+| Evidence units for G2 | the 1,500 PyPI projects | proxy for data-given groups | assumed |
+| Batch sizes for G3 | 100, 1,000, 10,000 | chosen | assumed |
+| Commit latency | 0; sensitivity at 0.1% and 1% of W per unit | chosen | assumed |
+| Intervention sizes | start 10/25/50% of W earlier; x2 bandwidth; x1/2 overhead; ideal x2 | chosen | assumed |
+| Retention periods, importance weights | as in PAL-31-calibrated; lognormal(0, 1) weights | simulated | synthetic |

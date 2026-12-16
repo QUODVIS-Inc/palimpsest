@@ -61,3 +61,10 @@ absence.
 - **Not allowed:** that archive operators today choose between smallest-first and earliest-expiry ordering.
 - **Not allowed:** that Archivematica users could obtain an ordering gain by configuration.
 - **Not allowed:** that the ordering results apply to routine timestamp renewal.
+
+## Update, Directive 5.3: the unit of commitment
+
+The table above asks whether an operator can choose the *order*. A prior question decides whether the order matters at
+all: when the new timestamp is obtained. BSI TR-03125 Anlage M.3 §2.4.4 describes hash-tree renewal as new hashes for all
+stored objects, one new tree, one closing timestamp. In that mode no object is protected until all are. Sources, levels of
+evidence and results are in `EVIDENCE_COMMITMENT.md`.

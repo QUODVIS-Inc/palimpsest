@@ -75,3 +75,13 @@ values or published ranges for that capacity; (3) a third-party run of the artef
 | Measured, calibrated regime map: when ordering, an earlier start, or more throughput is the effective lever for hash-tree renewal | **The remaining candidate.** Not located in the works read. Currently rests on one host, a non-archival size sample and simulated deadlines |
 
 No algorithmic contribution is claimed.
+
+## Update after Directive 5.3
+
+| Candidate contribution | Status |
+| --- | --- |
+| Smallest-first maximises objects finished before an unknown common break time | Known scheduling fact. Not a contribution |
+| Regime map over lambda and phi | Descriptive. Useful as exposition; incomplete without size dispersion; not validated on held-out sources |
+| Renewal-order results for ERS are conditional on the evidence-commitment structure, and vanish for whole-archive renewal as described in TR-03125 | The strongest candidate. Elementary once stated; not found stated in a bounded search (`RELATED_WORK.md`, PAL-47). No priority claim |
+| Object, byte and group objectives select different orders | Expected from scheduling theory; documented on one sample |
+| Reproducible benchmark, errata trail and tests | Software contribution, independent of the above |

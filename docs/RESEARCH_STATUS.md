@@ -1,12 +1,20 @@
 # Research status
 
-Last updated 2026-12-16 (Directive 5.2, Phase P1-B: PAL-25, PAL-32 to PAL-38; all exploratory). One page: what is established, at what strength, and
+Last updated 2026-12-16 (Directive 5.3: PAL-39 to PAL-47; all exploratory). One page: what is established, at what strength, and
 what is not.
+
+**Read first.** Results about renewal *order* assume that new evidence is committed per object, per unit or per batch. BSI
+TR-03125 describes hash-tree renewal as one tree over the whole archive, closed by one timestamp. For an archive renewed
+that way, reordering objects changes nothing unless deletions shorten the pass. See `EVIDENCE_COMMITMENT.md`.
 
 ## Established in the model
 
 | Claim | Kind of evidence | Where | Reproduce |
 | --- | --- | --- | --- |
+| What reordering is worth depends on when evidence is committed: at lambda = 2 on observed sizes, +46 points with per-object commitment or batches of 1,000, and exactly 0 with one commit for the whole archive | **Exploratory** semi-synthetic runs + elementary argument + a counterexample for the deletion exception | `docs/EVIDENCE_COMMITMENT.md`, `results/pal42.json` | `python scripts/pal42.py` |
+| With measured read+hash speed and no renormalisation, the 41,000-file sample needs about 2 minutes and ordering is worth 0; double-digit gains need roughly 10^7 objects with a 1-hour window or 10^9 with a week | **Exploratory**; sizes observed or resampled, one host measured | `docs/PHYSICAL_CALIBRATION.md`, `results/pal39.json` | `python scripts/pal39.py` |
+| The best order for objects, for bytes and for complete groups is a different order | **Exploratory**, six orders, one sample | `docs/OBJECTIVE_DEPENDENCE.md`, `results/pal43.json` | `python scripts/pal43.py` |
+| Size-dependent share and lambda do not determine the gain of smallest-first: at the same values it is +46 on observed sizes, +10 on uniform sizes, 0 on constant sizes | **Exploratory**, counterexamples | `docs/REGIME_MAP.md`, `results/pal45.json` | `python scripts/pal45.py` |
 | Always-hybrid is dominant for an exposure-only objective, under A1–A4 | Proof, with counterexamples for dropped assumptions | `docs/THEOREM.md` | `python -m pytest tests/test_theorem.py` |
 | The integrity closed form equals the event replay | Proof (Theorem I1) + 0/6,000 and 0/200,000 random checks | `docs/INTEGRITY_THEORY.md`, `results/pal16.json` | `python scripts/pal16.py` |
 | Savable records under a single break are given by a min-cut over release years; `C·W/N >= 1` is not sufficient | Proof + replay checks + explicit counterexample | `docs/INTEGRITY_THEORY.md` Theorem I2 | `python -m pytest tests/test_integrity_theory.py` |
