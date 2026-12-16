@@ -30,6 +30,7 @@ ARTIFACTS = {
     "pal21": {"inputs": ["scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal23": {"inputs": ["scripts/pal23.py", ORACLE], "seeds": {"randomised": 23}},
     "pal24": {"inputs": ["scripts/pal24.py", "palimpsest/resources.py"], "seeds": {"agreeable_check": 24}},
+    "pal25": {"inputs": ["scripts/pal25.py", "data/pypi_sample/files.csv", "data/measurements/host_primitives.json"], "seeds": {"sample_draw": 25}},
     "pal29": {"inputs": ["scripts/pal29.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal30": {"inputs": ["scripts/pal30.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": {"resolution": 30}},
     "pal31": {"inputs": ["scripts/pal31.py"], "seeds": {"archives": 31, "bootstrap": 32}},
