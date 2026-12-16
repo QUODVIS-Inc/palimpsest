@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased — PR 7: independent integrity oracle
+
+Directive 3.0 Phase D. `palimpsest/integrity_oracle.py` models long-term integrity from the standards:
+evidence chains of (year, signature algorithm, hash algorithm) links, RFC 4998's two renewal modes, a
+timestamp authority that adopts late or goes down, retention expiry, and two verifier policies. It imports
+nothing from `schemes`, `runner`, `model` or `algs`, and performs no cryptography.
+
+* **The headline result of the integrity track is an artefact of its factor levels.** At 150 records, both
+  published capacities (30 and 300 a year) suffice within a five-year warning and neither helps at a lead
+  of zero or less, so capacity can change the outcome in exactly **one of six** (lead, lag) cells. Measured
+  variance shares: on the published levels, warning lead 0.743 and capacity 0.026; on levels where capacity
+  can bind, capacity 0.448 and lead 0.214 — **the ranking reverses**. `STRESS_INTEGRITY.md` now carries
+  this qualification next to the table.
+* **The quantity reduces to deadline scheduling**: kept = min(1, capacity x (lead - lag) / records), plus
+  records whose retention expired before the break. That has an existing literature (`pqcplan`), which
+  `docs/RELATED_WORK.md` now cites instead of re-deriving.
+* **False rejection and false acceptance are the same structural event seen by two verifiers.** A strict
+  verifier turns every evidence gap into a false rejection and accepts no forgery; a lenient one rejects
+  nothing genuine and accepts every forgery over a gap. Both are reported, with evidence continuity as the
+  verifier-independent quantity, and verification availability separately.
+* **A closed form reproduces the integrity replay in 5,991 of 6,000 random conditions (99.85%).** The
+  residue is informative rather than noise: every disagreement involves renewal in the year a record is
+  created, where whether it ever depended on the old algorithms turns on how that year's budget was spent.
+* **Renewal order matters and oldest-first is wasteful**: the oldest records are the closest to expiring,
+  and a record that expires before the break never needed renewing. Risk-first is implemented and is never
+  worse.
+* 436 tests.
+
+
 ## Unreleased — PR 6: literature review and novelty assessment
 
 `docs/RELATED_WORK.md`, `docs/NOVELTY_MATRIX.md`, `references.bib`. Every document checked against the
