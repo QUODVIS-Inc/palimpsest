@@ -1,0 +1,157 @@
+{
+ "pairs": [
+  {
+   "id": "A",
+   "held_fixed": "100 records, 100 time units of work, same retention, break at 50.5",
+   "varied": "size distribution; large records first",
+   "outcome": "records protected",
+   "left": {
+    "all equal": 50
+   },
+   "right": {
+    "10 large first": 5
+   },
+   "right_reordered": {
+    "same records, small first": 94
+   }
+  },
+  {
+   "id": "B",
+   "held_fixed": "100 bytes at 1 byte per time unit, 0.01 overhead per object, break at 120",
+   "varied": "number of objects",
+   "outcome": "share of bytes protected",
+   "left": {
+    "100 objects": 1.0
+   },
+   "right": {
+    "10,000 objects": 0.6
+   }
+  },
+  {
+   "id": "C",
+   "held_fixed": "100 records of 1 time unit, 2 units of blocking wait per batch, break at 125.5",
+   "varied": "batch size",
+   "outcome": "records protected",
+   "left": {
+    "batches of 5": 85
+   },
+   "right": {
+    "batches of 50": 100
+   }
+  },
+  {
+   "id": "D",
+   "held_fixed": "100 records, 100 units of capacity over 100 years, break in year 60",
+   "varied": "when the capacity is available",
+   "outcome": "records protected",
+   "left": {
+    "1 per year": 60
+   },
+   "right": {
+    "none for 50 years, then 2 per year": 20
+   }
+  },
+  {
+   "id": "E",
+   "held_fixed": "advisory in year 10, break in year 100, 100 records at 1 per year",
+   "varied": "year the timestamp service is ready",
+   "outcome": "records protected",
+   "left": {
+    "ready in year 10": 90
+   },
+   "right": {
+    "ready in year 60": 40
+   }
+  },
+  {
+   "id": "F",
+   "held_fixed": "100 records, mean retention end 50, break at 60",
+   "varied": "distribution of retention ends",
+   "outcome": "records at risk (None: nothing to renew)",
+   "left": {
+    "all end at 50": null
+   },
+   "right": {
+    "half at 10, half at 90": 50
+   }
+  },
+  {
+   "id": "G",
+   "held_fixed": "100 records of 1 time unit, break just after 100, lambda = 1",
+   "varied": "arrival times",
+   "outcome": "records protected",
+   "left": {
+    "all present": 100
+   },
+   "right": {
+    "half arrive at 80": 70
+   }
+  }
+ ],
+ "information_bound": [
+  {
+   "m": 1,
+   "records": 2,
+   "size_aware": 1,
+   "size_blind_expected": "1/2",
+   "best_adaptive_size_blind": "1/2",
+   "formula_m_over_m_plus_1": "1/2"
+  },
+  {
+   "m": 2,
+   "records": 4,
+   "size_aware": 2,
+   "size_blind_expected": "2/3",
+   "best_adaptive_size_blind": "2/3",
+   "formula_m_over_m_plus_1": "2/3"
+  },
+  {
+   "m": 3,
+   "records": 6,
+   "size_aware": 3,
+   "size_blind_expected": "3/4",
+   "best_adaptive_size_blind": "3/4",
+   "formula_m_over_m_plus_1": "3/4"
+  },
+  {
+   "m": 4,
+   "records": 8,
+   "size_aware": 4,
+   "size_blind_expected": "4/5",
+   "best_adaptive_size_blind": "4/5",
+   "formula_m_over_m_plus_1": "4/5"
+  },
+  {
+   "m": 5,
+   "records": 10,
+   "size_aware": 5,
+   "size_blind_expected": "5/6",
+   "best_adaptive_size_blind": "5/6",
+   "formula_m_over_m_plus_1": "5/6"
+  },
+  {
+   "m": 6,
+   "records": 12,
+   "size_aware": 6,
+   "size_blind_expected": "6/7",
+   "best_adaptive_size_blind": "6/7",
+   "formula_m_over_m_plus_1": "6/7"
+  },
+  {
+   "m": 7,
+   "records": 14,
+   "size_aware": 7,
+   "size_blind_expected": "7/8",
+   "best_adaptive_size_blind": "7/8",
+   "formula_m_over_m_plus_1": "7/8"
+  },
+  {
+   "m": 8,
+   "records": 16,
+   "size_aware": 8,
+   "size_blind_expected": "8/9",
+   "best_adaptive_size_blind": "8/9",
+   "formula_m_over_m_plus_1": "8/9"
+  }
+ ]
+}

@@ -4,8 +4,9 @@ import pathlib
 import sys
 from fractions import Fraction as F
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")   # in the test extra, not in requirements.lock
 
 from palimpsest.resources import Item, commit_times
 

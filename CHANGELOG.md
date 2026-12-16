@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Directive 5.1, Phase P1-A
+
+* **PAL-29.** Macro, micro and paired estimands for the renewal-order effect, separated (`docs/ESTIMANDS.md`).
+* **PAL-24.** Resource-sensitive renewal executor for timestamp, hash-tree and per-document renewal; Theorem I5 for
+  agreeable costs and counterexamples without it; limits of the workload ratio (`docs/RESOURCE_MODELS.md`).
+* **PAL-30.** Error caused by a one-year time step; calendar policies separated from service readiness; effect of when
+  the operator learns of the break (`docs/TEMPORAL_RESOLUTION.md`).
+* **PAL-31, exploratory.** Loss from choosing a renewal order under the wrong resource model, on synthetic archives, with
+  the design committed before the run (`docs/MODEL_MISSPECIFICATION.md`).
+
 ## Unreleased — Directive 5.0, P0
 
 * **PAL-20.** `results/pal15.json`, `pal16.json`, `pal19.json` were cited but had never been pushed. Tracked, and

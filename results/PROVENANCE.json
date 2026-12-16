@@ -3,7 +3,7 @@
     "python": "3.13.18",
     "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
     "requirements.lock": "08a454420d35dc9acd98d3db6b28f81d3a8f0fd071af64794c22a479a922f4b2",
-    "extra": "pal15 additionally needs numpy and matplotlib"
+    "extra": "pal15 additionally needs numpy and matplotlib; pal31 needs numpy"
   },
   "source_commit": "the commit that contains this file; input digests below identify the code",
   "artifacts": {
@@ -48,7 +48,7 @@
       "command": "python scripts/pal21.py",
       "seeds": "none (full enumeration)",
       "inputs": {
-        "scripts/pal21.py": "6e48f48cf958c17d6517eff5c456ccf629aa8b3292304267a6facc5d548f0fc3",
+        "scripts/pal21.py": "f934c9ba476394079087444c052ae49d3ed1a9b143e135b7f1e48130f111a851",
         "scripts/pal19.py": "df6622fd28474919c3edf4a494a2ddfb75189e36cf326a7984fe344649b43dcc",
         "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
       },
@@ -67,6 +67,71 @@
       },
       "output": {
         "results/pal23.json": "ad727d6b37c81f9d73637814cd1eef6c67970c1b1f52da80567ea0ab2d0b3993"
+      }
+    },
+    "pal24": {
+      "command": "python scripts/pal24.py",
+      "seeds": {
+        "agreeable_check": 24
+      },
+      "inputs": {
+        "scripts/pal24.py": "f1c0b30add73903231945fbda3e2d96da4b72c2cd1b41afa6285f5767452ba1a",
+        "palimpsest/resources.py": "9e91dd6776c1c3cb6c837c89f16fb981acec64d087171fefacf2eee6e2caf6c1"
+      },
+      "output": {
+        "results/pal24.json": "67922fea8d480f0fa371f6a888491ad9176cc48b52cede34e5f5a6a091fa1d3a"
+      }
+    },
+    "pal29": {
+      "command": "python scripts/pal29.py",
+      "seeds": "none (full enumeration)",
+      "inputs": {
+        "scripts/pal29.py": "897074fbc97d0df2f8a1d382ccab1296a4f808469ee15e69e8d986ab6b812d44",
+        "scripts/pal21.py": "f934c9ba476394079087444c052ae49d3ed1a9b143e135b7f1e48130f111a851",
+        "scripts/pal19.py": "df6622fd28474919c3edf4a494a2ddfb75189e36cf326a7984fe344649b43dcc",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal29.json": "a77bdf7e53e1a1ec8d3e49436b13e53298952e90d18a43116995814a05aa370b"
+      }
+    },
+    "pal30": {
+      "command": "python scripts/pal30.py",
+      "seeds": {
+        "resolution": 30
+      },
+      "inputs": {
+        "scripts/pal30.py": "b95a366b850b8e03e47e35cbbb236dc4715564969caafc0afd5ca6ef868402a6",
+        "scripts/pal21.py": "f934c9ba476394079087444c052ae49d3ed1a9b143e135b7f1e48130f111a851",
+        "scripts/pal19.py": "df6622fd28474919c3edf4a494a2ddfb75189e36cf326a7984fe344649b43dcc",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal30.json": "60ad5c73320009407700316de0e3e374f5b5a83ebcf2d328a73a4b3a0fce2e54"
+      }
+    },
+    "pal31": {
+      "command": "python scripts/pal31.py",
+      "seeds": {
+        "archives": 31,
+        "bootstrap": 32
+      },
+      "inputs": {
+        "scripts/pal31.py": "e829cf042232cc6ce895d5823a5263bf7b8c66d002d2bf20c7830024be55dfe4"
+      },
+      "output": {
+        "results/pal31.json": "e72481eca0c991d1d777eff9a60b42fa5c1120fcd64c51fb0807a23d7033c9e4"
+      }
+    },
+    "pal31_controls": {
+      "command": "python scripts/pal31_controls.py",
+      "seeds": "none (exact)",
+      "inputs": {
+        "scripts/pal31_controls.py": "bc4c1e5836f68b145e45a75bf84831ba1174c2d94401237c6c14a12d516c31d4",
+        "palimpsest/resources.py": "9e91dd6776c1c3cb6c837c89f16fb981acec64d087171fefacf2eee6e2caf6c1"
+      },
+      "output": {
+        "results/pal31_controls.json": "83199678761594165683db42db1abfba7e5e6270686883eba70f5149a2527415"
       }
     }
   }

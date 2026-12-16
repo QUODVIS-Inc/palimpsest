@@ -1,6 +1,6 @@
 # Research status
 
-Last updated 2026-12-16 (Directive 5.0, P0: PAL-20 to PAL-23). One page: what is established, at what strength, and
+Last updated 2026-12-16 (Directive 5.1, Phase P1-A: PAL-24, PAL-29, PAL-30, PAL-31 exploratory). One page: what is established, at what strength, and
 what is not.
 
 ## Established in the model
@@ -13,6 +13,9 @@ what is not.
 | Newest-first renewal is optimal for one break and a common retention period, without knowing either | Proof + exhaustive search + enumerated conditions | `docs/INTEGRITY_THEORY.md` Theorem I3, `results/pal19.json` | `python scripts/pal19.py` |
 | With different retention periods, latest-expiration-first is optimal for every break year at once (pre-break records, unit cost, unit value); newest-first is not | Proof (an application of Gale 1968) + 325,376 exhaustive instances + counterexamples for dropped assumptions | `docs/HETEROGENEOUS_RETENTION.md` Theorem I4, `results/pal23.json` | `python scripts/pal23.py` |
 | On the PAL-19 grid, the gain of newest-first over oldest-first for records created **before** the break is about 14,300–14,700 records net (max 70 of 150); gains for records created after the break depend on ingesting them under the broken algorithm and vanish against a queue that drops unrecoverable records | Full enumeration, four ingestion models | `docs/BORN_BROKEN_AUDIT.md`, `results/pal21.json` | `python scripts/pal21.py` |
+| With unequal renewal costs, latest-expiration-first stays optimal if longer-kept records are not costlier; without that no order is optimal for every break time | Elementary proof + checks against all orders + counterexamples; no novelty claimed | `docs/RESOURCE_MODELS.md` Theorem I5, `results/pal24.json` | `python scripts/pal24.py` |
+| A one-year time step changes the protected share by 6–24 points on average, depending only on the rounding convention, on a synthetic distribution of scenarios | Comparison with the exact continuous-time count | `docs/TEMPORAL_RESOLUTION.md`, `results/pal30.json` | `python scripts/pal30.py` |
+| Choosing a renewal order as if every record cost the same loses 13.9 points on average when cost depends on size; a single size-aware rule is within 0.4 points of the matched choice | **Exploratory**, 400 synthetic archives, design fixed before the run | `docs/MODEL_MISSPECIFICATION.md`, `results/pal31.json` | `python scripts/pal31.py` |
 | The ranking "lead explains more variance than capacity" depends on the factor levels | Full enumeration | `docs/FACTOR_SENSITIVITY.md` | `python scripts/pal15.py` |
 
 ## Established about the artefact only
@@ -27,7 +30,7 @@ what is not.
 | Question | Verdict | Basis | What is missing |
 | --- | --- | --- | --- |
 | RQ1. Can risks that a simple evaluation misses be detected? | **Partially supported** | In the model: loss at utilisation one (I2.2), loss from renewal order (PAL-21, pre-break) | No case in a real archive. Where the closed form gives the same answer, no credit goes to simulation |
-| RQ2. Does the added information lead to better migration policies? | **Partially supported** | In the model, for per-record unit-cost renewal: ordering by retention end date is optimal and needs no break forecast (I4). Against the simple baseline, newest-first adds about 9–10 points of at-risk continuity on one grid | The setting is narrow (PAL-22); unequal cost and value break it; no calibration |
+| RQ2. Does the added information lead to better migration policies? | **Partially supported** | In the model, for per-record unit-cost renewal: ordering by retention end date is optimal and needs no break forecast (I4). Against oldest-live-first, newest-first adds 9.4–9.7 points of at-risk continuity as a macro average and 6.8–7.0 as a micro average on one grid; the median environment gains nothing (`docs/ESTIMANDS.md`) | The setting is narrow (PAL-22); unequal cost and value break it; no calibration |
 | RQ3. Do the effects replicate beyond conditions chosen by the designers? | **Not tested** | Theorems hold on their stated class, which is not the same thing. All grids were chosen by this project | A registered held-out test (PAL-26) on conditions fixed before running; calibration (PAL-25) |
 
 ## Not established

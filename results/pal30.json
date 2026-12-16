@@ -1,0 +1,355 @@
+{
+ "resolution": {
+  "scenarios": 20000,
+  "seed": 30,
+  "records": 10000,
+  "full_pass_under_one_year": 12623,
+  "distribution": "full pass log-uniform on 1 week..10 years; start uniform on 0..5 y; window uniform on 0.05..5 y",
+  "rows": [
+   {
+    "step": "year",
+    "rounding": "conservative",
+    "mean_abs_error_points": 24.3831905,
+    "p95_abs_error_points": 100.0,
+    "max_abs_error_points": 100.0,
+    "share_error_over_10_points": 0.40675,
+    "share_full_pass_verdict_flipped": 0.21145,
+    "mean_abs_error_points_full_pass_under_one_year": 27.79535134278698,
+    "mean_abs_error_points_full_pass_over_one_year": 18.54454249694998
+   },
+   {
+    "step": "year",
+    "rounding": "nearest",
+    "mean_abs_error_points": 7.420209,
+    "p95_abs_error_points": 56.92,
+    "max_abs_error_points": 100.0,
+    "share_error_over_10_points": 0.1392,
+    "share_full_pass_verdict_flipped": 0.0642,
+    "mean_abs_error_points_full_pass_under_one_year": 8.175794977422166,
+    "mean_abs_error_points_full_pass_over_one_year": 6.127303782025213
+   },
+   {
+    "step": "year",
+    "rounding": "optimistic",
+    "mean_abs_error_points": 6.253706499999999,
+    "p95_abs_error_points": 35.86,
+    "max_abs_error_points": 94.69999999999999,
+    "share_error_over_10_points": 0.21145,
+    "share_full_pass_verdict_flipped": 0.07485,
+    "mean_abs_error_points_full_pass_under_one_year": 1.7776503208429058,
+    "mean_abs_error_points_full_pass_over_one_year": 13.912816863223535
+   },
+   {
+    "step": "month",
+    "rounding": "conservative",
+    "mean_abs_error_points": 1.5962185,
+    "p95_abs_error_points": 5.62,
+    "max_abs_error_points": 100.0,
+    "share_error_over_10_points": 0.028,
+    "share_full_pass_verdict_flipped": 0.0152,
+    "mean_abs_error_points_full_pass_under_one_year": 1.6401940901528955,
+    "mean_abs_error_points_full_pass_over_one_year": 1.5209705842483394
+   },
+   {
+    "step": "month",
+    "rounding": "nearest",
+    "mean_abs_error_points": 0.3739925,
+    "p95_abs_error_points": 1.54,
+    "max_abs_error_points": 100.0,
+    "share_error_over_10_points": 0.0049,
+    "share_full_pass_verdict_flipped": 0.0033,
+    "mean_abs_error_points_full_pass_under_one_year": 0.30435554147191635,
+    "mean_abs_error_points_full_pass_over_one_year": 0.4931503321133252
+   },
+   {
+    "step": "month",
+    "rounding": "optimistic",
+    "mean_abs_error_points": 0.9154295,
+    "p95_abs_error_points": 4.38,
+    "max_abs_error_points": 56.96,
+    "share_error_over_10_points": 0.0178,
+    "share_full_pass_verdict_flipped": 0.00975,
+    "mean_abs_error_points_full_pass_under_one_year": 0.5899770260635349,
+    "mean_abs_error_points_full_pass_over_one_year": 1.4723207265826217
+   },
+   {
+    "step": "week",
+    "rounding": "conservative",
+    "mean_abs_error_points": 0.2619325,
+    "p95_abs_error_points": 1.09,
+    "max_abs_error_points": 27.91,
+    "share_error_over_10_points": 0.00295,
+    "share_full_pass_verdict_flipped": 0.003,
+    "mean_abs_error_points_full_pass_under_one_year": 0.21273310623465105,
+    "mean_abs_error_points_full_pass_over_one_year": 0.34611901857123495
+   },
+   {
+    "step": "week",
+    "rounding": "nearest",
+    "mean_abs_error_points": 0.08478350000000001,
+    "p95_abs_error_points": 0.36,
+    "max_abs_error_points": 15.85,
+    "share_error_over_10_points": 0.0003,
+    "share_full_pass_verdict_flipped": 0.00095,
+    "mean_abs_error_points_full_pass_under_one_year": 0.06746336053236157,
+    "mean_abs_error_points_full_pass_over_one_year": 0.1144204961366409
+   },
+   {
+    "step": "week",
+    "rounding": "optimistic",
+    "mean_abs_error_points": 0.2448305,
+    "p95_abs_error_points": 1.0699999999999998,
+    "max_abs_error_points": 33.7,
+    "share_error_over_10_points": 0.0022,
+    "share_full_pass_verdict_flipped": 0.0029,
+    "mean_abs_error_points_full_pass_under_one_year": 0.1860461063138715,
+    "mean_abs_error_points_full_pass_over_one_year": 0.3454181916768334
+   },
+   {
+    "step": "day",
+    "rounding": "conservative",
+    "mean_abs_error_points": 0.0368095,
+    "p95_abs_error_points": 0.15,
+    "max_abs_error_points": 5.66,
+    "share_error_over_10_points": 0.0,
+    "share_full_pass_verdict_flipped": 0.00035,
+    "mean_abs_error_points_full_pass_under_one_year": 0.030033272597639233,
+    "mean_abs_error_points_full_pass_over_one_year": 0.04840450047444761
+   },
+   {
+    "step": "day",
+    "rounding": "nearest",
+    "mean_abs_error_points": 0.011993,
+    "p95_abs_error_points": 0.05,
+    "max_abs_error_points": 2.33,
+    "share_error_over_10_points": 0.0,
+    "share_full_pass_verdict_flipped": 0.0001,
+    "mean_abs_error_points_full_pass_under_one_year": 0.009397924423671076,
+    "mean_abs_error_points_full_pass_over_one_year": 0.016433509556730376
+   },
+   {
+    "step": "day",
+    "rounding": "optimistic",
+    "mean_abs_error_points": 0.034489,
+    "p95_abs_error_points": 0.15,
+    "max_abs_error_points": 3.8,
+    "share_error_over_10_points": 0.0,
+    "share_full_pass_verdict_flipped": 0.0004,
+    "mean_abs_error_points_full_pass_under_one_year": 0.02584330190921334,
+    "mean_abs_error_points_full_pass_over_one_year": 0.04928290633048665
+   }
+  ]
+ },
+ "calendar": [
+  {
+   "policy": "calendar, exogenous readiness",
+   "service_ready_year": 0,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.4683588435374154,
+   "by_warning_lead": {
+    "1": 0.46835884353741525,
+    "2": 0.46835884353741525,
+    "3": 0.46835884353741525,
+    "5": 0.46835884353741525,
+    "8": 0.46835884353741525,
+    "12": 0.46835884353741525
+   }
+  },
+  {
+   "policy": "calendar, exogenous readiness",
+   "service_ready_year": 3,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.4683588435374154,
+   "by_warning_lead": {
+    "1": 0.46835884353741525,
+    "2": 0.46835884353741525,
+    "3": 0.46835884353741525,
+    "5": 0.46835884353741525,
+    "8": 0.46835884353741525,
+    "12": 0.46835884353741525
+   }
+  },
+  {
+   "policy": "calendar, exogenous readiness",
+   "service_ready_year": 8,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.37779761904762044,
+   "by_warning_lead": {
+    "1": 0.37779761904761894,
+    "2": 0.37779761904761894,
+    "3": 0.37779761904761894,
+    "5": 0.37779761904761894,
+    "8": 0.37779761904761894,
+    "12": 0.37779761904761894
+   }
+  },
+  {
+   "policy": "calendar, warning-dependent readiness",
+   "service_ready_year": null,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.2401026077097503,
+   "by_warning_lead": {
+    "1": 0.05403628117913833,
+    "2": 0.08529478458049883,
+    "3": 0.1622562358276645,
+    "5": 0.2925340136054423,
+    "8": 0.40212660619803503,
+    "12": 0.444367724867725
+   }
+  },
+  {
+   "policy": "warning-driven",
+   "service_ready_year": null,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.3284848828420255,
+   "by_warning_lead": {
+    "1": 0.07403628117913834,
+    "2": 0.11950113378684807,
+    "3": 0.22090702947845822,
+    "5": 0.39789115646258494,
+    "8": 0.5493197278911566,
+    "12": 0.6092539682539684
+   }
+  },
+  {
+   "policy": "readiness-only",
+   "service_ready_year": 0,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.6447704081632636,
+   "by_warning_lead": {
+    "1": 0.6447704081632648,
+    "2": 0.6447704081632648,
+    "3": 0.6447704081632648,
+    "5": 0.6447704081632648,
+    "8": 0.6447704081632648,
+    "12": 0.6447704081632648
+   }
+  },
+  {
+   "policy": "readiness-only",
+   "service_ready_year": 3,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.533116213151927,
+   "by_warning_lead": {
+    "1": 0.5331162131519273,
+    "2": 0.5331162131519273,
+    "3": 0.5331162131519273,
+    "5": 0.5331162131519273,
+    "8": 0.5331162131519273,
+    "12": 0.5331162131519273
+   }
+  },
+  {
+   "policy": "readiness-only",
+   "service_ready_year": 8,
+   "eligible_environments": 2520,
+   "macro_at_risk_continuity": 0.37779761904762044,
+   "by_warning_lead": {
+    "1": 0.37779761904761894,
+    "2": 0.37779761904761894,
+    "3": 0.37779761904761894,
+    "5": 0.37779761904761894,
+    "8": 0.37779761904761894,
+    "12": 0.37779761904761894
+   }
+  }
+ ],
+ "observability": [
+  {
+   "policy": "on-warning",
+   "years_until_operator_knows": 0,
+   "M1": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   }
+  },
+  {
+   "policy": "on-warning",
+   "years_until_operator_knows": 1,
+   "M1": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   }
+  },
+  {
+   "policy": "on-warning",
+   "years_until_operator_knows": 3,
+   "M1": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   }
+  },
+  {
+   "policy": "on-warning",
+   "years_until_operator_knows": "never",
+   "M1": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 37356,
+    "post_break_retained": 0
+   }
+  },
+  {
+   "policy": "deadline-5",
+   "years_until_operator_knows": 0,
+   "M1": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 55800
+   }
+  },
+  {
+   "policy": "deadline-5",
+   "years_until_operator_knows": 1,
+   "M1": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 52070
+   }
+  },
+  {
+   "policy": "deadline-5",
+   "years_until_operator_knows": 3,
+   "M1": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 43330
+   }
+  },
+  {
+   "policy": "deadline-5",
+   "years_until_operator_knows": "never",
+   "M1": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 0
+   },
+   "M0": {
+    "pre_break_at_risk_retained": 28453,
+    "post_break_retained": 19070
+   }
+  }
+ ]
+}

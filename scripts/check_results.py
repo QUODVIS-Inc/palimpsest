@@ -29,6 +29,11 @@ ARTIFACTS = {
     "pal19": {"inputs": ["scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal21": {"inputs": ["scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal23": {"inputs": ["scripts/pal23.py", ORACLE], "seeds": {"randomised": 23}},
+    "pal24": {"inputs": ["scripts/pal24.py", "palimpsest/resources.py"], "seeds": {"agreeable_check": 24}},
+    "pal29": {"inputs": ["scripts/pal29.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
+    "pal30": {"inputs": ["scripts/pal30.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": {"resolution": 30}},
+    "pal31": {"inputs": ["scripts/pal31.py"], "seeds": {"archives": 31, "bootstrap": 32}},
+    "pal31_controls": {"inputs": ["scripts/pal31_controls.py", "palimpsest/resources.py"], "seeds": "none (exact)"},
 }
 PROVENANCE = ROOT / "results" / "PROVENANCE.json"
 
@@ -75,7 +80,7 @@ def main(argv):
     if argv == ["--write"]:
         doc = {"environment": {"python": platform.python_version(), "platform": platform.platform(),
                                "requirements.lock": sha256(ROOT / "requirements.lock"),
-                               "extra": "pal15 additionally needs numpy and matplotlib"},
+                               "extra": "pal15 additionally needs numpy and matplotlib; pal31 needs numpy"},
                "source_commit": "the commit that contains this file; input digests below identify the code",
                "artifacts": {n: record(n) for n in ARTIFACTS}}
         PROVENANCE.write_text(json.dumps(doc, indent=2) + "\n")

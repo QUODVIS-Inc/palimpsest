@@ -1,0 +1,162 @@
+{
+ "evidence_structure": [
+  {
+   "records": 1000000,
+   "records_per_existing_timestamp": 1,
+   "evidence_reads": 1000000,
+   "days_to_commit_single_batch": 0.231
+  },
+  {
+   "records": 1000000,
+   "records_per_existing_timestamp": 100,
+   "evidence_reads": 10000,
+   "days_to_commit_single_batch": 0.033
+  },
+  {
+   "records": 1000000,
+   "records_per_existing_timestamp": 10000,
+   "evidence_reads": 100,
+   "days_to_commit_single_batch": 0.03102
+  },
+  {
+   "records": 1000000,
+   "records_per_existing_timestamp": 1000000,
+   "evidence_reads": 1,
+   "days_to_commit_single_batch": 0.031
+  }
+ ],
+ "batch_size_and_order": {
+  "records": 600,
+  "items": 120,
+  "break_at": 80.5,
+  "rows": [
+   {
+    "batch_size": 1,
+    "small_groups_first": 240,
+    "large_groups_first": 560
+   },
+   {
+    "batch_size": 10,
+    "small_groups_first": 240,
+    "large_groups_first": 560
+   },
+   {
+    "batch_size": 30,
+    "small_groups_first": 60,
+    "large_groups_first": 540
+   },
+   {
+    "batch_size": 60,
+    "small_groups_first": 60,
+    "large_groups_first": 540
+   },
+   {
+    "batch_size": 120,
+    "small_groups_first": 0,
+    "large_groups_first": 0
+   }
+  ]
+ },
+ "serial_against_pipelined": {
+  "io_heavy_first, serial": 50.0,
+  "io_heavy_first, pipelined": 40.25,
+  "cpu_heavy_first, serial": 50.0,
+  "cpu_heavy_first, pipelined": 25.25
+ },
+ "partial_batch": {
+  "objects": 100,
+  "all_hashed_by_day": 100.0,
+  "break_at_day": 100.5,
+  "protected_single_batch_token_latency_1": 0,
+  "protected_batches_of_10_token_latency_1": 90
+ },
+ "same_lambda": [
+  {
+   "name": "equal cost, all present, commit per record",
+   "lambda": 1.0,
+   "protected": 100
+  },
+  {
+   "name": "equal cost, all present, one batch, token takes 1 day",
+   "lambda": 1.0,
+   "protected": 0
+  },
+  {
+   "name": "same total work in one large and 99 small objects, large first",
+   "lambda": 1.0,
+   "protected": 49
+  },
+  {
+   "name": "same objects, small first",
+   "lambda": 1.0,
+   "protected": 99
+  },
+  {
+   "name": "equal cost, half the records arrive on day 80",
+   "lambda": 1.0,
+   "protected": 70
+  }
+ ],
+ "agreeable": {
+  "seed": 24,
+  "agreeable": {
+   "instances": 40000,
+   "lef_below_optimum": 0
+  },
+  "unrestricted": {
+   "instances": 40000,
+   "lef_below_optimum": 6544
+  }
+ },
+ "counterexamples": {
+  "no_order_is_optimal_for_every_break_time": {
+   "start": 4.5,
+   "records": {
+    "A": {
+     "cost": 2.0,
+     "expires": 10
+    },
+    "B": {
+     "cost": 1.0,
+     "expires": 6
+    }
+   },
+   "cases": [
+    {
+     "break_at": 5.9,
+     "at_risk_protected_by_order": {
+      "AB": 0,
+      "BA": 1
+     }
+    },
+    {
+     "break_at": 7.0,
+     "at_risk_protected_by_order": {
+      "AB": 1,
+      "BA": 0
+     }
+    }
+   ]
+  },
+  "lef_ratio": [
+   {
+    "small_records": 2,
+    "break_at": 2.5,
+    "latest_expiration_first": 1,
+    "optimum": 2
+   },
+   {
+    "small_records": 4,
+    "break_at": 4.5,
+    "latest_expiration_first": 1,
+    "optimum": 4
+   },
+   {
+    "small_records": 8,
+    "break_at": 8.5,
+    "latest_expiration_first": 1,
+    "optimum": 8
+   }
+  ]
+ }
+}

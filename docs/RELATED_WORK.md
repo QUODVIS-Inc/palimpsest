@@ -153,3 +153,43 @@ early to claim it as a result, because (a) point 3 of section 2 restricts where 
   renewal of a very large archive can take months and leaves a protection gap. The observation that renewal may not
   finish in time is therefore not new.
 * Priority rules for unit jobs with a ranking are classical: Gale (1968), doi:10.1016/S0021-9800(68)80039-0.
+
+## Addendum, 16 December 2026 (Directive 5.1, P1-A): renewal order under an unknown break time
+
+With unequal costs and an unknown break time, choosing a renewal order is a problem that scheduling theory has studied
+under other names. Two works matter directly.
+
+* **Epstein et al. (2012), "Universal Sequencing on an Unreliable Machine", doi:10.1137/110844210.** One fixed job order
+  that must do well against every future behaviour of the machine, including breakdowns; a factor of 4 deterministic and
+  e randomised for the min-sum objective without release dates, and much worse with release dates. An order fixed before
+  the machine's future is known is exactly our setting. Their objective is a weighted sum of a function of completion
+  times; we have not shown that their guarantees give a multiplicative bound on the *number completed before an unknown
+  deadline*, and do not claim they do.
+* **Disser, Klimm, Megow, Stiller (2017), "Packing a Knapsack of Unknown Capacity", arXiv:1307.2806.** Items with known
+  sizes and values, unknown capacity; universal orders achieve factor 2 in general and the golden ratio at unit density.
+  Their model discards an item that does not fit and continues. **Ours does not**: a renewal that is running when the
+  break occurs has consumed the time. They note that the stop-at-first-failure variant (studied by Megow and Mestre)
+  behaves differently and may admit no constant-factor universal order. Their results therefore must not be transferred
+  to renewal ordering as they stand.
+
+### Known, standard, or ours
+
+| statement | status |
+| --- | --- |
+| renewal may not finish before an algorithm fails | stated in BSI TR-03125 M.3 §2.4.4 |
+| two kinds of renewal with different data access | RFC 4998, RFC 6283 |
+| shortest-first maximises jobs completed by a common known deadline | textbook (special case of Moore 1968) |
+| I4, unit cost, different retention | application of Gale (1968) |
+| I5, agreeable cost and retention | elementary combination of the two rows above; no novelty claimed |
+| no single order is optimal for all break times with general costs | the premise of the universal-sequencing literature; our two-record example is only an instance |
+| size-blind policies can be arbitrarily worse | elementary; no novelty claimed |
+| how much changing the *resource model* changes renewal decisions, per renewal profile of the standards | not found in the works read; empirical content currently synthetic only |
+
+### Not read
+
+* **Gale (1968) in the original.** The full text could not be retrieved in this environment. The correspondence with I4
+  rests on the statement of the theorem as reproduced in secondary sources and on our own exhaustive check of I4. It
+  should be compared with the original before any submission.
+* Moore (1968) in the original; Megow and Mestre on the stop-at-first-failure model.
+* No systematic search has been made of value of information in scheduling, robust scheduling with scenario sets, or
+  scheduling with predictions. These are P1-B/P1-D items.
