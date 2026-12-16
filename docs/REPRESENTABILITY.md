@@ -32,7 +32,7 @@ Two figures were in circulation, 56/840 = 6.7% and 12/560 = 2.1%. Both are corre
 
 ## `representable` is also too strict
 
-* 79 pairs on the four mapped menu items are declared inexpressible and nevertheless reproduce the oracle exactly. The declaration looks only at the environment, so it rejects (for example) `always-x25519` against a peer that would refuse post-quantum transfers, which that policy never attempts. Agreement on one seed is necessary for expressibility and not sufficient, so this count is an upper bound on the false negatives.
+* 81 pairs on the four mapped menu items are declared inexpressible and nevertheless reproduce the oracle exactly. The declaration looks only at the environment, so it rejects (for example) `always-x25519` against a peer that would refuse post-quantum transfers, which that policy never attempts. Agreement on one seed is necessary for expressibility and not sufficient, so this count is an upper bound on the false negatives.
 * Ten of the fourteen items are rejected because "the simulator has no scheme for a declared migration date". `conf.c4_policy_migrate` is such a scheme. It is not the same policy: it re-wraps every stored record from the migration year on, whereas the oracle's `migrate-at-k` re-wraps only records whose algorithm is already known to be breaking. On the 500 migration-date pairs with the pack's creation schedule, `c4_policy_migrate` reproduces the oracle's exposure and delivery on 195.
 
 ## What can be claimed

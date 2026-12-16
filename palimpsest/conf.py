@@ -230,6 +230,13 @@ def named(pack_name):
     ]
 
 
+def _age_order(rid):
+    """Renewal order: oldest record first. Ids are "r{year}-{index}", and sorting them as strings would put
+    year 10 before year 2 (PAL-18)."""
+    year, _, index = rid.lstrip("r").partition("-")
+    return (int(year), index) if year.isdigit() else (float("inf"), rid)
+
+
 # ------------------------------------------------------------------ context and schemes
 class Ctx:
     """Archive key pairs per KEM, operation counters, and the adversary's key oracle."""
@@ -309,7 +316,7 @@ class ConfScheme:
     def rewrap(self, year, target):
         """Re-wrap data keys of records whose KEM the operator now distrusts (capacity-limited). The data key and
         the record ciphertext stay the same, so copies taken earlier keep their old wrap."""
-        todo = [rid for rid, o in sorted(self.store.items())
+        todo = [rid for rid, o in sorted(self.store.items(), key=lambda kv: _age_order(kv[0]))
                 if o["wrap"]["kem"] != target and self.sc.kem_learned(o["wrap"]["kem"], year)]
         for rid in todo[: self.sc.capacity_per_year]:
             o = self.store[rid]
@@ -354,7 +361,8 @@ class C4PolicyMigrate(ConfScheme):
 
     def step(self, year):
         if self.sc.migrate_year is not None and year >= self.sc.migrate_year:
-            todo = [rid for rid, o in sorted(self.store.items()) if o["wrap"]["kem"] != XWING]
+            todo = [rid for rid, o in sorted(self.store.items(), key=lambda kv: _age_order(kv[0]))
+                    if o["wrap"]["kem"] != XWING]
             for rid in todo[: self.sc.capacity_per_year]:
                 o = self.store[rid]
                 aad = rid.encode()

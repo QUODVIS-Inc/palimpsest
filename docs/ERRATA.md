@@ -1,5 +1,23 @@
 # Errata
 
+## 2026-12-16: capacity-limited re-wrapping served year 10 before year 2 in the confidentiality simulator (PAL-18)
+
+**What was wrong.** `conf.ConfScheme.rewrap`, `conf.C4PolicyMigrate.step` and the agent harness in `agents.py` chose
+the records to re-wrap with `sorted(store)`. Record ids are `r{year}-{index}` with the year unpadded, so the order was
+r0, r1, r10, r11, ..., r2, ...: not oldest first. This is the same defect that had already been found and fixed in
+`oracle.py`; it had survived in the simulator that the oracle is compared with.
+
+**Effect.** Only runs in which capacity binds and the backlog spans creation years on both sides of 10 are affected.
+`STRESS.md` was regenerated on the full grid: the `c1_x25519_rewrap` and `c5_mlkem_rewrap` summaries move by at most
+about 0.02 in any printed cell. All numbers in `H2.md` are unchanged. In `docs/REPRESENTABILITY.md` the count of
+declared-inexpressible pairs that nevertheless match the oracle goes from 79 to 81; the 56/840 and 12/560 counts do not
+change.
+
+**Not regenerated.** Stored agent runs (scripted and LLM) and the leaderboard files built from them were produced with
+the old ordering and are left as they are. Re-running an agent with current code can differ from its stored row.
+
+**Guard.** `tests/test_conf.py::test_record_ids_sort_oldest_first`.
+
 ## Unreleased — the H2 split manifest was published as -0.00625 (PAL-12)
 
 **Wrong.** `results/h2_summary.json` recorded `"manifest": -0.00625`, and so did the Provenance section of

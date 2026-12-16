@@ -27,6 +27,7 @@ import time
 import urllib.request
 
 from .conf import KEMS, MLKEM, X25519, XWING, ConfScheme
+from .conf import _age_order
 from .packs import PACKS
 
 AGENT_API_VERSION = "1"
@@ -147,7 +148,8 @@ class AgentScheme(ConfScheme):
         self._decide(year)
         if not self._rt or not self._rc:
             return
-        todo = [rid for rid, o in sorted(self.store.items()) if o["wrap"]["kem"] != self._rt]
+        todo = [rid for rid, o in sorted(self.store.items(), key=lambda kv: _age_order(kv[0]))
+                if o["wrap"]["kem"] != self._rt]
         for rid in todo[: self._rc]:
             o = self.store[rid]
             aad = rid.encode()
