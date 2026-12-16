@@ -135,7 +135,7 @@ def study(a):
     choice = {m: int(np.argmax(np.round(train_u[m], 12))) for m in MODELS}
     test_u = {m: np.array([np.nanmean(s) for s in test_series[m]]) for m in MODELS}
     off = {m: float(np.nanmean(offline(m, a["size"], a["expiry"], a["test"]))) for m in MODELS}
-    return {"choice": choice, "test_u": test_u, "series": test_series, "complete": complete, "offline": off,
+    return {"choice": choice, "train_u": train_u, "test_u": test_u, "series": test_series, "complete": complete, "offline": off,
             "valid": risk.any(axis=1)}
 
 

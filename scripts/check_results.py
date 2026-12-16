@@ -33,6 +33,10 @@ ARTIFACTS = {
     "pal29": {"inputs": ["scripts/pal29.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal30": {"inputs": ["scripts/pal30.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": {"resolution": 30}},
     "pal31": {"inputs": ["scripts/pal31.py"], "seeds": {"archives": 31, "bootstrap": 32}},
+    "pal32": {"inputs": ["scripts/pal32.py", "scripts/pal31.py"], "seeds": {"archives": 31, "samples": 32}},
+    "pal33": {"inputs": ["scripts/pal33.py"], "seeds": {"replicates": 33}},
+    "pal35": {"inputs": ["scripts/pal35.py", "scripts/pal31.py", "results/pal31.json"], "seeds": {"archives": 31, "bootstrap": 35}},
+    "pal36": {"inputs": ["scripts/pal36.py", "scripts/pal31.py"], "seeds": {"archives": 31}},
     "pal31_controls": {"inputs": ["scripts/pal31_controls.py", "palimpsest/resources.py"], "seeds": "none (exact)"},
 }
 PROVENANCE = ROOT / "results" / "PROVENANCE.json"
