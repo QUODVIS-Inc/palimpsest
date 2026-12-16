@@ -42,6 +42,13 @@ ARTIFACTS = {
     "pal38": {"inputs": ["scripts/pal38.py", "scripts/pal31.py"], "seeds": {"development": 3801, "evaluation": 31, "bootstrap": 38}},
     "pal31_calibrated": {"inputs": ["scripts/pal31_calibrated.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"cells": 39}},
     "pal31_controls": {"inputs": ["scripts/pal31_controls.py", "palimpsest/resources.py"], "seeds": "none (exact)"},
+    "pal39": {"inputs": ["scripts/pal39.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"resamples": 39, "lef": 53}},
+    "pal40": {"inputs": ["scripts/pal40.py", "scripts/pal31_calibrated.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"cells": 39, "young_archive": 40, "lef": 53}},
+    "pal41": {"inputs": ["scripts/pal41.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53}},
+    "pal42": {"inputs": ["scripts/pal42.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "within": 42, "between": 43}},
+    "pal43": {"inputs": ["scripts/pal43.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "random": 4301, "weights": 4302}},
+    "pal44": {"inputs": ["scripts/pal44.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "file": 4401, "cluster": 4402, "tails": 4403}},
+    "pal45": {"inputs": ["scripts/pal45.py", "scripts/pal31_calibrated.py", "scripts/regime.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"lef": 53, "groups": 4501, "sizes": 4502, "retention": 4503}},
 }
 PROVENANCE = ROOT / "results" / "PROVENANCE.json"
 

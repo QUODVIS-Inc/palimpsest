@@ -1,0 +1,1098 @@
+{
+ "population": "41,000 observed files",
+ "projects": 1445,
+ "retention": "non-binding",
+ "skip_counterexample": {
+  "processing_time": [
+   10.0,
+   1.0
+  ],
+  "retention_end": [
+   100.0,
+   5.0
+  ],
+  "break_time": 10.5,
+  "runs": [
+   {
+    "order": [
+     0,
+     1
+    ],
+    "commit_time": 10.0,
+    "long_retained_object_protected": true
+   },
+   {
+    "order": [
+     1,
+     0
+    ],
+    "commit_time": 11.0,
+    "long_retained_object_protected": false
+   }
+  ]
+ },
+ "cells": [
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G1",
+   "u1_lef": 0.9585674229061493,
+   "u1_smallest": 0.9985528860774893,
+   "gain_points": 3.9985463171339997
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:100",
+   "u1_lef": 0.9582628793868986,
+   "u1_smallest": 0.9982361170245119,
+   "gain_points": 3.997323763761329
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:1000",
+   "u1_lef": 0.9553555136548872,
+   "u1_smallest": 0.9939176449121099,
+   "gain_points": 3.856213125722263
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:10000",
+   "u1_lef": 0.9264035034365306,
+   "u1_smallest": 0.9939176449121099,
+   "gain_points": 6.751414147557933
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G4",
+   "u1_lef": 0.7506234413965087,
+   "u1_smallest": 0.7506234413965087,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.9098450215923605,
+    "between random, within smallest": 0.9098450215923605,
+    "between shortest-unit, within random": 0.9913995499057234,
+    "between shortest-unit, within smallest": 0.9913995499057234,
+    "between time-per-file, within random": 0.9914370780366158
+   }
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G1",
+   "u1_lef": 0.8759222066784258,
+   "u1_smallest": 0.994990937290919,
+   "gain_points": 11.906873061249323
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:100",
+   "u1_lef": 0.8753117206982544,
+   "u1_smallest": 0.9943677391886139,
+   "gain_points": 11.905601849035952
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:1000",
+   "u1_lef": 0.8698376011191533,
+   "u1_smallest": 0.9876528191715832,
+   "gain_points": 11.781521805242988
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:10000",
+   "u1_lef": 0.8168602883036311,
+   "u1_smallest": 0.986557995255763,
+   "gain_points": 16.969770695213192
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G4",
+   "u1_lef": 0.49875311720698257,
+   "u1_smallest": 0.49875311720698257,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.7549279849157594,
+    "between random, within smallest": 0.7549279849157594,
+    "between shortest-unit, within random": 0.9827130953105042,
+    "between shortest-unit, within smallest": 0.9827130953105042,
+    "between time-per-file, within random": 0.9827876649838817
+   }
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G1",
+   "u1_lef": 0.6700432455446749,
+   "u1_smallest": 0.9835368894836081,
+   "gain_points": 31.34936439389332
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:100",
+   "u1_lef": 0.6688157654643878,
+   "u1_smallest": 0.9822942643391521,
+   "gain_points": 31.347849887476432
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:1000",
+   "u1_lef": 0.657745879204428,
+   "u1_smallest": 0.9692232832552765,
+   "gain_points": 31.147740405084857
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:10000",
+   "u1_lef": 0.5431543093485798,
+   "u1_smallest": 0.9123532631835047,
+   "gain_points": 36.919895383492495
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G4",
+   "u1_lef": 0.0,
+   "u1_smallest": 0.0,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.4400340003649413,
+    "between random, within smallest": 0.4400340003649413,
+    "between shortest-unit, within random": 0.958874399367435,
+    "between shortest-unit, within smallest": 0.958874399367435,
+    "between time-per-file, within random": 0.9614768566388906
+   }
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G1",
+   "u1_lef": 0.5060176388297548,
+   "u1_smallest": 0.9702654339760356,
+   "gain_points": 46.42477951462808
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:100",
+   "u1_lef": 0.5048172252296089,
+   "u1_smallest": 0.9690712243780792,
+   "gain_points": 46.425399914847034
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:1000",
+   "u1_lef": 0.4938872331366705,
+   "u1_smallest": 0.9590049267076212,
+   "gain_points": 46.51176935709507
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:10000",
+   "u1_lef": 0.386837783589806,
+   "u1_smallest": 0.8509214767958153,
+   "gain_points": 46.40836932060093
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G4",
+   "u1_lef": 0.0,
+   "u1_smallest": 0.0,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.24999002493765587,
+    "between random, within smallest": 0.24999002493765587,
+    "between shortest-unit, within random": 0.9435565963140928,
+    "between shortest-unit, within smallest": 0.9435565963140928,
+    "between time-per-file, within random": 0.9524232710905663
+   }
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G1",
+   "u1_lef": 0.26077908886320783,
+   "u1_smallest": 0.9244933398211788,
+   "gain_points": 66.3714250957971
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:100",
+   "u1_lef": 0.25958883279605866,
+   "u1_smallest": 0.9232771729213551,
+   "gain_points": 66.36883401252965
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:1000",
+   "u1_lef": 0.2485250288911867,
+   "u1_smallest": 0.9127182044887779,
+   "gain_points": 66.41931755975912
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:10000",
+   "u1_lef": 0.1405024025302597,
+   "u1_smallest": 0.7317073170731707,
+   "gain_points": 59.1204914542911
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G4",
+   "u1_lef": 0.0,
+   "u1_smallest": 0.0,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.23107317073170733,
+    "between random, within smallest": 0.23107317073170733,
+    "between shortest-unit, within random": 0.8249063925551974,
+    "between shortest-unit, within smallest": 0.8249063925551974,
+    "between time-per-file, within random": 0.9003482756523326
+   }
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G1",
+   "u1_lef": 0.9583476674168239,
+   "u1_smallest": 0.9690367374247308,
+   "gain_points": 1.0689070007906976
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:100",
+   "u1_lef": 0.9580499969588224,
+   "u1_smallest": 0.9687062830728058,
+   "gain_points": 1.0656286113983393
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:1000",
+   "u1_lef": 0.9552338665531293,
+   "u1_smallest": 0.965877987956937,
+   "gain_points": 1.0644121403807771
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:10000",
+   "u1_lef": 0.9257952679277417,
+   "u1_smallest": 0.9403929201386776,
+   "gain_points": 1.4597652210935896
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G4",
+   "u1_lef": 0.7506234413965087,
+   "u1_smallest": 0.7506234413965087,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.9548693510127121,
+    "between random, within smallest": 0.9548693510127121,
+    "between shortest-unit, within random": 0.9594122620278571,
+    "between shortest-unit, within smallest": 0.9594122620278571,
+    "between time-per-file, within random": 0.965804573931026
+   }
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G1",
+   "u1_lef": 0.8750608235508789,
+   "u1_smallest": 0.8961509032297306,
+   "gain_points": 2.109007967885168
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:100",
+   "u1_lef": 0.8744358615655983,
+   "u1_smallest": 0.8955598807858404,
+   "gain_points": 2.1124019220242096
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:1000",
+   "u1_lef": 0.8688644243050909,
+   "u1_smallest": 0.8899093729091905,
+   "gain_points": 2.1044948604099556
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:10000",
+   "u1_lef": 0.8150355817772641,
+   "u1_smallest": 0.8351073535673013,
+   "gain_points": 2.0071771790037163
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G4",
+   "u1_lef": 0.49875311720698257,
+   "u1_smallest": 0.49875311720698257,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.8662258986679643,
+    "between random, within smallest": 0.8662258986679643,
+    "between shortest-unit, within random": 0.8797577397968492,
+    "between shortest-unit, within smallest": 0.8797577397968492,
+    "between time-per-file, within random": 0.8896375524603127
+   }
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G1",
+   "u1_lef": 0.6668982421993797,
+   "u1_smallest": 0.7059077306733167,
+   "gain_points": 3.9009488473937037
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:100",
+   "u1_lef": 0.6656833525941245,
+   "u1_smallest": 0.7046773310625875,
+   "gain_points": 3.8993978468462975
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:1000",
+   "u1_lef": 0.6546438781096041,
+   "u1_smallest": 0.6935101271212213,
+   "gain_points": 3.886624901161717
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:10000",
+   "u1_lef": 0.5388966607870568,
+   "u1_smallest": 0.580256675384709,
+   "gain_points": 4.136001459765226
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G4",
+   "u1_lef": 0.0,
+   "u1_smallest": 0.0,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.646509275591509,
+    "between random, within smallest": 0.646509275591509,
+    "between shortest-unit, within random": 0.6785384708959309,
+    "between shortest-unit, within smallest": 0.6785384708959309,
+    "between time-per-file, within random": 0.6931363664010705
+   }
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G1",
+   "u1_lef": 0.5004179186180889,
+   "u1_smallest": 0.5353320965877988,
+   "gain_points": 3.491417796970986
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:100",
+   "u1_lef": 0.4992092938385743,
+   "u1_smallest": 0.5341220120430631,
+   "gain_points": 3.491271820448877
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:1000",
+   "u1_lef": 0.4882914664558117,
+   "u1_smallest": 0.5232650082111794,
+   "gain_points": 3.497354175536771
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:10000",
+   "u1_lef": 0.381363664010705,
+   "u1_smallest": 0.41968250106441213,
+   "gain_points": 3.831883705370714
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G4",
+   "u1_lef": 0.0,
+   "u1_smallest": 0.0,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.4750729882610547,
+    "between random, within smallest": 0.4750729882610547,
+    "between shortest-unit, within random": 0.5176151085700382,
+    "between shortest-unit, within smallest": 0.5176151085700382,
+    "between time-per-file, within random": 0.5234012529651481
+   }
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G1",
+   "u1_lef": 0.25072884861018185,
+   "u1_smallest": 0.26813369016483185,
+   "gain_points": 1.7404841554649997
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:100",
+   "u1_lef": 0.2495225351256006,
+   "u1_smallest": 0.2669302353871419,
+   "gain_points": 1.7407700261541286
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:1000",
+   "u1_lef": 0.2386716136488048,
+   "u1_smallest": 0.2559455020984125,
+   "gain_points": 1.72738884496077
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:10000",
+   "u1_lef": 0.12894592786326867,
+   "u1_smallest": 0.14415181558299373,
+   "gain_points": 1.520588771972506
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G4",
+   "u1_lef": 0.0,
+   "u1_smallest": 0.0,
+   "gain_points": 0.0
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G2",
+   "u1": {
+    "between random, within random": 0.2347939298096223,
+    "between random, within smallest": 0.2347939298096223,
+    "between shortest-unit, within random": 0.26304160330880116,
+    "between shortest-unit, within smallest": 0.26304160330880116,
+    "between time-per-file, within random": 0.2608832796058634
+   }
+  }
+ ],
+ "latency": [
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.8125418161912292,
+   "u1_smallest": 0.9805547107840156,
+   "gain_points": 16.801289459278635
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.943251627029986,
+   "u1_smallest": 0.9928836445471686,
+   "gain_points": 4.963201751718261
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.9250653853171947,
+   "u1_smallest": 0.9937959978103522,
+   "gain_points": 6.873061249315748
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.20647162581351503,
+   "u1_smallest": 0.24109239097378504,
+   "gain_points": 3.4620765160270017
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.8053038136366402,
+   "u1_smallest": 0.9720819901465848,
+   "gain_points": 16.677817650994463
+  },
+  {
+   "profile": "host",
+   "lambda": 0.75,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.9081564381728605,
+   "u1_smallest": 0.992701173894532,
+   "gain_points": 8.454473572167153
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.7072988261054681,
+   "u1_smallest": 0.9698315187640655,
+   "gain_points": 26.253269265859736
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.8539018307888815,
+   "u1_smallest": 0.9857064655434584,
+   "gain_points": 13.180463475457692
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.8149139346755063,
+   "u1_smallest": 0.9852198771364272,
+   "gain_points": 17.03059424609209
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.19678243415850616,
+   "u1_smallest": 0.2405814731464023,
+   "gain_points": 4.379903898789614
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.6972811872757132,
+   "u1_smallest": 0.9582750440970744,
+   "gain_points": 26.099385682136123
+  },
+  {
+   "profile": "host",
+   "lambda": 1.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.7986132230399611,
+   "u1_smallest": 0.975609756097561,
+   "gain_points": 17.699653305759988
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.5270239036554953,
+   "u1_smallest": 0.9484763700504835,
+   "gain_points": 42.145246639498815
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.6402286965513047,
+   "u1_smallest": 0.9672769296271517,
+   "gain_points": 32.704823307584704
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.5413296028222128,
+   "u1_smallest": 0.9117450276747155,
+   "gain_points": 37.041542485250275
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.1798187458183809,
+   "u1_smallest": 0.23952314336110941,
+   "gain_points": 5.970439754272852
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.5161486527583481,
+   "u1_smallest": 0.9382640958579161,
+   "gain_points": 42.21154430995681
+  },
+  {
+   "profile": "host",
+   "lambda": 1.5,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.5218660665409646,
+   "u1_smallest": 0.9026214950428806,
+   "gain_points": 38.0755428501916
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.42002919530442184,
+   "u1_smallest": 0.9294446809804755,
+   "gain_points": 50.941548567605366
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.483790523690773,
+   "u1_smallest": 0.9568152788759808,
+   "gain_points": 47.30247551852078
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.3856213125722279,
+   "u1_smallest": 0.8497050057782374,
+   "gain_points": 46.40836932060095
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.16561644668815764,
+   "u1_smallest": 0.2385073900614318,
+   "gain_points": 7.289094337327414
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.40922085031324124,
+   "u1_smallest": 0.9184356182713946,
+   "gain_points": 50.92147679581534
+  },
+  {
+   "profile": "host",
+   "lambda": 2.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.37467307341402595,
+   "u1_smallest": 0.8411897086551913,
+   "gain_points": 46.65166352411653
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.23480323581290674,
+   "u1_smallest": 0.8668085882853841,
+   "gain_points": 63.200535247247736
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.24590961620339397,
+   "u1_smallest": 0.9086430265798917,
+   "gain_points": 66.27334103764977
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.1405024025302597,
+   "u1_smallest": 0.7317073170731707,
+   "gain_points": 59.1204914542911
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.12484033817894288,
+   "u1_smallest": 0.23449911805851226,
+   "gain_points": 10.965877987956937
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.22395231433611093,
+   "u1_smallest": 0.8563347728240376,
+   "gain_points": 63.238245848792666
+  },
+  {
+   "profile": "host",
+   "lambda": 4.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.1380694604951037,
+   "u1_smallest": 0.7317073170731707,
+   "gain_points": 59.3637856578067
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.8115138981813759,
+   "u1_smallest": 0.8291405632260812,
+   "gain_points": 1.7626665044705336
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.9428866857247127,
+   "u1_smallest": 0.9546864545952192,
+   "gain_points": 1.1799768870506488
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.9232406787908277,
+   "u1_smallest": 0.9378383310017638,
+   "gain_points": 1.4597652210936118
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.20507876649838816,
+   "u1_smallest": 0.20715284958335867,
+   "gain_points": 0.20740830849705072
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.80420898972082,
+   "u1_smallest": 0.8216653488230643,
+   "gain_points": 1.74563591022443
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 0.75,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.9075482026640715,
+   "u1_smallest": 0.9221458548750076,
+   "gain_points": 1.4597652210936007
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.7053889666078705,
+   "u1_smallest": 0.730971352107536,
+   "gain_points": 2.5582385499665516
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.8528070068730612,
+   "u1_smallest": 0.8745818380877076,
+   "gain_points": 2.1774831214646406
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.8136974636579283,
+   "u1_smallest": 0.8331609999391765,
+   "gain_points": 1.9463536281248195
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.19495164527705128,
+   "u1_smallest": 0.1975001520588772,
+   "gain_points": 0.25485067818259155
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.6952131865458305,
+   "u1_smallest": 0.7208199014658475,
+   "gain_points": 2.560671492001698
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.794963809987227,
+   "u1_smallest": 0.8162520527948423,
+   "gain_points": 2.128824280761521
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.5226567727023904,
+   "u1_smallest": 0.5508545708898485,
+   "gain_points": 2.8197798187458045
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.6370658719056018,
+   "u1_smallest": 0.6759929444680981,
+   "gain_points": 3.892707256249628
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.5364637187519007,
+   "u1_smallest": 0.577215497840764,
+   "gain_points": 4.07517790888633
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.17751961559515844,
+   "u1_smallest": 0.1806520284654218,
+   "gain_points": 0.31324128702633625
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.5116477099933094,
+   "u1_smallest": 0.5396873669484824,
+   "gain_points": 2.8039656955172965
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 1.5,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.5176084179794417,
+   "u1_smallest": 0.5577519615595159,
+   "gain_points": 4.014354358007422
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.4142083814853111,
+   "u1_smallest": 0.4381789428866857,
+   "gain_points": 2.39705614013746
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.47855969831518763,
+   "u1_smallest": 0.5115868864424304,
+   "gain_points": 3.3027188127242812
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.38014719299312694,
+   "u1_smallest": 0.41846603004683414,
+   "gain_points": 3.83188370537072
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.1628915516087829,
+   "u1_smallest": 0.16642539991484703,
+   "gain_points": 0.35338483060641246
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.403320965877988,
+   "u1_smallest": 0.42716379782251684,
+   "gain_points": 2.3842831944528853
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 2.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.3691989538349249,
+   "u1_smallest": 0.40751779088863205,
+   "gain_points": 3.831883705370714
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.2261723739431908,
+   "u1_smallest": 0.240374673073414,
+   "gain_points": 1.4202299130223195
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.2361778480627699,
+   "u1_smallest": 0.25296514810534637,
+   "gain_points": 1.6787300042576474
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.001,
+   "u1_lef": 0.12833769235447967,
+   "u1_smallest": 0.14354358007420473,
+   "gain_points": 1.520588771972506
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:100",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.12241956085396265,
+   "u1_smallest": 0.12651906818320055,
+   "gain_points": 0.4099507329237903
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:1000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.2149504288060337,
+   "u1_smallest": 0.22954808101696977,
+   "gain_points": 1.4597652210936063
+  },
+  {
+   "profile": "high-latency",
+   "lambda": 4.0,
+   "structure": "G3:10000",
+   "tau_over_W": 0.01,
+   "u1_lef": 0.12651298582811263,
+   "u1_smallest": 0.14171887354783774,
+   "gain_points": 1.5205887719725113
+  }
+ ]
+}

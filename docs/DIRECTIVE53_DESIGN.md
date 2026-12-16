@@ -106,4 +106,12 @@ the headline and no feature is added to work around it.
 
 ## Deviations
 
-(none yet)
+1. **G4 commit time is computed with `math.fsum`.** With a plain cumulative sum, two orders gave full-pass times that
+   differed in the last bit, and one break-time grid point lies exactly on the full pass at lambda = 1, so G4 showed
+   a spurious -0.25 point "ordering effect". Found on the first run of PAL-42; a test now covers it.
+2. **PAL-40 has one added, post-hoc case** (`young_archive`). The 60 predeclared cells came out identical between S and
+   G, which left open whether the correction can matter at all. The added case is constructed so that it can and is
+   not evidence about how often it does.
+3. **PAL-45 under G2**: "smallest-first" and "largest-first" are not defined for units with several members. The
+   size-aware rule used is units in ascending processing time per unit of the objective (per file for U1, per byte
+   for U2). Members inside a unit are in file order.

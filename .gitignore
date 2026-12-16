@@ -23,6 +23,13 @@ results/*
 !results/pal36.json
 !results/pal38.json
 !results/pal31_controls.json
+!results/pal39.json
+!results/pal40.json
+!results/pal41.json
+!results/pal42.json
+!results/pal43.json
+!results/pal44.json
+!results/pal45.json
 !results/PROVENANCE.json
 logs/
 report/
