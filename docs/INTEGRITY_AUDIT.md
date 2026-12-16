@@ -97,14 +97,18 @@ incomplete for a reason that is nobody's cryptographic failure.
 
 ## 5. Renewal order matters, and the benchmark's order is wasteful
 
-Building the closed form surfaced a modelling point the track had not made. The benchmark renews
-oldest-record-first, which is the obvious implementation. But the oldest records are the ones whose
-retention is closest to expiring, and **a record that expires before the break never needed renewing at
-all**. A risk-first order — at-risk records first, longest remaining retention first — strictly dominates
-oldest-first whenever capacity binds and some retention expires before the break.
+The benchmark renews oldest-record-first. The oldest records are the ones whose retention is closest to
+expiring, and a record that expires before the break never needed renewing at all.
 
-Both orders are implemented (`Archive.order`) and both are reproduced by the closed form. This is a small
-result but it is a real one about renewal policy, and it belongs to scheduling rather than to cryptography.
+With one break and a common retention period, risk-first (at-risk records first) is optimal, and so is
+**newest-first**, which needs neither the break year nor the retention period (Theorem I3 in
+`docs/INTEGRITY_THEORY.md`). Oldest-first is weakly worse, and strictly worse in 894 of 3,240 enumerated
+conditions under `on-warning` and 1,912 of 3,240 under `deadline-5` (`python scripts/pal19.py`).
+
+An earlier version of this section said risk-first "strictly dominates oldest-first whenever capacity binds
+and some retention expires before the break". **That is false.** If the expiring records are served in years
+in which nothing at risk exists yet, capacity binds, retention expires, and the two orders keep the same
+records (`tests/test_integrity_theory.py::test_risk_first_is_not_strictly_better_whenever_capacity_binds_and_retention_expires`).
 
 ## 6. What this does not establish
 

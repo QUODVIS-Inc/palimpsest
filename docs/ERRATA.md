@@ -1,5 +1,21 @@
 # Errata
 
+## 2026-12-16: statements from PR 6 and PR 7 that were wrong or unscoped (PAL-13, PAL-14, PAL-16, PAL-17)
+
+* "Capacity can change the outcome in exactly one of the six (lead, lag) cells." True at break year 12 only. Over the
+  grid's fifteen break years it is two cells. Corrected in `STRESS_INTEGRITY.md` (regenerated) and
+  `docs/INTEGRITY_AUDIT.md`.
+* "The closed form reproduces the replay in 5,991 of 6,000 conditions; the residue requires simulation." The nine
+  disagreements were two defects in the closed form (same-year budget not charged to older cohorts; timestamp
+  authority readiness ignored by `after-break`). See `tests/data/pal16_disagreements.json`.
+* "Risk-first strictly dominates oldest-first whenever capacity binds and some retention expires before the break."
+  False; counterexample in `tests/test_integrity_theory.py`. The correct statement is Theorem I3.
+* "LINCOS and ELSA give information-theoretic integrity and confidentiality." Their confidentiality is
+  information-theoretic; their integrity is computational and renewable. The journal version of ELSA was also
+  attributed to two authors; it has five.
+* The simulator "can express 6.7% of pairs" and "2.1%" circulated without their denominators. They are 56/840 over all
+  sets and 12/560 over the confirmation set.
+
 ## 2026-12-16: capacity-limited re-wrapping served year 10 before year 2 in the confidentiality simulator (PAL-18)
 
 **What was wrong.** `conf.ConfScheme.rewrap`, `conf.C4PolicyMigrate.step` and the agent harness in `agents.py` chose

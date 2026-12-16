@@ -154,11 +154,11 @@ from .stress import QUALIFIER
 
 LEVEL_WARNING = (
     "**The factor shares below are a property of these factor levels, not of archives (Phase D).** An "
-    "independent model in `palimpsest/integrity_oracle.py` shows that at 150 records both capacities "
-    "here (30 and 300 a year) are enough to renew the whole archive within a five-year warning, and "
-    "neither helps at a lead of zero or less, so capacity can change the outcome in exactly one of the "
-    "six (lead, lag) cells. On levels where capacity can bind, its variance share overtakes the warning "
-    "lead's and the ranking reverses. See `docs/INTEGRITY_AUDIT.md`.")
+    "independent model in `palimpsest/integrity_oracle.py` shows that at 150 records capacity (30 or 300 "
+    "a year) changes the outcome in only two of the six (lead, lag) cells: lead 5 with lag 4, and lead 5 "
+    "with lag 0 for the two earliest break years. At a lead of zero or less it never does. On levels where "
+    "capacity can bind, its variance share overtakes the warning lead's and the ranking reverses. See "
+    "`docs/INTEGRITY_AUDIT.md` and `docs/FACTOR_SENSITIVITY.md`.")
 
 
 def write_md(summ, path="STRESS_INTEGRITY.md"):

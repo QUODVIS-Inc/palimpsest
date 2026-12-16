@@ -126,7 +126,9 @@ POLICIES = {"no-renewal": no_renewal, "periodic-5": periodic(5), "periodic-10": 
 # benchmark does; it is also wasteful, because the oldest records are the ones whose retention is closest
 # to expiring, and a record that expires before the break never needed renewing. Risk-first spends the
 # budget on records that are still at risk, longest remaining retention first.
-ORDERS = ("oldest-first", "risk-first")
+# Newest-first uses neither the break year nor the retention period. With one break and one retention period
+# for all records it is optimal (Theorem I3 in `docs/INTEGRITY_THEORY.md`).
+ORDERS = ("oldest-first", "risk-first", "newest-first")
 
 
 # ----------------------------------------------------------------------------- the model
@@ -151,6 +153,9 @@ def run(ar, policy):
                     expires = created[r] + ar.retention_years
                     at_risk = z is None or expires > z
                     return (not at_risk, -expires, r)     # at-risk first, longest retention first
+            elif ar.order == "newest-first":
+                def key(r):
+                    return (-created[r], r)
             else:
                 def key(r):
                     return (created[r], r)
@@ -316,7 +321,7 @@ def _order(ar, z):
     if ar.order == "risk-first":
         return sorted(ar.create_years,
                       key=lambda c: (c + ar.retention_years <= z, -(c + ar.retention_years), c))
-    return sorted(ar.create_years)
+    return sorted(ar.create_years, reverse=ar.order == "newest-first")
 
 
 def _renewal_years(ar, policy_name, z, ready):

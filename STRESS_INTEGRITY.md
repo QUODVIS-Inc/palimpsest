@@ -8,7 +8,7 @@ Every break year from 2028 to 2056 (every second year) for three families (a qua
 
 **Reading *safe from* (PAL-05).** The break-year grid steps in two-year rungs (2, 4, ... 30 years after 2026), so *safe from Z* means: of the years tested, Z is the earliest such that no tested year at or after Z fails in any condition. Years between the rungs were not tried and are not claims, and nothing is extrapolated past the last rung. Where no tested year passes, the entry is blank rather than given a year. A threshold summarises the whole curve only where failure is downward-closed.
 
-**The factor shares below are a property of these factor levels, not of archives (Phase D).** An independent model in `palimpsest/integrity_oracle.py` shows that at 150 records both capacities here (30 and 300 a year) are enough to renew the whole archive within a five-year warning, and neither helps at a lead of zero or less, so capacity can change the outcome in exactly one of the six (lead, lag) cells. On levels where capacity can bind, its variance share overtakes the warning lead's and the ranking reverses. See `docs/INTEGRITY_AUDIT.md`.
+**The factor shares below are a property of these factor levels, not of archives (Phase D).** An independent model in `palimpsest/integrity_oracle.py` shows that at 150 records capacity (30 or 300 a year) changes the outcome in only two of the six (lead, lag) cells: lead 5 with lag 4, and lead 5 with lag 0 for the two earliest break years. At a lead of zero or less it never does. On levels where capacity can bind, its variance share overtakes the warning lead's and the ranking reverses. See `docs/INTEGRITY_AUDIT.md` and `docs/FACTOR_SENSITIVITY.md`.
 
 * **Forgery rate**: share of grid scenarios in which a forgery is accepted.
 * **Genuine kept**: 1 - false-reject rate at 30 years (mean / worst over the grid).
@@ -68,9 +68,9 @@ Share of grid scenarios with an accepted forgery, by break year (quantum family)
 ## Provenance
 
 * Regenerate with `python -m palimpsest.stress_integrity`
-* Producing commit `2740b00` (working tree had uncommitted changes)
+* Producing commit `d9cc313` (working tree had uncommitted changes)
 * Engine version 1, stream version 1
-* Input digest `c0e4f36b54ddb17361ff64f36fbd511b76c2c75a82292bf356d0111ce2d72281` over palimpsest.core, palimpsest.stress_integrity and the constants below
+* Input digest `3962a451a5668cfad3cae4fce7372258d6c0b347fb48178350c73e8ec78a9b80` over palimpsest.core, palimpsest.stress_integrity and the constants below
   * `capacities` = `(30, 300)`
   * `families` = `('quantum', 'quantum+pq-flaw', 'hash')`
   * `k_attacked` = `5`
