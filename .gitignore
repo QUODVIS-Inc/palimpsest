@@ -9,3 +9,4 @@ report/
 .pytest_cache/
 leaderboard/agents/*/*/run.json
 !results/pal16.json
+!results/pal15.json
