@@ -82,6 +82,20 @@
         "results/pal24.json": "67922fea8d480f0fa371f6a888491ad9176cc48b52cede34e5f5a6a091fa1d3a"
       }
     },
+    "pal25": {
+      "command": "python scripts/pal25.py",
+      "seeds": {
+        "sample_draw": 25
+      },
+      "inputs": {
+        "scripts/pal25.py": "0561c043d1e93a9ae3abef720ee90363129b20940c71fc62cb252959be70189a",
+        "data/pypi_sample/files.csv": "767573b789e042cc6a88ce40e3b6f02c6ccf13c3842fb0801187a84e9d07f09d",
+        "data/measurements/host_primitives.json": "dca0bc0b76fec285233a1e3e58c97fa73839f04da7b4f5d83ab90a9fd99383ae"
+      },
+      "output": {
+        "results/pal25.json": "0abc97ac5482872516b394da67ced43ff4676a5a5b597bd160aacdf1320bde3b"
+      }
+    },
     "pal29": {
       "command": "python scripts/pal29.py",
       "seeds": "none (full enumeration)",
@@ -117,10 +131,108 @@
         "bootstrap": 32
       },
       "inputs": {
-        "scripts/pal31.py": "e829cf042232cc6ce895d5823a5263bf7b8c66d002d2bf20c7830024be55dfe4"
+        "scripts/pal31.py": "c0b1d7b25aa94c34ab298bc18191e65c7f83a3d9a2ed4b19f90d5c94550e14ef"
       },
       "output": {
         "results/pal31.json": "e72481eca0c991d1d777eff9a60b42fa5c1120fcd64c51fb0807a23d7033c9e4"
+      }
+    },
+    "pal32": {
+      "command": "python scripts/pal32.py",
+      "seeds": {
+        "archives": 31,
+        "samples": 32
+      },
+      "inputs": {
+        "scripts/pal32.py": "7216d50ccfda5a46fea7ce74f57b1f4826fff19297ded5e109dbcd3401db95f3",
+        "scripts/pal31.py": "c0b1d7b25aa94c34ab298bc18191e65c7f83a3d9a2ed4b19f90d5c94550e14ef"
+      },
+      "output": {
+        "results/pal32.json": "214618bf43d57c3325d9beec1453a4f9497928813f21d821bddb2f946f2ee9a3"
+      }
+    },
+    "pal33": {
+      "command": "python scripts/pal33.py",
+      "seeds": {
+        "replicates": 33
+      },
+      "inputs": {
+        "scripts/pal33.py": "5c8ca5cbcab9a08b33f9b2f68ed4b9223aec5903f4783f92f45ee39338af351a"
+      },
+      "output": {
+        "results/pal33.json": "eefee9b5b7d303f2bdfedaa2b3b2cee2ee0b50c2bc8b6f8ff2ef7458d8950c98"
+      }
+    },
+    "pal35": {
+      "command": "python scripts/pal35.py",
+      "seeds": {
+        "archives": 31,
+        "bootstrap": 35
+      },
+      "inputs": {
+        "scripts/pal35.py": "8e05191951455103cb7cf2a92e349e0d5f2ccd7ef35e7fdc1c807511144b3efb",
+        "scripts/pal31.py": "c0b1d7b25aa94c34ab298bc18191e65c7f83a3d9a2ed4b19f90d5c94550e14ef",
+        "results/pal31.json": "e72481eca0c991d1d777eff9a60b42fa5c1120fcd64c51fb0807a23d7033c9e4"
+      },
+      "output": {
+        "results/pal35.json": "761355f743ee0663cad9cece4bdf0b6c06595d6fcf4bebd520927b2db28938a9"
+      }
+    },
+    "pal36": {
+      "command": "python scripts/pal36.py",
+      "seeds": {
+        "archives": 31
+      },
+      "inputs": {
+        "scripts/pal36.py": "2ded35579ce28e250dd9332e75342e2cd4c15d33ba040e167c4752cdd0120ace",
+        "scripts/pal31.py": "c0b1d7b25aa94c34ab298bc18191e65c7f83a3d9a2ed4b19f90d5c94550e14ef"
+      },
+      "output": {
+        "results/pal36.json": "cea32f86fffb8aaf7967e7cce2d5beba59753645171192a47c7a73db54cf1e5d"
+      }
+    },
+    "pal34": {
+      "command": "python scripts/pal34.py",
+      "seeds": {
+        "archives": 31,
+        "groups": 34,
+        "optimality_instances": 3401
+      },
+      "inputs": {
+        "scripts/pal34.py": "1d576190ed9b0ac825fee3457a6c75d16c2ac662c175e2cf29ac5d6f5bbdbb6a",
+        "scripts/pal31.py": "c0b1d7b25aa94c34ab298bc18191e65c7f83a3d9a2ed4b19f90d5c94550e14ef"
+      },
+      "output": {
+        "results/pal34.json": "04724eb3d5d3210a2e25d2893bd1cc23fb3108c80767602c58216a45ae357085"
+      }
+    },
+    "pal38": {
+      "command": "python scripts/pal38.py",
+      "seeds": {
+        "development": 3801,
+        "evaluation": 31,
+        "bootstrap": 38
+      },
+      "inputs": {
+        "scripts/pal38.py": "a8231e16e8fdd5179bfca44254245cb0c188b3c6d3904dc92bd06fa3885019fd",
+        "scripts/pal31.py": "c0b1d7b25aa94c34ab298bc18191e65c7f83a3d9a2ed4b19f90d5c94550e14ef"
+      },
+      "output": {
+        "results/pal38.json": "a714a87396602e9c526f12b9e0299f9910bc2a992259e7db650feb5181791064"
+      }
+    },
+    "pal31_calibrated": {
+      "command": "python scripts/pal31_calibrated.py",
+      "seeds": {
+        "cells": 39
+      },
+      "inputs": {
+        "scripts/pal31_calibrated.py": "4807121eeeb3c17fdae9c2e4fd98593a72c80f621c7f56d06c6fec4d02636c16",
+        "data/pypi_sample/files.csv": "767573b789e042cc6a88ce40e3b6f02c6ccf13c3842fb0801187a84e9d07f09d",
+        "results/pal25.json": "0abc97ac5482872516b394da67ced43ff4676a5a5b597bd160aacdf1320bde3b"
+      },
+      "output": {
+        "results/pal31_calibrated.json": "b2856371f10a426a68c0a3bd5723af221eb37e549bd9deca61f540509100b97c"
       }
     },
     "pal31_controls": {

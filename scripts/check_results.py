@@ -30,9 +30,17 @@ ARTIFACTS = {
     "pal21": {"inputs": ["scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal23": {"inputs": ["scripts/pal23.py", ORACLE], "seeds": {"randomised": 23}},
     "pal24": {"inputs": ["scripts/pal24.py", "palimpsest/resources.py"], "seeds": {"agreeable_check": 24}},
+    "pal25": {"inputs": ["scripts/pal25.py", "data/pypi_sample/files.csv", "data/measurements/host_primitives.json"], "seeds": {"sample_draw": 25}},
     "pal29": {"inputs": ["scripts/pal29.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal30": {"inputs": ["scripts/pal30.py", "scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": {"resolution": 30}},
     "pal31": {"inputs": ["scripts/pal31.py"], "seeds": {"archives": 31, "bootstrap": 32}},
+    "pal32": {"inputs": ["scripts/pal32.py", "scripts/pal31.py"], "seeds": {"archives": 31, "samples": 32}},
+    "pal33": {"inputs": ["scripts/pal33.py"], "seeds": {"replicates": 33}},
+    "pal35": {"inputs": ["scripts/pal35.py", "scripts/pal31.py", "results/pal31.json"], "seeds": {"archives": 31, "bootstrap": 35}},
+    "pal36": {"inputs": ["scripts/pal36.py", "scripts/pal31.py"], "seeds": {"archives": 31}},
+    "pal34": {"inputs": ["scripts/pal34.py", "scripts/pal31.py"], "seeds": {"archives": 31, "groups": 34, "optimality_instances": 3401}},
+    "pal38": {"inputs": ["scripts/pal38.py", "scripts/pal31.py"], "seeds": {"development": 3801, "evaluation": 31, "bootstrap": 38}},
+    "pal31_calibrated": {"inputs": ["scripts/pal31_calibrated.py", "data/pypi_sample/files.csv", "results/pal25.json"], "seeds": {"cells": 39}},
     "pal31_controls": {"inputs": ["scripts/pal31_controls.py", "palimpsest/resources.py"], "seeds": "none (exact)"},
 }
 PROVENANCE = ROOT / "results" / "PROVENANCE.json"

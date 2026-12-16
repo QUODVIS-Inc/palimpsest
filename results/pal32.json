@@ -1,0 +1,529 @@
+{
+ "archives": 400,
+ "seed": 32,
+ "draws_per_archive_and_condition": 5,
+ "models": {
+  "record": {
+   "mean_utility": {
+    "OBS-0": 0.6653752472018553,
+    "OBS-1": 0.6632944862602764,
+    "OBS-2": 0.679460968860398,
+    "OBS-3": 0.6769914913208823,
+    "newest-live-first": 0.6651172345705149,
+    "random-live": 0.6652410872029972,
+    "OBS-5 offline": 0.679460968860398,
+    "cost-aware | 1 correct, n=400": 0.6758319411439411,
+    "median-deadline | 1 correct, n=400": 0.676707725135743,
+    "cost-aware | 2 optimistic (breaks believed 1.5x later), n=400": 0.6783452031248496,
+    "median-deadline | 2 optimistic (breaks believed 1.5x later), n=400": 0.6792629306124662,
+    "cost-aware | 3 pessimistic (breaks believed 1.5x earlier), n=400": 0.6719715809621993,
+    "median-deadline | 3 pessimistic (breaks believed 1.5x earlier), n=400": 0.6721231017541893,
+    "cost-aware | 4 wrong shape (exponential, same mean), n=400": 0.6716958243485601,
+    "median-deadline | 4 wrong shape (exponential, same mean), n=400": 0.6726345588722313,
+    "cost-aware | 6a limited sample, correct, n=3": 0.6756725442713887,
+    "median-deadline | 6a limited sample, correct, n=3": 0.6761409055548714,
+    "cost-aware | 6b limited sample, correct, n=10": 0.6757799460781573,
+    "median-deadline | 6b limited sample, correct, n=10": 0.6766018127852655,
+    "cost-aware | 6c limited sample, correct, n=40": 0.6758212433626158,
+    "median-deadline | 6c limited sample, correct, n=40": 0.6766683315634865
+   },
+   "conditions": [
+    {
+     "condition": "1 correct, n=400",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": -0.11595501769414956,
+      "ci95_points": [
+       -0.1609960084537423,
+       -0.07124504866267112
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.0375,
+      "worst_points": -2.5280168655164026
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": -0.028376618513952033,
+      "ci95_points": [
+       -0.08868073080135289,
+       0.036014690935577666
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.055,
+      "worst_points": -2.5534573968581498
+     }
+    },
+    {
+     "condition": "2 optimistic (breaks believed 1.5x later), n=400",
+     "train_test_same_distribution": false,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 0.13537118039671797,
+      "ci95_points": [
+       0.09278410712625627,
+       0.1836871664002257
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.36742793314445965
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 0.22714392915837317,
+      "ci95_points": [
+       0.16694037187640093,
+       0.29427491631623537
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.14050626078317974
+     }
+    },
+    {
+     "condition": "3 pessimistic (breaks believed 1.5x earlier), n=400",
+     "train_test_same_distribution": false,
+     "cost_aware_minus_OBS3": {
+      "mean_points": -0.5019910358683055,
+      "ci95_points": [
+       -0.5849494175579704,
+       -0.422233228821434
+      ],
+      "median_points": -0.03548767766602956,
+      "share_below_minus_1_point": 0.1975,
+      "worst_points": -4.689899657746288
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": -0.4868389566693044,
+      "ci95_points": [
+       -0.5902316284725646,
+       -0.3862586893848747
+      ],
+      "median_points": -0.08159212477808486,
+      "share_below_minus_1_point": 0.1775,
+      "worst_points": -5.379544504208445
+     }
+    },
+    {
+     "condition": "4 wrong shape (exponential, same mean), n=400",
+     "train_test_same_distribution": false,
+     "cost_aware_minus_OBS3": {
+      "mean_points": -0.5295666972322393,
+      "ci95_points": [
+       -0.6149145249239781,
+       -0.44686437441703075
+      ],
+      "median_points": -0.061516178673792776,
+      "share_below_minus_1_point": 0.2025,
+      "worst_points": -4.474569357297209
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": -0.43569324486511174,
+      "ci95_points": [
+       -0.5347556869925665,
+       -0.34286337309512727
+      ],
+      "median_points": -0.0758578812050048,
+      "share_below_minus_1_point": 0.165,
+      "worst_points": -5.116873516737986
+     }
+    },
+    {
+     "condition": "6a limited sample, correct, n=3",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": -0.1318947049493723,
+      "ci95_points": [
+       -0.18546916344943312,
+       -0.07932093555525625
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.0475,
+      "worst_points": -3.1611160313303355
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": -0.08505857660110443,
+      "ci95_points": [
+       -0.14949150775098974,
+       -0.02016854998925429
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.0625,
+      "worst_points": -3.1417024980185726
+     }
+    },
+    {
+     "condition": "6b limited sample, correct, n=10",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": -0.12115452427250699,
+      "ci95_points": [
+       -0.16719686664826794,
+       -0.07597047709260794
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.0575,
+      "worst_points": -2.696212677545562
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": -0.03896785356169248,
+      "ci95_points": [
+       -0.10223237495291186,
+       0.02438786402564331
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.06,
+      "worst_points": -2.9405246317928735
+     }
+    },
+    {
+     "condition": "6c limited sample, correct, n=40",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": -0.11702479582666322,
+      "ci95_points": [
+       -0.16166134111205913,
+       -0.07199767070276483
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.04,
+      "worst_points": -2.3489210891881385
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": -0.03231597573959489,
+      "ci95_points": [
+       -0.09401616910855543,
+       0.029787432869164843
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.065,
+      "worst_points": -2.8536831947042707
+     }
+    }
+   ],
+   "condition_5_no_distribution": {
+    "policy": "OBS-3",
+    "mean_utility": 0.6769914913208823
+   },
+   "value": {
+    "size, without retention: OBS-1 - OBS-0": {
+     "mean_points": -0.2080760941578869,
+     "ci95_points": [
+      -0.38921627165304595,
+      -0.02504969574311049
+     ],
+     "median_points": 0.0,
+     "share_below_minus_1_point": 0.235,
+     "worst_points": -6.658427000087092
+    },
+    "size, given retention: OBS-3 - OBS-2": {
+     "mean_points": -0.24694775395156027,
+     "ci95_points": [
+      -0.3121936160237271,
+      -0.18662763560929035
+     ],
+     "median_points": 0.0,
+     "share_below_minus_1_point": 0.0825,
+     "worst_points": -4.0303146855699135
+    },
+    "retention, without size: OBS-2 - OBS-0": {
+     "mean_points": 1.4085721658542785,
+     "ci95_points": [
+      1.2743568009221866,
+      1.5446256304238837
+     ],
+     "median_points": 1.1583413329715895,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": 0.0
+    },
+    "retention, given size: OBS-3 - OBS-1": {
+     "mean_points": 1.369700506060605,
+     "ci95_points": [
+      1.180296808163763,
+      1.5622787124762758
+     ],
+     "median_points": 0.3277910416033647,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": 0.0
+    },
+    "distribution, correct: OBS-4 - OBS-3": {
+     "mean_points": -0.11595501769414956,
+     "ci95_points": [
+      -0.16041541810882456,
+      -0.07032415399175106
+     ],
+     "median_points": 0.0,
+     "share_below_minus_1_point": 0.0375,
+     "worst_points": -2.5280168655164026
+    },
+    "clairvoyance: OBS-5 - OBS-4": {
+     "mean_points": 0.36290277164570983,
+     "ci95_points": [
+      0.2930012831249727,
+      0.4400676619849204
+     ],
+     "median_points": 0.016233907337764863,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": -1.1102230246251565e-14
+    }
+   }
+  },
+  "byte": {
+   "mean_utility": {
+    "OBS-0": 0.6685582108368479,
+    "OBS-1": 0.8259533712190287,
+    "OBS-2": 0.6939425004945962,
+    "OBS-3": 0.8100102308417629,
+    "newest-live-first": 0.6683682595354368,
+    "random-live": 0.6690953681810945,
+    "OBS-5 offline": 0.8330603557971621,
+    "cost-aware | 1 correct, n=400": 0.8302999583163904,
+    "median-deadline | 1 correct, n=400": 0.8274780403415208,
+    "cost-aware | 2 optimistic (breaks believed 1.5x later), n=400": 0.8268255610018129,
+    "median-deadline | 2 optimistic (breaks believed 1.5x later), n=400": 0.8193958891344368,
+    "cost-aware | 3 pessimistic (breaks believed 1.5x earlier), n=400": 0.8297683299597319,
+    "median-deadline | 3 pessimistic (breaks believed 1.5x earlier), n=400": 0.8291660071223456,
+    "cost-aware | 4 wrong shape (exponential, same mean), n=400": 0.8296826137781897,
+    "median-deadline | 4 wrong shape (exponential, same mean), n=400": 0.8291868893114024,
+    "cost-aware | 6a limited sample, correct, n=3": 0.8289370055700767,
+    "median-deadline | 6a limited sample, correct, n=3": 0.8267626196639403,
+    "cost-aware | 6b limited sample, correct, n=10": 0.8300297515410827,
+    "median-deadline | 6b limited sample, correct, n=10": 0.82741932105695,
+    "cost-aware | 6c limited sample, correct, n=40": 0.8302255991381458,
+    "median-deadline | 6c limited sample, correct, n=40": 0.827402511304072
+   },
+   "conditions": [
+    {
+     "condition": "1 correct, n=400",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 2.028972747462741,
+      "ci95_points": [
+       1.7326149185097313,
+       2.3466936483188263
+      ],
+      "median_points": 0.6969240230944862,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.11143182603027268
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 1.746780949975792,
+      "ci95_points": [
+       1.4392424933950148,
+       2.071225466219529
+      ],
+      "median_points": 0.49488655950987726,
+      "share_below_minus_1_point": 0.0625,
+      "worst_points": -4.0787837107139735
+     }
+    },
+    {
+     "condition": "2 optimistic (breaks believed 1.5x later), n=400",
+     "train_test_same_distribution": false,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 1.6815330160049844,
+      "ci95_points": [
+       1.3930427341640512,
+       1.9841381167721723
+      ],
+      "median_points": 0.15038058838778845,
+      "share_below_minus_1_point": 0.005,
+      "worst_points": -1.1264340435750086
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 0.9385658292673857,
+      "ci95_points": [
+       0.5848504780873202,
+       1.305174898006774
+      ],
+      "median_points": 0.0,
+      "share_below_minus_1_point": 0.1575,
+      "worst_points": -11.013691319061747
+     }
+    },
+    {
+     "condition": "3 pessimistic (breaks believed 1.5x earlier), n=400",
+     "train_test_same_distribution": false,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 1.9758099117968997,
+      "ci95_points": [
+       1.689187379676758,
+       2.2774943310129423
+      ],
+      "median_points": 0.6455273540969364,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -1.1102230246251565e-14
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 1.9155776280582557,
+      "ci95_points": [
+       1.6294537482983973,
+       2.2031082257834753
+      ],
+      "median_points": 0.6346079438786845,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.36832084441627
+     }
+    },
+    {
+     "condition": "4 wrong shape (exponential, same mean), n=400",
+     "train_test_same_distribution": false,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 1.9672382936426627,
+      "ci95_points": [
+       1.6897549618373333,
+       2.265979502010363
+      ],
+      "median_points": 0.6989045055111331,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.09052917865945975
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 1.9176658469639407,
+      "ci95_points": [
+       1.641967231445755,
+       2.2109237728117135
+      ],
+      "median_points": 0.6518629619016836,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.5038400720852487
+     }
+    },
+    {
+     "condition": "6a limited sample, correct, n=3",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 1.8926774728313551,
+      "ci95_points": [
+       1.5964237558066152,
+       2.207889771611881
+      ],
+      "median_points": 0.5786628516196934,
+      "share_below_minus_1_point": 0.02,
+      "worst_points": -3.565868911531045
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 1.6752388822177187,
+      "ci95_points": [
+       1.3592107798330169,
+       1.998676149049549
+      ],
+      "median_points": 0.3865896629774934,
+      "share_below_minus_1_point": 0.0625,
+      "worst_points": -5.319232224026782
+     }
+    },
+    {
+     "condition": "6b limited sample, correct, n=10",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 2.0019520699319635,
+      "ci95_points": [
+       1.7082005044816366,
+       2.313361097782076
+      ],
+      "median_points": 0.634563379894465,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.27139718548988556
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 1.740909021518699,
+      "ci95_points": [
+       1.4287368847287418,
+       2.063534177872283
+      ],
+      "median_points": 0.4186952214738193,
+      "share_below_minus_1_point": 0.06,
+      "worst_points": -4.82023032767046
+     }
+    },
+    {
+     "condition": "6c limited sample, correct, n=40",
+     "train_test_same_distribution": true,
+     "cost_aware_minus_OBS3": {
+      "mean_points": 2.0215368296382796,
+      "ci95_points": [
+       1.726447549731968,
+       2.3245348584665972
+      ],
+      "median_points": 0.6991907246143181,
+      "share_below_minus_1_point": 0.0,
+      "worst_points": -0.11363633990341127
+     },
+     "median_deadline_minus_OBS3": {
+      "mean_points": 1.739228046230897,
+      "ci95_points": [
+       1.4248169341447632,
+       2.0677360181698785
+      ],
+      "median_points": 0.4893836082357661,
+      "share_below_minus_1_point": 0.065,
+      "worst_points": -4.764176280938925
+     }
+    }
+   ],
+   "condition_5_no_distribution": {
+    "policy": "OBS-3",
+    "mean_utility": 0.8100102308417629
+   },
+   "value": {
+    "size, without retention: OBS-1 - OBS-0": {
+     "mean_points": 15.739516038218085,
+     "ci95_points": [
+      14.164786995107562,
+      17.389120764168535
+     ],
+     "median_points": 11.326013391403206,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": 0.0
+    },
+    "size, given retention: OBS-3 - OBS-2": {
+     "mean_points": 11.606773034716682,
+     "ci95_points": [
+      9.938866813834434,
+      13.393110716536698
+     ],
+     "median_points": 3.7010954869131862,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": 0.0
+    },
+    "retention, without size: OBS-2 - OBS-0": {
+     "mean_points": 2.538428965774834,
+     "ci95_points": [
+      1.113552522075004,
+      3.950012765980059
+     ],
+     "median_points": 0.0,
+     "share_below_minus_1_point": 0.285,
+     "worst_points": -40.75687262944525
+    },
+    "retention, given size: OBS-3 - OBS-1": {
+     "mean_points": -1.594314037726569,
+     "ci95_points": [
+      -1.8650512879585548,
+      -1.3353911236080926
+     ],
+     "median_points": -0.2775017089221399,
+     "share_below_minus_1_point": 0.3475,
+     "worst_points": -11.830188557230864
+    },
+    "distribution, correct: OBS-4 - OBS-3": {
+     "mean_points": 2.028972747462741,
+     "ci95_points": [
+      1.7306656802417226,
+      2.341089574039617
+     ],
+     "median_points": 0.6969240230944862,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": -0.11143182603027268
+    },
+    "clairvoyance: OBS-5 - OBS-4": {
+     "mean_points": 0.2760397480771739,
+     "ci95_points": [
+      0.2444582978317138,
+      0.30909867154190085
+     ],
+     "median_points": 0.2124224504107819,
+     "share_below_minus_1_point": 0.0,
+     "worst_points": -5.551115123125783e-15
+    }
+   }
+  }
+ }
+}

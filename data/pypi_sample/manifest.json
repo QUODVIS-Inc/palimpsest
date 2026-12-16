@@ -1,0 +1,45 @@
+{
+  "name": "PyPI file-size sample",
+  "source_url": "https://pypi.org/simple/",
+  "api": "application/vnd.pypi.simple.v1+json",
+  "api_version": "1.4",
+  "retrieved_utc_start": "2026-12-16T07:15:14+00:00",
+  "retrieved_utc_end": "2026-12-16T07:24:30+00:00",
+  "selection": {
+    "seed": 25,
+    "projects_drawn": 1500,
+    "projects_in_index": 968669,
+    "rule": "uniform without replacement over sorted normalized names; all listed files kept"
+  },
+  "counts": {
+    "files": 41000,
+    "total_bytes": 119675203480,
+    "projects_failed": 0,
+    "projects_without_files": 55,
+    "files_missing_size": 0,
+    "files_missing_upload_time": 0
+  },
+  "available_attributes": [
+    "size",
+    "upload year",
+    "file kind",
+    "yanked"
+  ],
+  "missing_attributes": [
+    "retention deadline",
+    "renewal deadline",
+    "protection scheme",
+    "evidence grouping",
+    "business value"
+  ],
+  "license": "no dataset license is stated for index metadata; package contents were not downloaded and are under their uploaders' own licenses",
+  "terms_url": "https://policies.python.org/pypi.org/Terms-of-Service/",
+  "known_bias": [
+    "software distribution files, not records",
+    "no institutional appraisal or retention process",
+    "only projects still listed on the retrieval date",
+    "file counts per project are heavy-tailed, so a few projects can dominate the file-level distribution"
+  ],
+  "tier": "size observed; retention must be simulated (Tier 4)",
+  "files_csv_sha256": "767573b789e042cc6a88ce40e3b6f02c6ccf13c3842fb0801187a84e9d07f09d"
+}

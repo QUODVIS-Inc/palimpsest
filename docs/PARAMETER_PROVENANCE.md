@@ -36,3 +36,18 @@ All of the following are **synthetic (class D)**. None is measured or taken from
 
 PAL-31 makes one calibration question more valuable than the others: the joint distribution of object size and
 retention end date in a real archive. The estimated loss moves from 1.7 to 39.9 points across the chosen strata.
+
+## Parameters introduced in Phase P1-B
+
+| parameter | where | values | status |
+| --- | --- | --- | --- |
+| object sizes | `scripts/pal31_calibrated.py` | resampled from 41,000 PyPI file sizes | **observed**, but not from a preservation archive; see `DATA_SEARCH_LOG.md` |
+| read + SHA-256 time, `host` profile | the same | `a` = 99 µs, `b` = 1.05 ns/byte | **measured** on one VM; held-out error 15% median |
+| `remote` and `high-latency` profiles | the same | 20 ms + 100 MB/s; 200 ms + 200 MB/s | assumed |
+| retention deadlines, five scenarios | the same | see `EMPIRICAL_CALIBRATION.md` section 1 | simulated (Tier 4); the by-kind mapping is invented |
+| break-time distribution | the same | uniform, centred on full pass / λ | assumed |
+| one-at-a-time factors of the physical experiment | `scripts/pal33.py` | see `NORMALIZATION_AUDIT.md` | chosen |
+| batch sizes and token overheads | `scripts/pal34.py` | 1–100; 0.02–0.8 time units | chosen; no token latency was measured |
+
+Item (1) of the calibration list above is now partly filled for a general-purpose VM and not at all for a real
+evidence-preserving archive. Items (2), (3) and (4) are still empty.
