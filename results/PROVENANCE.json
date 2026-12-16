@@ -43,6 +43,18 @@
       "output": {
         "results/pal19.json": "8ca8453400ef5dc722e34d5277d82556cc3c42c15099f9e46c7cc6ae0327eafe"
       }
+    },
+    "pal21": {
+      "command": "python scripts/pal21.py",
+      "seeds": "none (full enumeration)",
+      "inputs": {
+        "scripts/pal21.py": "6e48f48cf958c17d6517eff5c456ccf629aa8b3292304267a6facc5d548f0fc3",
+        "scripts/pal19.py": "df6622fd28474919c3edf4a494a2ddfb75189e36cf326a7984fe344649b43dcc",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal21.json": "7d742dfe50ac5f87504c54f59b2c3ccb2b47a1c4596f6b7958457f7be53ea48f"
+      }
     }
   }
 }
