@@ -30,6 +30,8 @@ results/*
 !results/pal43.json
 !results/pal44.json
 !results/pal45.json
+!results/pal31_calibrated_v2.json
+!results/pal49.json
 !results/PROVENANCE.json
 logs/
 report/
