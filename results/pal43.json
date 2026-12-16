@@ -1,0 +1,286 @@
+{
+ "population": "41,000 observed files",
+ "profile": "host",
+ "processing": "G1",
+ "retention": "non-binding",
+ "keeps_projects_contiguous": {
+  "latest-expiration-first": false,
+  "smallest-first": false,
+  "largest-first": false,
+  "random": false,
+  "project-shortest-total-first": true,
+  "project-fewest-files-first": true
+ },
+ "cells": [
+  {
+   "lambda": 1.0,
+   "utility": {
+    "latest-expiration-first": {
+     "U1 records": 0.8759222066784258,
+     "U2 bytes": 0.8748858487750588,
+     "U3 complete projects": 0.6633640811466144,
+     "U4 whole archive": 0.49875311720698257
+    },
+    "smallest-first": {
+     "U1 records": 0.994990937290919,
+     "U2 bytes": 0.8709426109862092,
+     "U3 complete projects": 0.9979445849045206,
+     "U4 whole archive": 0.49875311720698257
+    },
+    "largest-first": {
+     "U1 records": 0.5648906392555197,
+     "U2 bytes": 0.8850841675375903,
+     "U3 complete projects": 0.5144181069816808,
+     "U4 whole archive": 0.49875311720698257
+    },
+    "random": {
+     "U1 records": 0.8685863390304727,
+     "U2 bytes": 0.8751400778848841,
+     "U3 complete projects": 0.6619541112616383,
+     "U4 whole archive": 0.49875311720698257
+    },
+    "project-shortest-total-first": {
+     "U1 records": 0.9946682683535065,
+     "U2 bytes": 0.8709502155454086,
+     "U3 complete projects": 0.9996531163440878,
+     "U4 whole archive": 0.49875311720698257
+    },
+    "project-fewest-files-first": {
+     "U1 records": 0.918056687549419,
+     "U2 bytes": 0.8734773481402929,
+     "U3 complete projects": 0.99867114221367,
+     "U4 whole archive": 0.49875311720698257
+    }
+   },
+   "best_policy": {
+    "U1 records": "smallest-first",
+    "U2 bytes": "largest-first",
+    "U3 complete projects": "project-shortest-total-first"
+   },
+   "regret_points_optimise_row_score_column": {
+    "U1 records": {
+     "U1 records": 0.0,
+     "U2 bytes": 1.4141556551381163,
+     "U3 complete projects": 0.17085314395671736
+    },
+    "U2 bytes": {
+     "U1 records": 43.01002980353993,
+     "U2 bytes": 0.0,
+     "U3 complete projects": 48.5235009362407
+    },
+    "U3 complete projects": {
+     "U1 records": 0.03226689374125069,
+     "U2 bytes": 1.4133951992181704,
+     "U3 complete projects": 0.0
+    }
+   },
+   "reversals_over_1_point": 8,
+   "comparisons": 19,
+   "pareto_U1_U2_U3": [
+    "latest-expiration-first",
+    "smallest-first",
+    "largest-first",
+    "random",
+    "project-shortest-total-first",
+    "project-fewest-files-first"
+   ],
+   "policies_best_on_all_three": [],
+   "U5 random weights": {
+    "draws": 50,
+    "smallest_minus_lef_points": [
+     11.651582209899104,
+     11.896291828507346,
+     12.096770646393129
+    ],
+    "times_best": {
+     "latest-expiration-first": 0,
+     "smallest-first": 50,
+     "largest-first": 0,
+     "random": 0,
+     "project-shortest-total-first": 0,
+     "project-fewest-files-first": 0
+    }
+   }
+  },
+  {
+   "lambda": 2.0,
+   "utility": {
+    "latest-expiration-first": {
+     "U1 records": 0.5060176388297548,
+     "U2 bytes": 0.4996384795277825,
+     "U3 complete projects": 0.11748656041557007,
+     "U4 whole archive": 0.0
+    },
+    "smallest-first": {
+     "U1 records": 0.9702654339760356,
+     "U2 bytes": 0.48453539722420885,
+     "U3 complete projects": 0.985860607995582,
+     "U4 whole archive": 0.0
+    },
+    "largest-first": {
+     "U1 records": 0.02971017578006204,
+     "U2 bytes": 0.5151818877452198,
+     "U3 complete projects": 0.0034360465617962015,
+     "U4 whole archive": 0.0
+    },
+    "random": {
+     "U1 records": 0.48898296940575386,
+     "U2 bytes": 0.5001916091511676,
+     "U3 complete projects": 0.11614734789324267,
+     "U4 whole archive": 0.0
+    },
+    "project-shortest-total-first": {
+     "U1 records": 0.9586517851712183,
+     "U2 bytes": 0.48492318942828005,
+     "U3 complete projects": 0.9985140953843764,
+     "U4 whole archive": 0.0
+    },
+    "project-fewest-files-first": {
+     "U1 records": 0.7795069034730248,
+     "U2 bytes": 0.49075884477378723,
+     "U3 complete projects": 0.9961721992596363,
+     "U4 whole archive": 0.0
+    }
+   },
+   "best_policy": {
+    "U1 records": "smallest-first",
+    "U2 bytes": "largest-first",
+    "U3 complete projects": "project-shortest-total-first"
+   },
+   "regret_points_optimise_row_score_column": {
+    "U1 records": {
+     "U1 records": 0.0,
+     "U2 bytes": 3.0646490521010925,
+     "U3 complete projects": 1.265348738879446
+    },
+    "U2 bytes": {
+     "U1 records": 94.05552581959735,
+     "U2 bytes": 0.0,
+     "U3 complete projects": 99.50780488225803
+    },
+    "U3 complete projects": {
+     "U1 records": 1.16136488048173,
+     "U2 bytes": 3.0258698316939725,
+     "U3 complete projects": 0.0
+    }
+   },
+   "reversals_over_1_point": 20,
+   "comparisons": 31,
+   "pareto_U1_U2_U3": [
+    "latest-expiration-first",
+    "smallest-first",
+    "largest-first",
+    "random",
+    "project-shortest-total-first",
+    "project-fewest-files-first"
+   ],
+   "policies_best_on_all_three": [],
+   "U5 random weights": {
+    "draws": 50,
+    "smallest_minus_lef_points": [
+     45.65006331746686,
+     46.40780342944076,
+     46.87480918351981
+    ],
+    "times_best": {
+     "latest-expiration-first": 0,
+     "smallest-first": 50,
+     "largest-first": 0,
+     "random": 0,
+     "project-shortest-total-first": 0,
+     "project-fewest-files-first": 0
+    }
+   }
+  },
+  {
+   "lambda": 4.0,
+   "utility": {
+    "latest-expiration-first": {
+     "U1 records": 0.26077908886320783,
+     "U2 bytes": 0.2494746138328325,
+     "U3 complete projects": 0.03681281226000742,
+     "U4 whole archive": 0.0
+    },
+    "smallest-first": {
+     "U1 records": 0.9244933398211788,
+     "U2 bytes": 0.22797745325556534,
+     "U3 complete projects": 0.9612008042178292,
+     "U4 whole archive": 0.0
+    },
+    "largest-first": {
+     "U1 records": 0.009168237941731038,
+     "U2 bytes": 0.2575706576286786,
+     "U3 complete projects": 0.00013806314663169069,
+     "U4 whole archive": 0.0
+    },
+    "random": {
+     "U1 records": 0.2441377653427407,
+     "U2 bytes": 0.2500218946884615,
+     "U3 complete projects": 0.03284004521568052,
+     "U4 whole archive": 0.0
+    },
+    "project-shortest-total-first": {
+     "U1 records": 0.8351965208928898,
+     "U2 bytes": 0.23086497536427408,
+     "U3 complete projects": 0.9939096894442095,
+     "U4 whole archive": 0.0
+    },
+    "project-fewest-files-first": {
+     "U1 records": 0.5990473207225837,
+     "U2 bytes": 0.23855203601043592,
+     "U3 complete projects": 0.9855344338116646,
+     "U4 whole archive": 0.0
+    }
+   },
+   "best_policy": {
+    "U1 records": "smallest-first",
+    "U2 bytes": "largest-first",
+    "U3 complete projects": "project-shortest-total-first"
+   },
+   "regret_points_optimise_row_score_column": {
+    "U1 records": {
+     "U1 records": 0.0,
+     "U2 bytes": 2.959320437311325,
+     "U3 complete projects": 3.270888522638038
+    },
+    "U2 bytes": {
+     "U1 records": 91.53251018794477,
+     "U2 bytes": 0.0,
+     "U3 complete projects": 99.37716262975779
+    },
+    "U3 complete projects": {
+     "U1 records": 8.9296818928289,
+     "U2 bytes": 2.6705682264404507,
+     "U3 complete projects": 0.0
+    }
+   },
+   "reversals_over_1_point": 21,
+   "comparisons": 33,
+   "pareto_U1_U2_U3": [
+    "latest-expiration-first",
+    "smallest-first",
+    "largest-first",
+    "random",
+    "project-shortest-total-first",
+    "project-fewest-files-first"
+   ],
+   "policies_best_on_all_three": [],
+   "U5 random weights": {
+    "draws": 50,
+    "smallest_minus_lef_points": [
+     65.63647928390961,
+     66.37265291995213,
+     67.03488274177208
+    ],
+    "times_best": {
+     "latest-expiration-first": 0,
+     "smallest-first": 50,
+     "largest-first": 0,
+     "random": 0,
+     "project-shortest-total-first": 0,
+     "project-fewest-files-first": 0
+    }
+   }
+  }
+ ]
+}

@@ -178,3 +178,12 @@ confirmation run needs new draws and a protocol fixed beforehand. Proposed:
 - **Honest expectation.** On the exploratory archives the effect is two orders of magnitude inside the margin, so this
   run would very likely pass. It would confirm a narrow statement and would add little. Whether that is worth a
   confirmation slot is part of the decision.
+
+## 5. Notes added by Directive 5.3
+
+- Scope of section 3: the full pass is normalised, so lambda is set, not derived. The unnormalised counterpart is
+  `PHYSICAL_CALIBRATION.md`.
+- All cells above assume per-object commitment (G1). See `EVIDENCE_COMMITMENT.md`.
+- The early-start columns assume a static backlog. They were recomputed with creation times respected and did not change
+  (`INTERVENTION_SEMANTICS.md`).
+- The proposal in section 4 was reviewed and not adopted. The current draft is `CONFIRMATION_PROTOCOL_DRAFT.md`.

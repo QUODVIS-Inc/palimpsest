@@ -245,3 +245,27 @@ corrected values are in `results/pal34.json`. See `BATCH_AUDIT.md`.
 
 **Right.** In RFC 4998 only hash-tree renewal reads the data objects. Timestamp renewal does not, so results driven by
 object size do not apply to it. See `OPERATIONAL_RELEVANCE.md`.
+
+## Unreleased — early-start arms ignored creation times (PAL-40)
+
+**Wrong code, unaffected results.** `scripts/pal31_calibrated.py` started processing before the warning without checking
+that the objects existed yet (up to 33% of objects in a cell). Recomputed with creation times respected, all 60 cells
+give the same early-start gains, because those archives always had older work to do. For archives created mostly inside
+the early-start period the old arithmetic overstates the gain, up to tenfold in a constructed case. See
+`INTERVENTION_SEMANTICS.md`. No recorded number changes.
+
+## Unreleased — ordering results stated without the commitment structure (PAL-42)
+
+**Unscoped.** Documents and reports through Directive 5.2 gave gains from renewal order (smallest-first and others) for
+hash-tree renewal without stating that they assume new evidence is committed per object. BSI TR-03125 describes one tree
+and one timestamp for the whole archive, under which those gains are 0 (deletions aside). The computations are unchanged;
+their scope is narrower. See `EVIDENCE_COMMITMENT.md`.
+
+## Unreleased — platform-dependent tie-breaking in size-correlated deadlines
+
+In scenarios B and C, `pal31_calibrated.deadlines` assigns deadlines by the rank of the file size, computed with numpy's
+default (unstable) sort. The order among equal sizes depends on the CPU, so `results/pal31_calibrated.json` reproduces
+to 1e-9 on some machines and differs on others by up to about 0.02 points (seen on two GitHub runners at the same
+commit: one passed, one failed). The published script and file are left unchanged. `check_results.py` compares the
+scenario B and C cells of that file to 0.1 and everything else as before. PAL-40 and PAL-45 break ties by file
+position and are compared at full precision. Numbers from those cells that are quoted to one decimal can move in that decimal. No conclusion depends on this.
