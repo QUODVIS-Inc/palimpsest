@@ -144,3 +144,30 @@ reads as a claim about all years. Both stress grids step in two-year rungs.
 Years between rungs were never tried. `core.threshold_detail` now reports the bracket, whether the value is
 censored at either end of the grid, and whether failure is downward-closed; where it is not, the threshold is
 not a summary of the curve and the curve has to be read.
+
+## Unreleased — result files cited by the documents were not in the repository (PAL-20)
+
+**Wrong.** `FACTOR_SENSITIVITY.md`, `INTEGRITY_THEORY.md`, `INTEGRITY_AUDIT.md`, `RESEARCH_STATUS.md` and
+`HANDOVER.md` point to `results/pal15.json`, `results/pal16.json` and `results/pal19.json`. None of the three
+was ever pushed. `.gitignore` excluded the directory (`results/`), and git does not apply a `!results/...`
+exception inside an excluded directory, so the files existed only on the machine that generated them. The
+interim report that described PAL-12..18 as complete did not catch this.
+
+**Right.** The pattern is `results/*`, the three files are tracked, and CI recomputes each one in a scratch
+copy and compares it with the committed file (`scripts/check_results.py`). Regenerated, all three are
+byte-identical to the local files the documents were written from. No number changes.
+
+**How it was found.** The Research Lead's review requested the files and got 404.
+
+## Unreleased — the PAL-16 recheck had stopped testing the conditions it named
+
+**Wrong.** `scripts/pal16.py` drew each condition's renewal order with `rng.choice(integrity_oracle.ORDERS)`.
+Adding `newest-first` to `ORDERS` changed that draw and every draw after it, so "0 disagreements on the original
+6,000 conditions" was being computed on 6,000 other conditions: none of the 9 recorded disagreement draws was in
+the sample any more.
+
+**Right.** The sampler pins its own two orders, a test asserts that all 9 recorded draws are reproduced, and the
+recheck has been rerun on the intended samples: 0 of 6,000 and 0 of 200,000. The counts are the same; the claim
+is now about the conditions it says it is about.
+
+**How it was found.** While making the artifacts reproducible for the entry above.
