@@ -1,0 +1,163 @@
+{
+ "data": "synthetic",
+ "development_seed": 3801,
+ "evaluation_seed": 31,
+ "archives": 400,
+ "label": "policy-class-specific improvement: every value is relative to the nine orders of PAL-31",
+ "models": {
+  "record": {
+   "best_fixed_on_development": "latest-expiration-first",
+   "best_size_free_fixed_on_development": "latest-expiration-first",
+   "utility": {
+    "best_fixed": 0.679460968860398,
+    "best_size_free_fixed": 0.679460968860398,
+    "matched_selector": 0.6794608722109134,
+    "matched_selector_size_free": 0.6794608722109134,
+    "clairvoyant_selection_within_class": 0.679460968860398
+   },
+   "V_size_fixed": {
+    "mean_points": 0.0,
+    "ci95_points": [
+     0.0,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": 0.0
+   },
+   "V_size_with_selection": {
+    "mean_points": 0.0,
+    "ci95_points": [
+     0.0,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": 0.0
+   },
+   "V_selection": {
+    "mean_points": -9.664948453613764e-06,
+    "ci95_points": [
+     -2.8994845360841293e-05,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": -0.0038659793814455057
+   },
+   "clairvoyant_selection_minus_matched": {
+    "mean_points": 9.664948453613764e-06,
+    "ci95_points": [
+     0.0,
+     2.8994845360841293e-05
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0038659793814455057,
+    "min_points": 0.0
+   }
+  },
+  "byte": {
+   "best_fixed_on_development": "cost-aware",
+   "best_size_free_fixed_on_development": "latest-expiration-first",
+   "utility": {
+    "best_fixed": 0.8302634205713272,
+    "best_size_free_fixed": 0.6939425004945962,
+    "matched_selector": 0.8303487464705364,
+    "matched_selector_size_free": 0.7622866963303288,
+    "clairvoyant_selection_within_class": 0.8303832876134425
+   },
+   "V_size_fixed": {
+    "mean_points": 13.63209200767309,
+    "ci95_points": [
+     11.8077988849376,
+     15.540303337597573
+    ],
+    "p95_points": 61.2024581819281,
+    "max_points": 77.84995561592676,
+    "min_points": 0.0
+   },
+   "V_size_with_selection": {
+    "mean_points": 6.806205014020769,
+    "ci95_points": [
+     5.8999515428199425,
+     7.7947977871506575
+    ],
+    "p95_points": 32.989221334726906,
+    "max_points": 46.34772876774033,
+    "min_points": 0.0
+   },
+   "V_selection": {
+    "mean_points": 0.00853258992094387,
+    "ci95_points": [
+     0.00492981154785733,
+     0.01222514731132693
+    ],
+    "p95_points": 0.08005663385709083,
+    "max_points": 0.25183543315477896,
+    "min_points": -0.24797303283053962
+   },
+   "clairvoyant_selection_minus_matched": {
+    "mean_points": 0.003454114290591642,
+    "ci95_points": [
+     0.0018658529303006177,
+     0.005404953131755785
+    ],
+    "p95_points": 0.01893276029912781,
+    "max_points": 0.24797303283053962,
+    "min_points": 0.0
+   }
+  },
+  "batch": {
+   "best_fixed_on_development": "latest-expiration-first",
+   "best_size_free_fixed_on_development": "latest-expiration-first",
+   "utility": {
+    "best_fixed": 0.6498911942753824,
+    "best_size_free_fixed": 0.6498911942753824,
+    "matched_selector": 0.6498911942753824,
+    "matched_selector_size_free": 0.6498911942753824,
+    "clairvoyant_selection_within_class": 0.6498911942753824
+   },
+   "V_size_fixed": {
+    "mean_points": 0.0,
+    "ci95_points": [
+     0.0,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": 0.0
+   },
+   "V_size_with_selection": {
+    "mean_points": 0.0,
+    "ci95_points": [
+     0.0,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": 0.0
+   },
+   "V_selection": {
+    "mean_points": 0.0,
+    "ci95_points": [
+     0.0,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": 0.0
+   },
+   "clairvoyant_selection_minus_matched": {
+    "mean_points": 0.0,
+    "ci95_points": [
+     0.0,
+     0.0
+    ],
+    "p95_points": 0.0,
+    "max_points": 0.0,
+    "min_points": 0.0
+   }
+  }
+ },
+ "retention_and_distribution_values_from": "results/pal32.json (same evaluation archives, ratio-rule class)"
+}
