@@ -170,3 +170,25 @@ def test_closed_form_equals_replay_for_every_order(order):
     for kw, policy in small_instances(1500, seed=5):
         ar = archive(order=order, **kw)
         assert io.analytic_exact(ar, policy) == kept(ar, policy) / ar.n_records
+
+
+def test_min_cut_boundary_cases():
+    """Empty at-risk set, empty window, zero capacity: the min-cut against brute force over all renewal choices."""
+    import itertools
+
+    def brute(releases, start, z, C):
+        best = 0
+        years = list(range(start, z))
+        for choice in itertools.product([None] + years, repeat=len(releases)):
+            if all(y is None or y >= r for y, r in zip(choice, releases)) and all(choice.count(y) <= C for y in years):
+                best = max(best, sum(y is not None for y in choice))
+        return best
+
+    def cut(releases, start, z, C):
+        return min(sum(max(r, start) < t for r in releases) + C * (z - t) for t in range(start, z + 1))
+
+    for C in (0, 1, 3):
+        assert cut([], 2, 5, C) == brute([], 2, 5, C) == 0        # nothing at risk
+        assert cut([0, 1, 1], 5, 5, C) == brute([0, 1, 1], 5, 5, C) == 0   # no renewal year at all
+    assert cut([0, 1, 1], 2, 5, 0) == brute([0, 1, 1], 2, 5, 0) == 0       # years but no capacity
+    assert cut([0, 1, 1], 2, 5, 1) == brute([0, 1, 1], 2, 5, 1) == 3       # and the ordinary case

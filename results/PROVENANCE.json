@@ -55,6 +55,19 @@
       "output": {
         "results/pal21.json": "7d742dfe50ac5f87504c54f59b2c3ccb2b47a1c4596f6b7958457f7be53ea48f"
       }
+    },
+    "pal23": {
+      "command": "python scripts/pal23.py",
+      "seeds": {
+        "randomised": 23
+      },
+      "inputs": {
+        "scripts/pal23.py": "d589f1270679c8be8998ce9dae953f9d5eef4eac3ac582208dcf2d89418286cd",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal23.json": "ad727d6b37c81f9d73637814cd1eef6c67970c1b1f52da80567ea0ab2d0b3993"
+      }
     }
   }
 }

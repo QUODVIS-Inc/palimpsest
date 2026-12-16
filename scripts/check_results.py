@@ -28,6 +28,7 @@ ARTIFACTS = {
               "seeds": {"original_6000": 4, "wide_200000": 20261216}},
     "pal19": {"inputs": ["scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
     "pal21": {"inputs": ["scripts/pal21.py", "scripts/pal19.py", ORACLE], "seeds": "none (full enumeration)"},
+    "pal23": {"inputs": ["scripts/pal23.py", ORACLE], "seeds": {"randomised": 23}},
 }
 PROVENANCE = ROOT / "results" / "PROVENANCE.json"
 
