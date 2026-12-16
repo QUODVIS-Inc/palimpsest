@@ -171,3 +171,15 @@ recheck has been rerun on the intended samples: 0 of 6,000 and 0 of 200,000. The
 is now about the conditions it says it is about.
 
 **How it was found.** While making the artifacts reproducible for the entry above.
+
+## Unreleased — "up to 100 of 150 records" as the size of the renewal-order effect
+
+**Misleading.** `INTEGRITY_THEORY.md` reports the largest gap between oldest-first and the optimum as 70 records under
+`on-warning` and 100 under `deadline-5`, and the interim report quoted both as the size of the effect.
+
+**Right.** Both numbers are correct for the model as implemented. All 100, however, are records created after the break
+under the already broken algorithm, served ahead of records that could no longer be helped. For records created before
+the break the maximum is 70 under either policy, and 72% of the net `deadline-5` gain is post-break
+(`docs/BORN_BROKEN_AUDIT.md`). The pre-break figure is the one to quote.
+
+**How it was found.** The Research Lead asked for the ingestion models to be separated (PAL-21).
