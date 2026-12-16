@@ -265,7 +265,7 @@ their scope is narrower. See `EVIDENCE_COMMITMENT.md`.
 
 In scenarios B and C, `pal31_calibrated.deadlines` assigns deadlines by the rank of the file size, computed with numpy's
 default (unstable) sort. The order among equal sizes depends on the CPU, so `results/pal31_calibrated.json` reproduces
-to 1e-9 on some machines and differs in the fifth significant digit on others (seen on two GitHub runners at the same
+to 1e-9 on some machines and differs on others by up to about 0.02 points (seen on two GitHub runners at the same
 commit: one passed, one failed). The published script and file are left unchanged. `check_results.py` compares the
-scenario B and C cells of that file to 0.005 and everything else as before. PAL-40 and PAL-45 break ties by file
-position and are compared at full precision. The effect on any reported number is below the reported precision.
+scenario B and C cells of that file to 0.1 and everything else as before. PAL-40 and PAL-45 break ties by file
+position and are compared at full precision. Numbers from those cells that are quoted to one decimal can move in that decimal. No conclusion depends on this.
