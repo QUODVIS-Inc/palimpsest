@@ -11,8 +11,11 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from palimpsest.integrity_oracle import (Archive, Break, ORDERS, POLICIES, analytic_exact,  # noqa: E402
-                                         evaluate)
+from palimpsest.integrity_oracle import Archive, Break, POLICIES, analytic_exact, evaluate  # noqa: E402
+
+# The draws are part of the recorded result. They must not depend on `integrity_oracle.ORDERS`, which grows when
+# an order is added: adding newest-first silently replaced all of them once (PAL-20).
+ORDERS = ("oldest-first", "risk-first")
 
 
 def original_sample(n=6000):

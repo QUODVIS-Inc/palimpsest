@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — Directive 5.0, P0
+
+* **PAL-20.** `results/pal15.json`, `pal16.json`, `pal19.json` were cited but had never been pushed. Tracked, and
+  recomputed against the committed files in CI (`scripts/check_results.py`). Two further fixes: the PAL-16 sampler had
+  drifted when an order was added, and the CI step that recounts agent runs could not fail.
+* **PAL-21.** The effect of renewal order separated by how records created after the break are ingested
+  (`docs/BORN_BROKEN_AUDIT.md`). The largest gain for pre-break records is 70 of 150; the previously reported 100 is
+  entirely post-break records.
+* **PAL-22.** Renewal operations compared from primary sources (`docs/RENEWAL_SEMANTICS.md`,
+  `docs/PARAMETER_PROVENANCE.md`). A signature break and a hash break do not cost the same under ERS; the headline grids
+  assume they do.
+* **PAL-23.** Theorem I4: with different retention periods, latest-expiration-first is optimal for every break year
+  simultaneously, for pre-break records of equal cost and value (`docs/HETEROGENEOUS_RETENTION.md`).
+
 ## Unreleased — PR 8: correctness review of PR 6-7, and renewal theory
 
 * **PAL-12.** `scripts/h2.py` overwrote the split manifest with an unrelated value before writing its summary.

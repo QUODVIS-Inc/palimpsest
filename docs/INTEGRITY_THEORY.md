@@ -55,6 +55,14 @@ renewal year and the candidate gives none
 (`test_the_window_formula_with_the_lag_inside_the_minimum`). With an outage, `W_eff` is the number of years in the
 interval that are outside the outage.
 
+The two definitions are used as follows. **A, external readiness** (the formula for `W_eff` above) is the main
+definition and is what the oracle implements: preparation at the authority starts with the global warning. **B, local
+readiness**, `max(0, min(z, L) - D)`, is a sensitivity analysis for settings in which preparation cannot start before
+the archive exists. Neither is claimed to be the right one in general. Results under both are in
+`BORN_BROKEN_AUDIT.md`.
+
+Because readiness gates every policy, calendar-driven policies such as `deadline-5` also depend on `z` in this model.
+
 ## Theorem I2 (how many at-risk records can be saved)
 
 *Let `J` be the at-risk records, with release years `c_j < z`, and let the renewal years be `s, ..., z-1`. Put
@@ -89,6 +97,19 @@ already exists at the start of the window.
 
 A summary statistic of the form "capacity times window over archive size" therefore should not be used as a
 predictor of loss for an archive that is still growing.
+
+### Boundary cases
+
+The min-cut `K` is the primary statement; `rho` is an auxiliary summary and is undefined in one case.
+
+| case | `K(C)` | `rho = C W_eff / \|J\|` | can every record in `J` be saved? |
+| --- | --- | --- | --- |
+| `J` empty | 0 | undefined (division by zero) | yes, vacuously, for any `C` including 0 |
+| `J` non-empty, `W_eff = 0` | 0 | 0 | no, for any `C` |
+| `J` non-empty, `C = 0` | 0 | 0 | no |
+
+Corollary I2.1's condition `W_eff >= 1` is for non-empty `J`. `test_min_cut_boundary_cases` checks all three against
+exhaustive search.
 
 ### Corollary I2.3 (when capacity has any effect)
 
@@ -127,9 +148,10 @@ which is what the benchmark's schemes do, has neither guarantee: it spends early
 before the break, and after the break it spends every slot on a backlog that can no longer be helped.
 
 **Where this stops being true.** The proof uses one break and a common retention period. With different retention
-periods, newest-first can serve a short-lived new record ahead of a long-lived old one. With two breaks, or successor
-algorithms that can break, a renewal can be needed twice and the separation into before and after fails. Neither case
-is covered here.
+periods, newest-first is no longer optimal and the right key is the end of retention, latest first (Theorem I4 in
+`HETEROGENEOUS_RETENTION.md`). With two breaks, or successor algorithms that can break, a renewal can be needed twice and
+the separation into before and after fails; that case is not covered. The part of the gain over oldest-first that
+depends on records created after the break is separated out in `BORN_BROKEN_AUDIT.md`.
 
 **Scope.** As recorded in `docs/RELATED_WORK.md` section 2, timestamp renewal under RFC 4998 can be batched over a hash
 tree, in which case a per-record `C` does not bind. These results are about renewal work that is per record, such as

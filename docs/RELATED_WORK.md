@@ -143,3 +143,13 @@ early to claim it as a result, because (a) point 3 of section 2 restricts where 
 | RFC 6283 | RFC Editor page (abstract, contents) |
 | RFC 3161, RFC 4810 | Carried over from the previous review; **not re-read** in this pass |
 | ETSI TS 119 511 / 119 512 | Version and date from ETSI listings; **normative text not read**. A draft EN 319 511 exists (2026), and Implementing Regulation (EU) 2025/1946 references TS 119 511 V1.1.1 |
+
+## Addendum, 16 December 2026 (PAL-22, PAL-23)
+
+* The renewal operations of RFC 4998, RFC 6283, BSI TR-03125 M.3 and PAdES-B-LTA are compared, with section numbers, in
+  `docs/RENEWAL_SEMANTICS.md`. RFC 3161, RFC 4810 and ETSI TS 119 511 clauses 7.14–7.15, listed as unread earlier, are
+  covered there.
+* BSI TR-03125 M.3 §2.4.4 already states the operational concern behind this project's capacity model: hash-tree
+  renewal of a very large archive can take months and leaves a protection gap. The observation that renewal may not
+  finish in time is therefore not new.
+* Priority rules for unit jobs with a ranking are classical: Gale (1968), doi:10.1016/S0021-9800(68)80039-0.

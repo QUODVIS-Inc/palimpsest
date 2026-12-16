@@ -23,6 +23,13 @@ jobs:
             PYTHONHASHSEED=$seed python -m pytest tests/test_streams.py -q
           done
       - name: recount the stored agent runs (PAL-02, PAL-04)
-        run: python scripts/audit_agents.py --out /tmp/AGENT_AUDIT.md && diff -q AGENT_AUDIT.md /tmp/AGENT_AUDIT.md || true
+        run: |
+          python scripts/audit_agents.py --out /tmp/AGENT_AUDIT.md
+          diff -I 'producing commit' AGENT_AUDIT.md /tmp/AGENT_AUDIT.md
+      - name: recompute the committed research artifacts and compare (PAL-20)
+        if: matrix.python == '3.12'
+        run: |
+          pip install numpy matplotlib
+          python scripts/check_results.py
       - name: example report card
         run: python -m palimpsest.evaluate scheme --track confidentiality --plugin examples.conf_submission:MlKemThenHybrid --n-scenarios 12 --out /tmp/report && head -30 /tmp/report/REPORT.md

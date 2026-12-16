@@ -176,3 +176,16 @@ def test_where_capacity_matters_over_all_fifteen_break_years(lead, lag, expected
     """PAL-14: two of the six (lead, lag) cells, not one. In (5, 0) it is the archive's start that
     truncates the warning: a break in year 2 or 4 cannot be prepared for five years."""
     assert _z_where_capacity_matters(lead, lag) == expected
+
+
+def test_pal16_sample_still_draws_the_recorded_disagreements():
+    """PAL-20: a zero-disagreement check means nothing if the sampler has drifted to other conditions."""
+    mod = _pal16()
+    want = {r["draw"]: r for r in json.loads((ROOT / "tests" / "data" / "pal16_disagreements.json").read_text())}
+    seen = 0
+    for k, ar, pol in mod.original_sample():
+        if k in want:
+            d = mod.describe(k, ar, pol)
+            assert d == {key: want[k][key] for key in d}
+            seen += 1
+    assert seen == 9

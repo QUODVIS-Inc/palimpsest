@@ -41,6 +41,14 @@ and other per-record work. See `docs/RELATED_WORK.md` sections 2 and 5.
 The two methodological candidates remain: the dominance theorem (`docs/THEOREM.md`) and the analytic/simulation
 equivalence conditions (H5 in `H456.md`). Both are currently supported by one case study, the author's own benchmark.
 
+## Update after Directive 5.0, P0
+
+* Theorem I4 (latest-expiration-first under different retention periods) is an application of greedy optimality for
+  transversal matroids, Gale (1968), doi:10.1016/S0021-9800(68)80039-0. **No mathematical novelty is claimed.**
+* The restriction above is sharper than "hash-tree renewal and other per-record work": hash-tree renewal is bound by
+  bytes read, not by records, and the clearest per-record unit-cost case is an individually time-stamped document
+  (PAdES-B-LTA). See `docs/RENEWAL_SEMANTICS.md`.
+
 ## What would have to be true for the archival claim to stand
 
 At minimum: (1) a documented real workflow in which renewal is per-record and capacity-limited; (2) measured

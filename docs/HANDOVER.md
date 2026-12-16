@@ -1,6 +1,6 @@
 # Handover
 
-For the next implementer. Last updated 2026-12-16 (PR 8). Read `docs/RESEARCH_STATUS.md` first for what is and is not
+For the next implementer. Last updated 2026-12-16 (Directive 5.0, P0). Read `docs/RESEARCH_STATUS.md` first for what is and is not
 claimed.
 
 ## Setup
@@ -10,6 +10,7 @@ git clone https://github.com/QUODVIS-Inc/palimpsest && cd palimpsest
 python3 -m pip install -r requirements.lock     # must be visible to the interpreter the sandbox tests spawn
 python3 -m pytest -q
 python3 scripts/check_stale.py
+python3 scripts/check_results.py                # recomputes results/pal*.json in a scratch copy, about 2-3 min
 ```
 
 The sandbox tests start a child `python3 -I`. If dependencies are installed only in a virtualenv that the child
@@ -25,6 +26,9 @@ cannot see, six sandbox tests fail for that reason alone.
 | Integrity oracle and closed form | `palimpsest/integrity_oracle.py` | `docs/INTEGRITY_THEORY.md`, `docs/INTEGRITY_AUDIT.md` |
 | Factor sensitivity | `scripts/pal15.py` | `docs/FACTOR_SENSITIVITY.md`, `results/pal15.json` |
 | Renewal order | `scripts/pal19.py` | `results/pal19.json` |
+| Records created after the break | `scripts/pal21.py` | `docs/BORN_BROKEN_AUDIT.md`, `results/pal21.json` |
+| Heterogeneous retention | `scripts/pal23.py` | `docs/HETEROGENEOUS_RETENTION.md`, `results/pal23.json` |
+| Real renewal operations, parameter sources | — | `docs/RENEWAL_SEMANTICS.md`, `docs/PARAMETER_PROVENANCE.md` |
 | Prior work | — | `docs/RELATED_WORK.md`, `docs/NOVELTY_MATRIX.md`, `references.bib` |
 | Past errors | — | `docs/ERRATA.md` |
 
@@ -33,6 +37,9 @@ cannot see, six sandbox tests fail for that reason alone.
 * Generated reports carry an input digest. After changing an input, regenerate the report with the command in its
   Provenance section; do not edit the report. `scripts/check_stale.py` is a CI gate.
 * Split manifests are recomputed in CI (`check_stale.manifest_errors`).
+* Result files that a document cites are committed and listed in `scripts/check_results.py`. After deliberately changing
+  one, regenerate it and run `python scripts/check_results.py --write`.
+* A recorded random sample must not draw from a list that code elsewhere can extend (see ERRATA, PAL-16 recheck).
 * Do not sort record ids as strings. Both id formats contain an unpadded year; this has caused the same defect twice.
 * Stored agent runs and leaderboard rows are historical data. Do not overwrite them with re-runs.
 * Record a wrong published statement or number in `docs/ERRATA.md`; do not silently replace it.
@@ -52,12 +59,12 @@ number. It is unrelated to the local merge commit titled "#6".
 
 ## Next, in order
 
-1. **Scope the capacity model against a real workflow.** Find a documented process in which renewal is per record
-   (hash-tree renewal over cold storage is the obvious candidate) and published throughput figures. Without this,
-   the integrity results have no external anchor.
-2. **Heterogeneous retention and two breaks.** Theorem I3 fails to apply in both. Look first for the smallest
-   counterexample with the exhaustive optimiser in `tests/test_integrity_theory.py`, then decide which policies to study.
-3. **Integrated C/I/A model (planned PR 9).** Shared per-record capacity split between re-encryption and renewal,
-   Pareto front of exposure against retained evidence. Not started.
-4. **Unseen-condition confirmation** for the factor-sensitivity and renewal-order numbers, registered before running.
-5. Re-read what PAL-17 could not: LINCOS proofs, RFC 3161, RFC 4810, ETSI normative text.
+P0 of Directive 5.0 is done and is to be reviewed by the Research Lead before P1 starts, because PAL-22 changes what P1
+should be (see "Proposed design change" in `docs/RENEWAL_SEMANTICS.md`).
+
+1. **PAL-24, resource models**, split into signature-side (batch) and hash-side (bytes) renewal.
+2. **PAL-25, calibration.** In order of value: see the end of `docs/PARAMETER_PROVENANCE.md`.
+3. **PAL-26, held-out confirmation**, registered before running. Use the at-risk denominator and the
+   `oldest-live-first` baseline (`docs/BORN_BROKEN_AUDIT.md`).
+4. **PAL-27, multiple breaks.** Theorems I3 and I4 both assume one.
+5. Still unread at clause level: ETSI TS 119 512 normative text, the LINCOS conference paper's proofs.

@@ -1,6 +1,7 @@
 # Research status
 
-Last updated 2026-12-16 (PR 8). One page: what is established, at what strength, and what is not.
+Last updated 2026-12-16 (Directive 5.0, P0: PAL-20 to PAL-23). One page: what is established, at what strength, and
+what is not.
 
 ## Established in the model
 
@@ -9,7 +10,9 @@ Last updated 2026-12-16 (PR 8). One page: what is established, at what strength,
 | Always-hybrid is dominant for an exposure-only objective, under A1–A4 | Proof, with counterexamples for dropped assumptions | `docs/THEOREM.md` | `python -m pytest tests/test_theorem.py` |
 | The integrity closed form equals the event replay | Proof (Theorem I1) + 0/6,000 and 0/200,000 random checks | `docs/INTEGRITY_THEORY.md`, `results/pal16.json` | `python scripts/pal16.py` |
 | Savable records under a single break are given by a min-cut over release years; `C·W/N >= 1` is not sufficient | Proof + replay checks + explicit counterexample | `docs/INTEGRITY_THEORY.md` Theorem I2 | `python -m pytest tests/test_integrity_theory.py` |
-| Newest-first renewal is optimal for one break and a common retention period, without knowing either | Proof + exhaustive search on small instances + 6,480 enumerated conditions | `docs/INTEGRITY_THEORY.md` Theorem I3, `results/pal19.json` | `python scripts/pal19.py` |
+| Newest-first renewal is optimal for one break and a common retention period, without knowing either | Proof + exhaustive search + enumerated conditions | `docs/INTEGRITY_THEORY.md` Theorem I3, `results/pal19.json` | `python scripts/pal19.py` |
+| With different retention periods, latest-expiration-first is optimal for every break year at once (pre-break records, unit cost, unit value); newest-first is not | Proof (an application of Gale 1968) + 325,376 exhaustive instances + counterexamples for dropped assumptions | `docs/HETEROGENEOUS_RETENTION.md` Theorem I4, `results/pal23.json` | `python scripts/pal23.py` |
+| On the PAL-19 grid, the gain of newest-first over oldest-first for records created **before** the break is about 14,300–14,700 records net (max 70 of 150); gains for records created after the break depend on ingesting them under the broken algorithm and vanish against a queue that drops unrecoverable records | Full enumeration, four ingestion models | `docs/BORN_BROKEN_AUDIT.md`, `results/pal21.json` | `python scripts/pal21.py` |
 | The ranking "lead explains more variance than capacity" depends on the factor levels | Full enumeration | `docs/FACTOR_SENSITIVITY.md` | `python scripts/pal15.py` |
 
 ## Established about the artefact only
@@ -19,21 +22,31 @@ Last updated 2026-12-16 (PR 8). One page: what is established, at what strength,
 | The confidentiality simulator can declare 56/840 (all sets) and 12/560 (confirmation set) environment–policy pairs; `representable` has errors in both directions | `docs/REPRESENTABILITY.md` |
 | Registered tests H1, H2, H4–H6 and their verdicts | `H1.md`, `H2.md`, `H456.md`, `docs/FINDINGS.md` |
 
+## The three research questions
+
+| Question | Verdict | Basis | What is missing |
+| --- | --- | --- | --- |
+| RQ1. Can risks that a simple evaluation misses be detected? | **Partially supported** | In the model: loss at utilisation one (I2.2), loss from renewal order (PAL-21, pre-break) | No case in a real archive. Where the closed form gives the same answer, no credit goes to simulation |
+| RQ2. Does the added information lead to better migration policies? | **Partially supported** | In the model, for per-record unit-cost renewal: ordering by retention end date is optimal and needs no break forecast (I4). Against the simple baseline, newest-first adds about 9–10 points of at-risk continuity on one grid | The setting is narrow (PAL-22); unequal cost and value break it; no calibration |
+| RQ3. Do the effects replicate beyond conditions chosen by the designers? | **Not tested** | Theorems hold on their stated class, which is not the same thing. All grids were chosen by this project | A registered held-out test (PAL-26) on conditions fixed before running; calibration (PAL-25) |
+
 ## Not established
 
-* Anything about a real archive. Every parameter is chosen; none is calibrated.
-* That a per-record renewal capacity is the binding constraint in practice. For timestamp renewal under RFC 4998 it
-  generally is not, because renewal is batched (`docs/RELATED_WORK.md` section 2).
-* Results for several breaks, successor algorithms that break, or heterogeneous retention periods.
+* Anything about a real archive. Every parameter is chosen; none is calibrated (`docs/PARAMETER_PROVENANCE.md`).
+* That a per-record renewal capacity binds in practice. For signature-side renewal of an ERS archive it need not, and
+  the headline grids break a signature algorithm (`docs/RENEWAL_SEMANTICS.md`).
+* Results for several breaks or successor algorithms that break.
 * Any joint confidentiality–integrity–availability result. The integrated model has not been built.
-* Novelty beyond "not found in the sources read". No systematic search has been done.
-* Independent replication. All code, including the "independent" oracles, comes from one project.
+* Novelty beyond "not found in the sources read". The scheduling results are classical.
+* Independent replication by a third party. All code comes from one project.
 
 ## Publication gates
 
 | Gate | Status | Blocking item |
 | --- | --- | --- |
-| 1. Correctness and reproducibility | **Partial** | Known defects fixed and CI-checked; no third-party run; stored agent runs predate the PAL-18 fix |
-| 2. Theoretical contribution | **Partial** | Proved for one break and common retention; mathematics is elementary; heterogeneous case open |
-| 3. Empirical and external validity | **Fail** | No calibrated parameters, no real workflow, no unseen-condition confirmation of the new integrity results |
-| 4. Positioning and manuscript | **Partial** | Primary sources re-read (with stated exceptions); no systematic search; no manuscript in the repository |
+| 1. Correctness and reproducibility | **Partial** | Cited artifacts tracked and recomputed in CI; no third-party run; stored agent runs predate the PAL-18 fix |
+| 2. Theoretical contribution | **Partial** | Proved for one break, unit cost and value; the mathematics is classical |
+| 3. Empirical and external validity | **Fail** | No calibrated parameters, no real workflow, no held-out confirmation; signature/hash cost mismatch |
+| 4. Positioning and manuscript | **Partial** | Primary sources read with stated exceptions; no systematic search; no manuscript in the repository |
+
+Preprint and submission: **hold**.

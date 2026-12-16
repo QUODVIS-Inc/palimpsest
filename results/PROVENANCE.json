@@ -1,0 +1,73 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+    "requirements.lock": "08a454420d35dc9acd98d3db6b28f81d3a8f0fd071af64794c22a479a922f4b2",
+    "extra": "pal15 additionally needs numpy and matplotlib"
+  },
+  "source_commit": "the commit that contains this file; input digests below identify the code",
+  "artifacts": {
+    "pal15": {
+      "command": "python scripts/pal15.py",
+      "seeds": "see scripts/pal15.py; the tables use no sampling",
+      "inputs": {
+        "scripts/pal15.py": "0d9836d70a258049c532f637cb87e9cc03820d9bcffdd5f77dd7c86c7b6a4d0a",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal15.json": "b4375eaec34522cc8be7eaa0a0cdc2e1230bf8c28187ed9b6dd828885d6450f2"
+      }
+    },
+    "pal16": {
+      "command": "python scripts/pal16.py",
+      "seeds": {
+        "original_6000": 4,
+        "wide_200000": 20261216
+      },
+      "inputs": {
+        "scripts/pal16.py": "a966c4378689f34d35036bd875838833bfd2e8d97b8f19fd000218504f1d8518",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec",
+        "tests/data/pal16_disagreements.json": "35eba4ca262f5ef845d58068471a030121665e6cf063637d7020d8b247adac3a"
+      },
+      "output": {
+        "results/pal16.json": "d8ed23cf2c7dfb1776f9ef2e87084ee3486709d4499f3ffe1159dfd53bec981f"
+      }
+    },
+    "pal19": {
+      "command": "python scripts/pal19.py",
+      "seeds": "none (full enumeration)",
+      "inputs": {
+        "scripts/pal19.py": "df6622fd28474919c3edf4a494a2ddfb75189e36cf326a7984fe344649b43dcc",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal19.json": "8ca8453400ef5dc722e34d5277d82556cc3c42c15099f9e46c7cc6ae0327eafe"
+      }
+    },
+    "pal21": {
+      "command": "python scripts/pal21.py",
+      "seeds": "none (full enumeration)",
+      "inputs": {
+        "scripts/pal21.py": "6e48f48cf958c17d6517eff5c456ccf629aa8b3292304267a6facc5d548f0fc3",
+        "scripts/pal19.py": "df6622fd28474919c3edf4a494a2ddfb75189e36cf326a7984fe344649b43dcc",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal21.json": "7d742dfe50ac5f87504c54f59b2c3ccb2b47a1c4596f6b7958457f7be53ea48f"
+      }
+    },
+    "pal23": {
+      "command": "python scripts/pal23.py",
+      "seeds": {
+        "randomised": 23
+      },
+      "inputs": {
+        "scripts/pal23.py": "d589f1270679c8be8998ce9dae953f9d5eef4eac3ac582208dcf2d89418286cd",
+        "palimpsest/integrity_oracle.py": "77eb7a8f2d7425e504e6562946667f0f55bbe479b7cdc455ef667773885b8dec"
+      },
+      "output": {
+        "results/pal23.json": "ad727d6b37c81f9d73637814cd1eef6c67970c1b1f52da80567ea0ab2d0b3993"
+      }
+    }
+  }
+}

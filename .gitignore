@@ -1,13 +1,18 @@
 __pycache__/
 *.pyc
-results/
+# `results/*`, not `results/`: git does not look inside an excluded directory, so with `results/` none of the
+# exceptions below would take effect (PAL-20).
+results/*
 !results/primitives.json
 !results/h2_summary.json
+!results/pal15.json
+!results/pal16.json
+!results/pal19.json
+!results/pal21.json
+!results/pal23.json
+!results/PROVENANCE.json
 logs/
 report/
 *.egg-info/
 .pytest_cache/
 leaderboard/agents/*/*/run.json
-!results/pal16.json
-!results/pal19.json
-!results/pal15.json

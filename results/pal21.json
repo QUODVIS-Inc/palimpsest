@@ -1,0 +1,3887 @@
+{
+ "grid": {
+  "break_year": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28,
+   30
+  ],
+  "lead": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   12
+  ],
+  "capacity": [
+   1,
+   3,
+   10,
+   30
+  ],
+  "tsa_lag": [
+   0,
+   2,
+   4
+  ],
+  "retention": [
+   5,
+   10,
+   20
+  ]
+ },
+ "cohorts": 15,
+ "records_per_cohort": 10,
+ "crosscheck_M0_against_analytic_exact": {
+  "compared": 19440,
+  "mismatches": 0
+ },
+ "external_readiness": {
+  "on-warning": {
+   "M0": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 244136,
+      "overall_continuity": 0.5023374485596708,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20962005542957923,
+       "retained": 34616,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 894,
+       "records": 14266,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 258402,
+      "overall_continuity": 0.5316913580246914,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.05843464298587672,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 258402,
+      "overall_continuity": 0.5316913580246914,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.05843464298587672,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 246876,
+      "overall_continuity": 0.5079753086419753,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.23467957923910304,
+       "retained": 37356,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 849,
+       "records": 11526,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 111,
+       "tie": 3129,
+       "worse": 0,
+       "net_records": 2740,
+       "relative": 0.011223252613297506,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 258402,
+      "overall_continuity": 0.5316913580246914,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.05843464298587672,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 849,
+     "tie": 2391,
+     "worse": 0,
+     "net_records": 11526,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M1": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 244136,
+      "overall_continuity": 0.5878269400352734,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20962005542957923,
+       "retained": 34616,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 894,
+       "records": 14266,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 258402,
+      "overall_continuity": 0.6209354791299235,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.05843464298587672,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 258402,
+      "overall_continuity": 0.6209354791299235,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.05843464298587672,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 246876,
+      "overall_continuity": 0.5939931657848324,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.23467957923910304,
+       "retained": 37356,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 849,
+       "records": 11526,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 111,
+       "tie": 3129,
+       "worse": 0,
+       "net_records": 2740,
+       "relative": 0.011223252613297506,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 258402,
+      "overall_continuity": 0.6209354791299235,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.05843464298587672,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 849,
+     "tie": 2391,
+     "worse": 0,
+     "net_records": 11526,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M2": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 349976,
+      "overall_continuity": 0.7201152263374485,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20962005542957923,
+       "retained": 34616,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 894,
+       "records": 14266,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 364242,
+      "overall_continuity": 0.7494691358024692,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.0407627951630969,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 364242,
+      "overall_continuity": 0.7494691358024692,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.0407627951630969,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 352716,
+      "overall_continuity": 0.7257530864197531,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.23467957923910304,
+       "retained": 37356,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 849,
+       "records": 11526,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 111,
+       "tie": 3129,
+       "worse": 0,
+       "net_records": 2740,
+       "relative": 0.007829108281710746,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 364242,
+      "overall_continuity": 0.7494691358024692,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 894,
+       "tie": 2346,
+       "worse": 0,
+       "net_records": 14266,
+       "relative": 0.0407627951630969,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 849,
+     "tie": 2391,
+     "worse": 0,
+     "net_records": 11526,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M3-d1": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 337826,
+      "overall_continuity": 0.6951152263374485,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20962005542957923,
+       "retained": 34616,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.7587857909286481,
+       "retained": 93690,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1438,
+       "records": 18352,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 356178,
+      "overall_continuity": 0.7328765432098765,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8510374281802854,
+       "retained": 97776,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1438,
+       "tie": 1802,
+       "worse": 0,
+       "net_records": 18352,
+       "relative": 0.05432382350677568,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 4086
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 356178,
+      "overall_continuity": 0.7328765432098765,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8510374281802854,
+       "retained": 97776,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1438,
+       "tie": 1802,
+       "worse": 0,
+       "net_records": 18352,
+       "relative": 0.05432382350677568,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 4086
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 344652,
+      "overall_continuity": 0.7091604938271604,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.23467957923910304,
+       "retained": 37356,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8510374281802854,
+       "retained": 97776,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 849,
+       "records": 11526,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 958,
+       "tie": 2282,
+       "worse": 0,
+       "net_records": 6826,
+       "relative": 0.02020566800660695,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 4086
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 356178,
+      "overall_continuity": 0.7328765432098765,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8510374281802854,
+       "retained": 97776,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1438,
+       "tie": 1802,
+       "worse": 0,
+       "net_records": 18352,
+       "relative": 0.05432382350677568,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 4086
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 849,
+     "tie": 2391,
+     "worse": 0,
+     "net_records": 11526,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M3-d3": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 318056,
+      "overall_continuity": 0.6544362139917695,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20962005542957923,
+       "retained": 34616,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5414539605015796,
+       "retained": 73920,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1654,
+       "records": 26458,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 344514,
+      "overall_continuity": 0.7088765432098766,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.7282345168059454,
+       "retained": 86112,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1654,
+       "tie": 1586,
+       "worse": 0,
+       "net_records": 26458,
+       "relative": 0.08318660864753377,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 12192
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 8,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 4,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 30
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 344514,
+      "overall_continuity": 0.7088765432098766,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.7282345168059454,
+       "retained": 86112,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1654,
+       "tie": 1586,
+       "worse": 0,
+       "net_records": 26458,
+       "relative": 0.08318660864753377,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 12192
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 8,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 4,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 30
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 332988,
+      "overall_continuity": 0.6851604938271605,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.23467957923910304,
+       "retained": 37356,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.7282345168059454,
+       "retained": 86112,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 849,
+       "records": 11526,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 1174,
+       "tie": 2066,
+       "worse": 0,
+       "net_records": 14932,
+       "relative": 0.04694770732198104,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 12192
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 12,
+         "lead": 2,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 20
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 344514,
+      "overall_continuity": 0.7088765432098766,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.7282345168059454,
+       "retained": 86112,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1654,
+       "tie": 1586,
+       "worse": 0,
+       "net_records": 26458,
+       "relative": 0.08318660864753377,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 12192
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 8,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 4,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 30
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 849,
+     "tie": 2391,
+     "worse": 0,
+     "net_records": 11526,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M3-d5": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 302696,
+      "overall_continuity": 0.6228312757201646,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20962005542957923,
+       "retained": 34616,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.411840099935338,
+       "retained": 58560,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1714,
+       "records": 33178,
+       "max_records": 90
+      }
+     },
+     "newest-first": {
+      "retained_records": 335874,
+      "overall_continuity": 0.6910987654320987,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6571716114573257,
+       "retained": 77472,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1714,
+       "tie": 1526,
+       "worse": 0,
+       "net_records": 33178,
+       "relative": 0.10960831989851204,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 18912
+       },
+       "max": {
+        "records": 90,
+        "at": {
+         "break_year": 8,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 4,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 50
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 335874,
+      "overall_continuity": 0.6910987654320987,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6571716114573257,
+       "retained": 77472,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1714,
+       "tie": 1526,
+       "worse": 0,
+       "net_records": 33178,
+       "relative": 0.10960831989851204,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 18912
+       },
+       "max": {
+        "records": 90,
+        "at": {
+         "break_year": 8,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 4,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 50
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 324348,
+      "overall_continuity": 0.6673827160493828,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.23467957923910304,
+       "retained": 37356,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6571716114573257,
+       "retained": 77472,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 849,
+       "records": 11526,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 1234,
+       "tie": 2006,
+       "worse": 0,
+       "net_records": 21652,
+       "relative": 0.07153051246134735,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 18912
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 12,
+         "lead": 2,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 20
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 335874,
+      "overall_continuity": 0.6910987654320987,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.3284848828420257,
+       "retained": 48882,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6571716114573257,
+       "retained": 77472,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1714,
+       "tie": 1526,
+       "worse": 0,
+       "net_records": 33178,
+       "relative": 0.10960831989851204,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14266,
+        "post_break": 18912
+       },
+       "max": {
+        "records": 90,
+        "at": {
+         "break_year": 8,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 4,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 50
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 849,
+     "tie": 2391,
+     "worse": 0,
+     "net_records": 11526,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   }
+  },
+  "deadline-5": {
+   "M0": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 252953,
+      "overall_continuity": 0.5204794238683127,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.1551796527987004,
+       "retained": 17820,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1912,
+       "records": 52727,
+       "max_records": 100
+      }
+     },
+     "newest-first": {
+      "retained_records": 305680,
+      "overall_continuity": 0.6289711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 52727,
+       "relative": 0.20844583776432776,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 305680,
+      "overall_continuity": 0.6289711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 52727,
+       "relative": 0.20844583776432776,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 293773,
+      "overall_continuity": 0.6044711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 1432,
+       "tie": 1808,
+       "worse": 0,
+       "net_records": 40820,
+       "relative": 0.1613738520594735,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 305680,
+      "overall_continuity": 0.6289711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 52727,
+       "relative": 0.20844583776432776,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M1": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 235133,
+      "overall_continuity": 0.5191324221046443,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 919,
+       "records": 14747,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 249880,
+      "overall_continuity": 0.5539092445620223,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.06271769594229648,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 249880,
+      "overall_continuity": 0.5539092445620223,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.06271769594229648,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 237973,
+      "overall_continuity": 0.5258130511463844,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 121,
+       "tie": 3119,
+       "worse": 0,
+       "net_records": 2840,
+       "relative": 0.012078270595790468,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 249880,
+      "overall_continuity": 0.5539092445620223,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.06271769594229648,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M2": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 340973,
+      "overall_continuity": 0.7015905349794238,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 919,
+       "records": 14747,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 355720,
+      "overall_continuity": 0.7319341563786008,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.04324975877855431,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 355720,
+      "overall_continuity": 0.7319341563786008,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.04324975877855431,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 343813,
+      "overall_continuity": 0.7074341563786009,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 121,
+       "tie": 3119,
+       "worse": 0,
+       "net_records": 2840,
+       "relative": 0.008329105237071557,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 355720,
+      "overall_continuity": 0.7319341563786008,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 1.0,
+       "retained": 105840,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.04324975877855431,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M3-d1": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 326843,
+      "overall_continuity": 0.6725164609053498,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.7456195920481634,
+       "retained": 91710,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1300,
+       "records": 18797,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 345640,
+      "overall_continuity": 0.7111934156378601,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8398486169914742,
+       "retained": 95760,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1300,
+       "tie": 1940,
+       "worse": 0,
+       "net_records": 18797,
+       "relative": 0.05751079264356281,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 4050
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 345640,
+      "overall_continuity": 0.7111934156378601,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8398486169914742,
+       "retained": 95760,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1300,
+       "tie": 1940,
+       "worse": 0,
+       "net_records": 18797,
+       "relative": 0.05751079264356281,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 4050
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 333733,
+      "overall_continuity": 0.6866934156378601,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8398486169914742,
+       "retained": 95760,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 820,
+       "tie": 2420,
+       "worse": 0,
+       "net_records": 6890,
+       "relative": 0.021080457589729627,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 4050
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 345640,
+      "overall_continuity": 0.7111934156378601,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.8398486169914742,
+       "retained": 95760,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1300,
+       "tie": 1940,
+       "worse": 0,
+       "net_records": 18797,
+       "relative": 0.05751079264356281,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 4050
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M3-d3": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 303593,
+      "overall_continuity": 0.6246769547325103,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5056985342699628,
+       "retained": 68460,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1648,
+       "records": 28007,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 331600,
+      "overall_continuity": 0.6823045267489711,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.704957793529222,
+       "retained": 81720,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1648,
+       "tie": 1592,
+       "worse": 0,
+       "net_records": 28007,
+       "relative": 0.09225179763696792,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 13260
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 10,
+         "lead": 5,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 30
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 331600,
+      "overall_continuity": 0.6823045267489711,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.704957793529222,
+       "retained": 81720,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1648,
+       "tie": 1592,
+       "worse": 0,
+       "net_records": 28007,
+       "relative": 0.09225179763696792,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 13260
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 10,
+         "lead": 5,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 30
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 319693,
+      "overall_continuity": 0.6578045267489713,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.704957793529222,
+       "retained": 81720,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 1168,
+       "tie": 2072,
+       "worse": 0,
+       "net_records": 16100,
+       "relative": 0.053031525759816595,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 13260
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 12,
+         "lead": 2,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 20
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 331600,
+      "overall_continuity": 0.6823045267489711,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.704957793529222,
+       "retained": 81720,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1648,
+       "tie": 1592,
+       "worse": 0,
+       "net_records": 28007,
+       "relative": 0.09225179763696792,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 13260
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 10,
+         "lead": 5,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 30
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M3-d5": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 285533,
+      "overall_continuity": 0.5875164609053498,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.359258202115345,
+       "retained": 50400,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1912,
+       "records": 37427,
+       "max_records": 90
+      }
+     },
+     "newest-first": {
+      "retained_records": 322960,
+      "overall_continuity": 0.6645267489711933,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6338948881806025,
+       "retained": 73080,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 37427,
+       "relative": 0.13107766878084146,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 22680
+       },
+       "max": {
+        "records": 90,
+        "at": {
+         "break_year": 10,
+         "lead": 5,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 50
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 322960,
+      "overall_continuity": 0.6645267489711933,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6338948881806025,
+       "retained": 73080,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 37427,
+       "relative": 0.13107766878084146,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 22680
+       },
+       "max": {
+        "records": 90,
+        "at": {
+         "break_year": 10,
+         "lead": 5,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 50
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 311053,
+      "overall_continuity": 0.6400267489711934,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6338948881806025,
+       "retained": 73080,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 1432,
+       "tie": 1808,
+       "worse": 0,
+       "net_records": 25520,
+       "relative": 0.08937670952219183,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 22680
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 12,
+         "lead": 2,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 20
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 322960,
+      "overall_continuity": 0.6645267489711933,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.6338948881806025,
+       "retained": 73080,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 37427,
+       "relative": 0.13107766878084146,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 22680
+       },
+       "max": {
+        "records": 90,
+        "at": {
+         "break_year": 10,
+         "lead": 5,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 40,
+         "post_break": 50
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   }
+  }
+ },
+ "local_readiness_sensitivity": {
+  "on-warning": {
+   "M0": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 241538,
+      "overall_continuity": 0.4969917695473251,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.1770587679516251,
+       "retained": 32018,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 901,
+       "records": 14420,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 255958,
+      "overall_continuity": 0.5266625514403293,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.29739625850340135,
+       "retained": 46438,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 901,
+       "tie": 2339,
+       "worse": 0,
+       "net_records": 14420,
+       "relative": 0.05970075102054335,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14420,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 255958,
+      "overall_continuity": 0.5266625514403293,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.29739625850340135,
+       "retained": 46438,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 901,
+       "tie": 2339,
+       "worse": 0,
+       "net_records": 14420,
+       "relative": 0.05970075102054335,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14420,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 244278,
+      "overall_continuity": 0.5026296296296296,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20211829176114893,
+       "retained": 34758,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 856,
+       "records": 11680,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 111,
+       "tie": 3129,
+       "worse": 0,
+       "net_records": 2740,
+       "relative": 0.01134397072096316,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 255958,
+      "overall_continuity": 0.5266625514403293,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.29739625850340135,
+       "retained": 46438,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.0,
+       "retained": 0,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 901,
+       "tie": 2339,
+       "worse": 0,
+       "net_records": 14420,
+       "relative": 0.05970075102054335,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14420,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 856,
+     "tie": 2384,
+     "worse": 0,
+     "net_records": 11680,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M1": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 241538,
+      "overall_continuity": 0.5631931951793062,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.1770587679516251,
+       "retained": 32018,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 901,
+       "records": 14420,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 255958,
+      "overall_continuity": 0.596913874191652,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.29739625850340135,
+       "retained": 46438,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 901,
+       "tie": 2339,
+       "worse": 0,
+       "net_records": 14420,
+       "relative": 0.05970075102054335,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14420,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 255958,
+      "overall_continuity": 0.596913874191652,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.29739625850340135,
+       "retained": 46438,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 901,
+       "tie": 2339,
+       "worse": 0,
+       "net_records": 14420,
+       "relative": 0.05970075102054335,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14420,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 244278,
+      "overall_continuity": 0.5693594209288654,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.20211829176114893,
+       "retained": 34758,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 856,
+       "records": 11680,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 111,
+       "tie": 3129,
+       "worse": 0,
+       "net_records": 2740,
+       "relative": 0.01134397072096316,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2740,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 255958,
+      "overall_continuity": 0.596913874191652,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.29739625850340135,
+       "retained": 46438,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 901,
+       "tie": 2339,
+       "worse": 0,
+       "net_records": 14420,
+       "relative": 0.05970075102054335,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14420,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 856,
+     "tie": 2384,
+     "worse": 0,
+     "net_records": 11680,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   }
+  },
+  "deadline-5": {
+   "M0": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 252953,
+      "overall_continuity": 0.5204794238683127,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.1551796527987004,
+       "retained": 17820,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 1912,
+       "records": 52727,
+       "max_records": 100
+      }
+     },
+     "newest-first": {
+      "retained_records": 305680,
+      "overall_continuity": 0.6289711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 52727,
+       "relative": 0.20844583776432776,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 305680,
+      "overall_continuity": 0.6289711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 52727,
+       "relative": 0.20844583776432776,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 293773,
+      "overall_continuity": 0.6044711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 1432,
+       "tie": 1808,
+       "worse": 0,
+       "net_records": 40820,
+       "relative": 0.1613738520594735,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 305680,
+      "overall_continuity": 0.6289711934156378,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 1512,
+       "continuity": 0.5258378658378658,
+       "retained": 55800,
+       "records": 105840
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 1912,
+       "tie": 1328,
+       "worse": 0,
+       "net_records": 52727,
+       "relative": 0.20844583776432776,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 37980
+       },
+       "max": {
+        "records": 100,
+        "at": {
+         "break_year": 2,
+         "lead": 1,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 5
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 0,
+         "post_break": 100
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   },
+   "M1": {
+    "conditions": 3240,
+    "orders": {
+     "oldest-first": {
+      "retained_records": 235133,
+      "overall_continuity": 0.5191324221046443,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.11691789493575207,
+       "retained": 25613,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 919,
+       "records": 14747,
+       "max_records": 70
+      }
+     },
+     "newest-first": {
+      "retained_records": 249880,
+      "overall_continuity": 0.5539092445620223,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.06271769594229648,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "risk-first": {
+      "retained_records": 249880,
+      "overall_continuity": 0.5539092445620223,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.06271769594229648,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "oldest-live-first": {
+      "retained_records": 237973,
+      "overall_continuity": 0.5258130511463844,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.14296948223733938,
+       "retained": 28453,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 874,
+       "records": 11907,
+       "max_records": 70
+      },
+      "vs_oldest_first": {
+       "better": 121,
+       "tie": 3119,
+       "worse": 0,
+       "net_records": 2840,
+       "relative": 0.012078270595790468,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 2840,
+        "post_break": 0
+       },
+       "max": {
+        "records": 60,
+        "at": {
+         "break_year": 18,
+         "lead": 3,
+         "capacity": 30,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 60,
+         "post_break": 0
+        }
+       }
+      }
+     },
+     "clairvoyant": {
+      "retained_records": 249880,
+      "overall_continuity": 0.5539092445620223,
+      "pre_break_at_risk": {
+       "eligible_conditions": 2520,
+       "continuity": 0.24010260770975056,
+       "retained": 40360,
+       "records": 170640
+      },
+      "post_break": {
+       "eligible_conditions": 0,
+       "continuity": null,
+       "retained": 0,
+       "records": 0
+      },
+      "expired_before_break": 209520,
+      "optimality_gap": {
+       "conditions_below": 0,
+       "records": 0,
+       "max_records": 0
+      },
+      "vs_oldest_first": {
+       "better": 919,
+       "tie": 2321,
+       "worse": 0,
+       "net_records": 14747,
+       "relative": 0.06271769594229648,
+       "net_by_class": {
+        "expired_before_break": 0,
+        "pre_break_at_risk": 14747,
+        "post_break": 0
+       },
+       "max": {
+        "records": 70,
+        "at": {
+         "break_year": 16,
+         "lead": 8,
+         "capacity": 10,
+         "tsa_lag": 0,
+         "retention": 10
+        },
+        "by_class": {
+         "expired_before_break": 0,
+         "pre_break_at_risk": 70,
+         "post_break": 0
+        }
+       }
+      }
+     }
+    },
+    "newest_first_vs_oldest_live_first": {
+     "better": 874,
+     "tie": 2366,
+     "worse": 0,
+     "net_records": 11907,
+     "max": {
+      "records": 70,
+      "at": {
+       "break_year": 16,
+       "lead": 8,
+       "capacity": 10,
+       "tsa_lag": 0,
+       "retention": 10
+      }
+     }
+    }
+   }
+  }
+ }
+}
