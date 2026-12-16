@@ -102,3 +102,10 @@ def test_run_file_validates(tmp_path):
     d = json.load(open(out))
     assert validate(d) == []
     assert d["track"] == "confidentiality" and d["result_schema"].endswith("/1")
+
+
+def test_record_ids_sort_oldest_first():
+    """PAL-18: record ids carry the creation year unpadded, so a string sort serves r10 before r2."""
+    ids = [f"r{y}-{i:04d}" for y in (0, 2, 9, 10, 11) for i in range(2)]
+    assert sorted(reversed(ids), key=conf._age_order) == ids
+    assert sorted(ids) != ids          # the plain string sort is the bug

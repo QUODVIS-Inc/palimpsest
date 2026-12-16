@@ -1,0 +1,200 @@
+[
+ {
+  "draw": 1006,
+  "policy": "after-break",
+  "order": "oldest-first",
+  "n_records": 30,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": 5,
+  "capacity": 10,
+  "tsa_lag": 2,
+  "retention_years": 10,
+  "tsa_ready_year": -1,
+  "replay": 0.0,
+  "closed_form_as_published": 0.3333333333333333,
+  "closed_form_with_readiness_fix_only": 0.3333333333333333,
+  "cause": "older cohorts ahead in the queue were not charged to the same-year budget",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 3291,
+  "policy": "after-break",
+  "order": "oldest-first",
+  "n_records": 300,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": 5,
+  "capacity": 5,
+  "tsa_lag": 4,
+  "retention_years": 30,
+  "tsa_ready_year": 1,
+  "replay": 0.0,
+  "closed_form_as_published": 0.016666666666666666,
+  "closed_form_with_readiness_fix_only": 0.016666666666666666,
+  "cause": "older cohorts ahead in the queue were not charged to the same-year budget",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 3606,
+  "policy": "after-break",
+  "order": "risk-first",
+  "n_records": 150,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": -3,
+  "capacity": 30,
+  "tsa_lag": 2,
+  "retention_years": 40,
+  "tsa_ready_year": 7,
+  "replay": 0.0,
+  "closed_form_as_published": 0.2,
+  "closed_form_with_readiness_fix_only": 0.0,
+  "cause": "after-break schedule ignored TSA readiness",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 3792,
+  "policy": "after-break",
+  "order": "oldest-first",
+  "n_records": 30,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": 8,
+  "capacity": 10,
+  "tsa_lag": 4,
+  "retention_years": 20,
+  "tsa_ready_year": -2,
+  "replay": 0.0,
+  "closed_form_as_published": 0.3333333333333333,
+  "closed_form_with_readiness_fix_only": 0.3333333333333333,
+  "cause": "older cohorts ahead in the queue were not charged to the same-year budget",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 4180,
+  "policy": "after-break",
+  "order": "oldest-first",
+  "n_records": 150,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": 5,
+  "capacity": 30,
+  "tsa_lag": 4,
+  "retention_years": 10,
+  "tsa_ready_year": 1,
+  "replay": 0.0,
+  "closed_form_as_published": 0.2,
+  "closed_form_with_readiness_fix_only": 0.2,
+  "cause": "older cohorts ahead in the queue were not charged to the same-year budget",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 4712,
+  "policy": "after-break",
+  "order": "risk-first",
+  "n_records": 300,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": -3,
+  "capacity": 150,
+  "tsa_lag": 2,
+  "retention_years": 40,
+  "tsa_ready_year": 7,
+  "replay": 0.0,
+  "closed_form_as_published": 0.3333333333333333,
+  "closed_form_with_readiness_fix_only": 0.0,
+  "cause": "after-break schedule ignored TSA readiness",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 4875,
+  "policy": "after-break",
+  "order": "risk-first",
+  "n_records": 150,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": -3,
+  "capacity": 10,
+  "tsa_lag": 2,
+  "retention_years": 20,
+  "tsa_ready_year": 7,
+  "replay": 0.0,
+  "closed_form_as_published": 0.06666666666666667,
+  "closed_form_with_readiness_fix_only": 0.0,
+  "cause": "after-break schedule ignored TSA readiness",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 5330,
+  "policy": "after-break",
+  "order": "oldest-first",
+  "n_records": 300,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": 8,
+  "capacity": 75,
+  "tsa_lag": 4,
+  "retention_years": 10,
+  "tsa_ready_year": -2,
+  "replay": 0.0,
+  "closed_form_as_published": 0.25,
+  "closed_form_with_readiness_fix_only": 0.25,
+  "cause": "older cohorts ahead in the queue were not charged to the same-year budget",
+  "classification": "implementation bug in the closed form"
+ },
+ {
+  "draw": 5626,
+  "policy": "after-break",
+  "order": "oldest-first",
+  "n_records": 150,
+  "create_years": [
+   0,
+   1,
+   2
+  ],
+  "break_year": 2,
+  "advisory_lead": -3,
+  "capacity": 150,
+  "tsa_lag": 2,
+  "retention_years": 20,
+  "tsa_ready_year": 7,
+  "replay": 0.0,
+  "closed_form_as_published": 0.3333333333333333,
+  "closed_form_with_readiness_fix_only": 0.0,
+  "cause": "after-break schedule ignored TSA readiness",
+  "classification": "implementation bug in the closed form"
+ }
+]

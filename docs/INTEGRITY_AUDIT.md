@@ -25,8 +25,12 @@ archive has `lead − lag` years of renewal before the break and renews `capacit
 | 0 | 0 or 4 | 0 | **none** | **none** |
 | −3 | 0 or 4 | 0 | **none** | **none** |
 
-Capacity changes the answer in exactly one of the six (lead, lag) cells. In the other five, 30 a year is
-already enough or no capacity would help. **The experiment could not have found capacity to matter.**
+That table holds for a break late enough that the whole warning fits inside the archive's life (the
+committed test uses year 12). Over all fifteen break years of the grid, capacity 30 and 300 give different
+answers in **two** of the six cells (PAL-14): at lead 5, lag 4 for every break year, and at lead 5, lag 0
+for break years 2 and 4, where the archive's start truncates the five-year warning. At leads 0 and −3
+there is no renewal window and capacity never matters. So the published levels give capacity little room
+to matter, rather than none. The exact condition is Corollary I2.3 in `docs/INTEGRITY_THEORY.md`.
 
 Measured on the independent model, with first-order variance shares over the same factors:
 
@@ -56,20 +60,22 @@ deadline already has a literature — `pqcplan` models PQC migration as a multi-
 resource-constrained project scheduling problem minimising expected quantum exposure — and this project
 should cite it rather than re-derive it. See `docs/RELATED_WORK.md`.
 
-## 3. Does a closed form reproduce the simulation? Almost
+## 3. Does a closed form reproduce the simulation? Yes, for this model
 
 The integrity analogue of H5. `integrity_oracle.analytic_exact` carries counts per creation year rather
-than records, honours the renewal order, and never replays. Against the event-level model over 6,000
-random conditions crossing break year, warning lead, capacity, timestamp lag, retention period, record
-count, renewal order and six policies:
+than records, honours the renewal order, and never replays.
 
-> **disagreements: 9 of 6,000 (0.15%), largest 0.333**
+An earlier version of this section reported 9 disagreements in 6,000 random conditions and read them as a
+coupling that requires simulation. **That reading was wrong (PAL-16).** All nine were two implementation
+defects in the closed form: five did not charge same-year post-break renewals for the older records ahead
+in the queue, and four let the `after-break` policy renew before the timestamp authority was ready. The
+nine conditions, with expected and observed values and causes, are in
+`tests/data/pal16_disagreements.json`.
 
-So the integrity track is, like the confidentiality track, very nearly a calculation — but **not exactly**,
-and the residue is informative. Every remaining disagreement involves renewal in the same year a record is
-created, where whether the record ever depended on the old algorithms turns on the order in which that
-year's budget was spent. That is a genuine coupling between scheduling and record identity, and it is the
-kind of condition H5 names as requiring simulation.
+After the two fixes: 0 disagreements on the same 6,000 conditions and 0 on 200,000 conditions from a wider
+space (`python scripts/pal16.py`, `results/pal16.json`). The equality is also a theorem under stated
+assumptions; see Theorem I1 in `docs/INTEGRITY_THEORY.md`. The test counts are evidence that the code
+implements the theorem, and are not the grounds for the equivalence claim.
 
 ## 4. What is separated, and why it must be
 
@@ -91,14 +97,18 @@ incomplete for a reason that is nobody's cryptographic failure.
 
 ## 5. Renewal order matters, and the benchmark's order is wasteful
 
-Building the closed form surfaced a modelling point the track had not made. The benchmark renews
-oldest-record-first, which is the obvious implementation. But the oldest records are the ones whose
-retention is closest to expiring, and **a record that expires before the break never needed renewing at
-all**. A risk-first order — at-risk records first, longest remaining retention first — strictly dominates
-oldest-first whenever capacity binds and some retention expires before the break.
+The benchmark renews oldest-record-first. The oldest records are the ones whose retention is closest to
+expiring, and a record that expires before the break never needed renewing at all.
 
-Both orders are implemented (`Archive.order`) and both are reproduced by the closed form. This is a small
-result but it is a real one about renewal policy, and it belongs to scheduling rather than to cryptography.
+With one break and a common retention period, risk-first (at-risk records first) is optimal, and so is
+**newest-first**, which needs neither the break year nor the retention period (Theorem I3 in
+`docs/INTEGRITY_THEORY.md`). Oldest-first is weakly worse, and strictly worse in 894 of 3,240 enumerated
+conditions under `on-warning` and 1,912 of 3,240 under `deadline-5` (`python scripts/pal19.py`).
+
+An earlier version of this section said risk-first "strictly dominates oldest-first whenever capacity binds
+and some retention expires before the break". **That is false.** If the expiring records are served in years
+in which nothing at risk exists yet, capacity binds, retention expires, and the two orders keep the same
+records (`tests/test_integrity_theory.py::test_risk_first_is_not_strictly_better_whenever_capacity_binds_and_retention_expires`).
 
 ## 6. What this does not establish
 

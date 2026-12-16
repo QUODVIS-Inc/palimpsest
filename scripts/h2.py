@@ -85,6 +85,17 @@ def boot(diffs, n=10000, seed=7):
     return (statistics.fmean(diffs), means[int(0.025 * n)], means[int(0.975 * n)])
 
 
+def summary(split_manifest, pilot, conf):
+    """The tracked per-environment results (`results/h2_summary.json`); the full run file is gitignored."""
+    def rows(src, fields, extra):
+        return [{"family": r["family"], "i": r["i"],
+                 "by": {k: {q: v[q] for q in fields} for k, v in r["by"].items()},
+                 **{e: r[e] for e in extra}} for r in src]
+    return {"manifest": split_manifest,
+            "confirmation": rows(conf, ("choice", "exposed", "delivered", "feasible"), ("foresight",)),
+            "pilot": rows(pilot, ("choice", "exposed"), ())}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="H2.md")
@@ -98,9 +109,9 @@ def main():
     need = math.ceil((1.96 * sd / HALF_WIDTH) ** 2) if sd else len(CONFIRMATION)
     per_family = max(10, math.ceil(need / len(CONFIRMATION)))
     counts = {f: per_family for f in CONFIRMATION}
-    mf = manifest(counts)
+    split_manifest = manifest(counts)
     if a.manifest:
-        print(json.dumps({"counts": counts, "manifest": mf}, indent=1))
+        print(json.dumps({"counts": counts, "manifest": split_manifest}, indent=1))
         return
 
     conf = [r for f in CONFIRMATION for r in run(f, per_family)]
@@ -108,7 +119,7 @@ def main():
     L, w = [], None
     w = L.append
     w("# H2 and H3 — does the evaluation改 change the decision, and does it transfer?\n".replace("改", ""))
-    w(f"Pre-registered in `docs/PREREGISTRATION.md`. Split manifest `{mf}`.")
+    w(f"Pre-registered in `docs/PREREGISTRATION.md`. Split manifest `{split_manifest}`.")
     w(f"Pilot: {len(pilot)} environments from the exploratory families {', '.join(EXPLORATORY)}, used only to")
     w(f"size the confirmation run. Paired standard deviation {sd:.4f} implies {need} environments for a")
     w(f"half-width of {HALF_WIDTH:.3f}; the confirmation run uses {per_family} per family over")
@@ -224,13 +235,13 @@ def main():
     sim_inf = [r for r in conf if not r["by"]["palimpsest-sim"]["feasible"]]
     feas = [r for r in conf if r["by"]["palimpsest-sim"]["feasible"]]
     m3, l3, h3 = boot(paired(conf, "greedy-exact", "palimpsest-sim"))
-    mf, lf, hf = boot(paired(feas, "greedy-exact", "palimpsest-sim"))
+    feas_mean, feas_lo, feas_hi = boot(paired(feas, "greedy-exact", "palimpsest-sim"))
     w("| comparison | n | mean difference | 95% interval |")
     w("| --- | ---: | ---: | --- |")
     w(f"| `greedy-exact` minus `palimpsest-sim`, every environment | {len(conf)} | {m3:+.4f} | "
       f"[{l3:+.4f}, {h3:+.4f}] |")
-    w(f"| the same, where `palimpsest-sim` meets the delivery floor | {len(feas)} | {mf:+.4f} | "
-      f"[{lf:+.4f}, {hf:+.4f}] |")
+    w(f"| the same, where `palimpsest-sim` meets the delivery floor | {len(feas)} | {feas_mean:+.4f} | "
+      f"[{feas_lo:+.4f}, {feas_hi:+.4f}] |")
     w("")
     w(f"**The first row is not a win and must not be read as one.** `palimpsest-sim` is infeasible in")
     w(f"{len(sim_inf)} of {len(conf)} environments: it recommends a post-quantum-only policy to an archive")
@@ -248,7 +259,7 @@ def main():
     w("")
     w("**The second row is the answer.** Restricted to the environments where the benchmark's")
     w("recommendation is operationally admissible at all, it is not better than a transparent closed form —")
-    w(f"{mf:+.4f} with an interval that contains zero and lies well inside the registered minimum useful")
+    w(f"{feas_mean:+.4f} with an interval that contains zero and lies well inside the registered minimum useful")
     w("gain of 5 points. So: used as a decision aid, with its own simulator and without being allowed to")
     w("mark its own working, the benchmark adds nothing where it can advise, and in a fifth of environments")
     w("it advises something an operator could not adopt.\n")
@@ -333,11 +344,14 @@ def main():
     w(core.provenance_block("python scripts/h2.py",
                             ["palimpsest.envs", "palimpsest.selectors", "palimpsest.oracle",
                              "palimpsest.rules"],
-                            {"manifest": mf, "pilot_n": len(pilot), "per_family": per_family,
+                            {"manifest": split_manifest, "pilot_n": len(pilot), "per_family": per_family,
                              "min_useful_gain": MIN_USEFUL_GAIN, "delivery_floor": DELIVERY_FLOOR}))
     (ROOT / a.out).write_text("\n".join(L) + "\n")
-    json.dump({"manifest": mf, "pilot": pilot, "confirmation": conf},
-              open(ROOT / "results" / "h2.json", "w"), default=str)
+    with open(ROOT / "results" / "h2.json", "w") as fh:
+        json.dump({"manifest": split_manifest, "pilot": pilot, "confirmation": conf}, fh, default=str)
+    with open(ROOT / "results" / "h2_summary.json", "w") as fh:
+        json.dump(summary(split_manifest, pilot, conf), fh, indent=1)
+        fh.write("\n")
     print(f"wrote {a.out}: pilot {len(pilot)}, confirmation {len(conf)}, primary mean {mean:+.4f} "
           f"[{lo:+.4f}, {hi:+.4f}]")
 

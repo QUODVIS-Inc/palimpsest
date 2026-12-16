@@ -1,5 +1,56 @@
 # Errata
 
+## 2026-12-16: statements from PR 6 and PR 7 that were wrong or unscoped (PAL-13, PAL-14, PAL-16, PAL-17)
+
+* "Capacity can change the outcome in exactly one of the six (lead, lag) cells." True at break year 12 only. Over the
+  grid's fifteen break years it is two cells. Corrected in `STRESS_INTEGRITY.md` (regenerated) and
+  `docs/INTEGRITY_AUDIT.md`.
+* "The closed form reproduces the replay in 5,991 of 6,000 conditions; the residue requires simulation." The nine
+  disagreements were two defects in the closed form (same-year budget not charged to older cohorts; timestamp
+  authority readiness ignored by `after-break`). See `tests/data/pal16_disagreements.json`.
+* "Risk-first strictly dominates oldest-first whenever capacity binds and some retention expires before the break."
+  False; counterexample in `tests/test_integrity_theory.py`. The correct statement is Theorem I3.
+* "LINCOS and ELSA give information-theoretic integrity and confidentiality." Their confidentiality is
+  information-theoretic; their integrity is computational and renewable. The journal version of ELSA was also
+  attributed to two authors; it has five.
+* The simulator "can express 6.7% of pairs" and "2.1%" circulated without their denominators. They are 56/840 over all
+  sets and 12/560 over the confirmation set.
+
+## 2026-12-16: capacity-limited re-wrapping served year 10 before year 2 in the confidentiality simulator (PAL-18)
+
+**What was wrong.** `conf.ConfScheme.rewrap`, `conf.C4PolicyMigrate.step` and the agent harness in `agents.py` chose
+the records to re-wrap with `sorted(store)`. Record ids are `r{year}-{index}` with the year unpadded, so the order was
+r0, r1, r10, r11, ..., r2, ...: not oldest first. This is the same defect that had already been found and fixed in
+`oracle.py`; it had survived in the simulator that the oracle is compared with.
+
+**Effect.** Only runs in which capacity binds and the backlog spans creation years on both sides of 10 are affected.
+`STRESS.md` was regenerated on the full grid: the `c1_x25519_rewrap` and `c5_mlkem_rewrap` summaries move by at most
+about 0.02 in any printed cell. All numbers in `H2.md` are unchanged. In `docs/REPRESENTABILITY.md` the count of
+declared-inexpressible pairs that nevertheless match the oracle goes from 79 to 81; the 56/840 and 12/560 counts do not
+change.
+
+**Not regenerated.** Stored agent runs (scripted and LLM) and the leaderboard files built from them were produced with
+the old ordering and are left as they are. Re-running an agent with current code can differ from its stored row.
+
+**Guard.** `tests/test_conf.py::test_record_ids_sort_oldest_first`.
+
+## Unreleased — the H2 split manifest was published as -0.00625 (PAL-12)
+
+**Wrong.** `results/h2_summary.json` recorded `"manifest": -0.00625`, and so did the Provenance section of
+`H2.md`. In `scripts/h2.py` the variable `mf` held the split hash and was then reused for the bootstrap mean
+of the feasible-only comparison; everything written after that line got the mean. The header of `H2.md`,
+written before the reuse, carried the correct hash. Present from `ebf939d`/`313ab98` through `cf96f46`.
+
+**Right.** `18e1de6c647325ddbb75c7a0fe15416d12cc5f1def9e3f34ac53109545e2ddf7`, recomputed from
+`palimpsest.envs.manifest`. Regenerating changed the manifest and the input digest that includes it, and
+nothing else: every per-environment row of `h2_summary.json` is identical and no reported result moved.
+
+**Why CI did not catch it.** `scripts/check_stale.py` reads a document's constants back from that document
+before recomputing its digest, so a corrupted constant agreed with itself. It now recomputes both split
+manifests. Separately, no committed code produced `h2_summary.json`; `scripts/h2.py` now writes it.
+
+**How it was found.** Independent review by the Research Lead. Regression tests: `tests/test_manifests.py`.
+
 ## Unreleased — "the two procedures chose the same menu item in 40 of 40"
 
 **Wrong.** `docs/FINDINGS.md` and the body of pull request #2 said the two primary selection procedures chose

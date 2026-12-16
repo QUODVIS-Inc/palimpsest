@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased — PR 8: correctness review of PR 6-7, and renewal theory
+
+* **PAL-12.** `scripts/h2.py` overwrote the split manifest with an unrelated value before writing its summary.
+  Fixed; `scripts/check_stale.py` now recomputes the manifests in CI. No experimental number changed.
+* **PAL-13.** 56/840 and 12/560 are counts over different environment sets; both are now named, and
+  `representable` is tested against the oracle in both directions (`docs/REPRESENTABILITY.md`).
+* **PAL-14.** On the published integrity grid capacity changes the outcome in two of six (lead, lag) cells over
+  all fifteen break years. The "one of six" statement below held only for break year 12.
+* **PAL-15.** The reversal of the lead/capacity ranking is decomposed over an eight-cell factorial of level sets,
+  with weights, a decision boundary and other policies (`docs/FACTOR_SENSITIVITY.md`).
+* **PAL-16.** The nine disagreements between the integrity closed form and the replay were two defects in the
+  closed form. 0 disagreements after the fix. The interpretation below of a residue that needs simulation is
+  withdrawn.
+* **PAL-17.** Prior work re-read from primary sources. In LINCOS and ELSA, confidentiality is information-theoretic
+  and integrity is computational and renewable; the statement below that both are information-theoretic is
+  withdrawn.
+* **PAL-18.** Capacity-limited re-wrapping in the confidentiality simulator served year 10 before year 2. Fixed;
+  `STRESS.md` regenerated.
+* **Theory.** `docs/INTEGRITY_THEORY.md`: exactness of the closed form, effective window, the number of savable
+  records, when capacity matters, and optimality of newest-first and risk-first renewal. "Risk-first is never
+  worse" is proved for one break and a common retention period; the stronger "strictly better whenever capacity
+  binds" was false and is withdrawn.
+
+
 ## Unreleased — PR 7: independent integrity oracle
 
 Directive 3.0 Phase D. `palimpsest/integrity_oracle.py` models long-term integrity from the standards:

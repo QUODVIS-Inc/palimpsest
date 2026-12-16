@@ -1,12 +1,15 @@
 """Phase D: the independent integrity model, and the claim that the headline result is an artefact."""
 import itertools
-import random
+import json
+import pathlib
 
 import pytest
 
 from palimpsest.core import factor_importance
 from palimpsest.integrity_oracle import (Archive, Break, ORDERS, POLICIES, analytic_exact, continuity,
                                          evaluate, run)
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def arch(**kw):
@@ -85,22 +88,37 @@ def test_risk_first_is_never_worse_than_oldest_first():
 
 
 # ------------------------------------------------------------------ the closed form
-def test_the_closed_form_reproduces_the_replay_almost_everywhere():
-    rng = random.Random(4)
-    bad = n = 0
-    for _ in range(2000):
-        z = rng.choice([None] + list(range(2, 41)))
-        ar = Archive(n_records=rng.choice([30, 150, 300]), create_years=(0, 1, 2),
-                     breaks=Break(signature={"ecdsa-p256": z}),
-                     advisory_lead=rng.choice([-3, 0, 2, 5, 8, 12]),
-                     capacity_per_year=rng.choice([1, 5, 10, 30, 75, 150, 300]),
-                     tsa_lag=rng.choice([0, 2, 4]), retention_years=rng.choice([10, 20, 30, 40]),
-                     order=rng.choice(ORDERS))
-        pol = rng.choice(list(POLICIES))
-        n += 1
-        if abs(evaluate(ar, pol)["evidence_continuity"] - analytic_exact(ar, pol)) > 1e-9:
-            bad += 1
-    assert bad / n < 0.01, f"{bad} of {n}"
+def _pal16():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_pal16", ROOT / "scripts" / "pal16.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_the_closed_form_equals_the_replay_on_the_published_sample():
+    """PAL-16: the 6,000 draws on which 9 disagreements were reported."""
+    bad = [k for k, ar, pol in _pal16().original_sample()
+           if abs(evaluate(ar, pol)["evidence_continuity"] - analytic_exact(ar, pol)) > 1e-12]
+    assert bad == []
+
+
+def test_the_closed_form_equals_the_replay_on_a_wider_space():
+    bad = [k for k, ar, pol in _pal16().wide_sample(6000)
+           if abs(evaluate(ar, pol)["evidence_continuity"] - analytic_exact(ar, pol)) > 1e-12]
+    assert bad == []
+
+
+@pytest.mark.parametrize("row", json.loads((ROOT / "tests" / "data" / "pal16_disagreements.json").read_text()),
+                         ids=lambda r: f"draw{r['draw']}")
+def test_each_published_disagreement_is_resolved(row):
+    ar = Archive(n_records=row["n_records"], create_years=tuple(row["create_years"]),
+                 breaks=Break(signature={"ecdsa-p256": row["break_year"]}), advisory_lead=row["advisory_lead"],
+                 capacity_per_year=row["capacity"], tsa_lag=row["tsa_lag"],
+                 retention_years=row["retention_years"], order=row["order"])
+    assert row["closed_form_as_published"] != row["replay"]
+    assert evaluate(ar, row["policy"])["evidence_continuity"] == row["replay"]
+    assert analytic_exact(ar, row["policy"]) == pytest.approx(row["replay"], abs=1e-12)
 
 
 # ------------------------------------------------------------------ the artefact
@@ -133,11 +151,28 @@ def test_levels_that_let_capacity_bind_reverse_the_ranking():
     assert shares["capacity"] > 0.3
 
 
-def test_the_published_levels_cannot_separate_capacity():
-    """Mechanically: capacity changes the outcome in one of six (lead, lag) cells."""
-    differing = 0
-    for lead, lag in itertools.product((5, 0, -3), (0, 4)):
-        a = evaluate(arch(advisory_lead=lead, tsa_lag=lag, capacity_per_year=30), "on-warning")
-        b = evaluate(arch(advisory_lead=lead, tsa_lag=lag, capacity_per_year=300), "on-warning")
-        differing += abs(a["evidence_continuity"] - b["evidence_continuity"]) > 1e-12
-    assert differing == 1
+def _z_where_capacity_matters(lead, lag):
+    out = []
+    for z in ZS:
+        kw = dict(advisory_lead=lead, tsa_lag=lag, breaks=Break(signature={"ecdsa-p256": z}))
+        a = evaluate(arch(capacity_per_year=30, **kw), "on-warning")["evidence_continuity"]
+        b = evaluate(arch(capacity_per_year=300, **kw), "on-warning")["evidence_continuity"]
+        if abs(a - b) > 1e-12:
+            out.append(z)
+    return out
+
+
+def test_at_break_year_12_capacity_matters_in_one_of_six_cells():
+    """Scoped to z = 12. It does not extend to the grid: see the next test (PAL-14)."""
+    cells = [(lead, lag) for lead, lag in itertools.product((5, 0, -3), (0, 4))
+             if 12 in _z_where_capacity_matters(lead, lag)]
+    assert cells == [(5, 4)]
+
+
+@pytest.mark.parametrize("lead,lag,expected", [
+    (5, 0, [2, 4]), (5, 4, list(ZS)), (0, 0, []), (0, 4, []), (-3, 0, []), (-3, 4, []),
+])
+def test_where_capacity_matters_over_all_fifteen_break_years(lead, lag, expected):
+    """PAL-14: two of the six (lead, lag) cells, not one. In (5, 0) it is the archive's start that
+    truncates the warning: a break in year 2 or 4 cannot be prepared for five years."""
+    assert _z_where_capacity_matters(lead, lag) == expected

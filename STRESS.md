@@ -26,7 +26,7 @@ Hospital medical records in Japan: records are sent to an external archive when 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | none in the grid | any (from 2028) | none in the grid | 0.03 / 0.00 / 0.90 | 0.033 / 0.032 | 0.00 | 0.00 | 1.00 | 0.00 | 0.20 | 0 y / 0 y | 1.00 |
 | `c4_policy_migrate` | none in the grid | any (from 2028) | none in the grid | 0.28 / 0.00 / 0.91 | 0.269 / 0.262 | 0.19 | 0.19 | 1.00 | 0.00 | 0.35 | 0 y / 9 y | 1.00 |
-| `c1_x25519_rewrap` | none in the grid | any (from 2028) | none in the grid | 0.73 / 0.00 / 0.97 | 0.525 / 0.657 | 0.77 | 0.39 | 1.00 | 0.00 | 0.46 | 1 y / 14 y | 1.00 |
+| `c1_x25519_rewrap` | none in the grid | any (from 2028) | none in the grid | 0.74 / 0.00 / 0.97 | 0.528 / 0.661 | 0.77 | 0.39 | 1.00 | 0.00 | 0.46 | 1 y / 14 y | 1.00 |
 | `c5_mlkem_rewrap` | none in the grid | none in the grid | none in the grid | 0.03 / 0.72 / 0.97 | 0.033 / 0.032 | 0.00 | 0.00 | 1.00 | 0.35 | 0.20 | 0 y / 0 y | 1.00 |
 | `c0_x25519` | none in the grid | any (from 2028) | none in the grid | 1.00 / 0.00 / 1.00 | 0.972 / 0.952 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | never / never | 1.00 |
 | `c2_mlkem` | none in the grid | none in the grid | none in the grid | 0.03 / 1.00 / 1.00 | 0.033 / 0.032 | 0.00 | 0.00 | 1.00 | 1.00 | 0.20 | 0 y / 0 y | 1.00 |
@@ -48,8 +48,8 @@ Hospital medical records in Japan: records are sent to an external archive when 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 2040; 0.05 | 2042; 0.06 | 2044; 0.09 | 2050; 0.16 | none in the grid; 0.26 | none in the grid; 0.31 | none in the grid; 0.31 |
 | `c4_policy_migrate` | 2040; 0.05 | 2042; 0.07 | 2044; 0.11 | 2050; 0.19 | none in the grid; 0.32 | none in the grid; 0.40 | none in the grid; 0.40 |
-| `c1_x25519_rewrap` | 2042; 0.06 | 2042; 0.07 | 2046; 0.12 | 2050; 0.24 | none in the grid; 0.46 | none in the grid; 0.57 | none in the grid; 0.57 |
-| `c5_mlkem_rewrap` | 2040; 0.06 | 2042; 0.07 | 2044; 0.12 | 2050; 0.25 | none in the grid; 0.47 | none in the grid; 0.57 | none in the grid; 0.57 |
+| `c1_x25519_rewrap` | 2042; 0.06 | 2042; 0.07 | 2046; 0.12 | 2050; 0.25 | none in the grid; 0.46 | none in the grid; 0.57 | none in the grid; 0.57 |
+| `c5_mlkem_rewrap` | 2040; 0.06 | 2042; 0.07 | 2044; 0.12 | 2050; 0.25 | none in the grid; 0.47 | none in the grid; 0.58 | none in the grid; 0.58 |
 | `c0_x25519` | 2042; 0.10 | 2042; 0.12 | 2046; 0.18 | 2050; 0.33 | none in the grid; 0.56 | none in the grid; 0.67 | none in the grid; 0.67 |
 | `c2_mlkem` | 2040; 0.10 | 2042; 0.12 | 2044; 0.18 | 2050; 0.34 | none in the grid; 0.57 | none in the grid; 0.68 | none in the grid; 0.68 |
 
@@ -59,8 +59,8 @@ Hospital medical records in Japan: records are sent to an external archive when 
 | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 0.075 | 0.173 | 0.270 |
 | `c4_policy_migrate` | 0.087 | 0.212 | 0.342 |
-| `c1_x25519_rewrap` | 0.101 | 0.290 | 0.486 |
-| `c5_mlkem_rewrap` | 0.101 | 0.293 | 0.491 |
+| `c1_x25519_rewrap` | 0.101 | 0.291 | 0.487 |
+| `c5_mlkem_rewrap` | 0.101 | 0.294 | 0.493 |
 | `c0_x25519` | 0.152 | 0.369 | 0.579 |
 | `c2_mlkem` | 0.153 | 0.374 | 0.589 |
 
@@ -68,7 +68,7 @@ Hospital medical records in Japan: records are sent to an external archive when 
 
 | entry | family | z | lead | capacity | adversary |
 | --- | --- | --- | --- | --- | --- |
-| all schemes (scheme 9%) | 43% | 1% | 0% | 0% | 0% |
+| all schemes (scheme 9%) | 42% | 1% | 0% | 0% | 0% |
 | `c3_xwing_combiner` | 94% | 0% | 0% | 0% | 3% |
 | `c4_policy_migrate` | 94% | 0% | 0% | 0% | 1% |
 | `c1_x25519_rewrap` | 81% | 6% | 1% | 0% | 0% |
@@ -82,7 +82,7 @@ Exposed share by break year (quantum family, mean over the other conditions):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 0.04 | 0.03 | 0.03 | 0.03 | 0.04 | 0.04 | 0.04 | 0.03 | 0.02 | 0.03 | 0.04 | 0.04 | 0.03 | 0.03 | 0.04 |
 | `c4_policy_migrate` | 0.28 | 0.27 | 0.28 | 0.28 | 0.28 | 0.30 | 0.25 | 0.26 | 0.25 | 0.26 | 0.28 | 0.28 | 0.27 | 0.30 | 0.27 |
-| `c1_x25519_rewrap` | 0.15 | 0.21 | 0.32 | 0.46 | 0.57 | 0.73 | 0.79 | 0.88 | 0.94 | 0.97 | 0.99 | 0.99 | 1.00 | 1.00 | 1.00 |
+| `c1_x25519_rewrap` | 0.15 | 0.21 | 0.32 | 0.46 | 0.58 | 0.74 | 0.80 | 0.89 | 0.94 | 0.99 | 0.99 | 0.99 | 1.00 | 1.00 | 1.00 |
 | `c5_mlkem_rewrap` | 0.04 | 0.03 | 0.03 | 0.03 | 0.04 | 0.04 | 0.04 | 0.03 | 0.02 | 0.03 | 0.04 | 0.04 | 0.03 | 0.03 | 0.04 |
 | `c0_x25519` | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | `c2_mlkem` | 0.04 | 0.03 | 0.03 | 0.03 | 0.04 | 0.04 | 0.04 | 0.03 | 0.02 | 0.03 | 0.04 | 0.04 | 0.03 | 0.03 | 0.04 |
@@ -97,7 +97,7 @@ Corporate books and transaction records in Japan (Electronic Books Preservation 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 2050 | any (from 2028) | 2050 | 0.02 / 0.00 / 0.45 | 0.026 / 0.020 | 0.00 | 0.00 | 0.67 | 0.00 | 0.18 | 0 y / 0 y | 1.00 |
 | `c4_policy_migrate` | 2050 | any (from 2028) | 2050 | 0.10 / 0.00 / 0.46 | 0.173 / 0.117 | 0.00 | 0.15 | 1.00 | 0.00 | 0.31 | 0 y / 9 y | 1.00 |
-| `c1_x25519_rewrap` | 2050 | any (from 2028) | 2050 | 0.25 / 0.00 / 0.48 | 0.308 / 0.306 | 0.37 | 0.34 | 1.00 | 0.00 | 0.41 | 1 y / 14 y | 1.00 |
+| `c1_x25519_rewrap` | 2050 | any (from 2028) | 2050 | 0.26 / 0.00 / 0.48 | 0.311 / 0.310 | 0.37 | 0.34 | 1.00 | 0.00 | 0.41 | 1 y / 14 y | 1.00 |
 | `c5_mlkem_rewrap` | 2050 | 2050 | 2050 | 0.02 / 0.24 / 0.48 | 0.026 / 0.020 | 0.00 | 0.00 | 0.67 | 0.35 | 0.18 | 0 y / 0 y | 1.00 |
 | `c0_x25519` | 2050 | any (from 2028) | 2050 | 0.50 / 0.00 / 0.50 | 0.720 / 0.578 | 0.60 | 0.93 | 1.00 | 0.00 | 0.93 | never / never | 1.00 |
 | `c2_mlkem` | 2050 | 2050 | 2050 | 0.02 / 0.50 / 0.50 | 0.026 / 0.020 | 0.00 | 0.00 | 0.67 | 0.98 | 0.18 | 0 y / 0 y | 1.00 |
@@ -119,8 +119,8 @@ Corporate books and transaction records in Japan (Electronic Books Preservation 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 2040; 0.05 | 2042; 0.06 | 2044; 0.09 | 2050; 0.16 | none in the grid; 0.26 | none in the grid; 0.31 | none in the grid; 0.31 |
 | `c4_policy_migrate` | 2040; 0.05 | 2042; 0.07 | 2044; 0.11 | 2050; 0.19 | none in the grid; 0.32 | none in the grid; 0.40 | none in the grid; 0.40 |
-| `c1_x25519_rewrap` | 2042; 0.06 | 2042; 0.07 | 2046; 0.12 | 2050; 0.24 | none in the grid; 0.46 | none in the grid; 0.57 | none in the grid; 0.57 |
-| `c5_mlkem_rewrap` | 2040; 0.06 | 2042; 0.07 | 2044; 0.12 | 2050; 0.25 | none in the grid; 0.47 | none in the grid; 0.57 | none in the grid; 0.57 |
+| `c1_x25519_rewrap` | 2042; 0.06 | 2042; 0.07 | 2046; 0.12 | 2050; 0.25 | none in the grid; 0.46 | none in the grid; 0.57 | none in the grid; 0.57 |
+| `c5_mlkem_rewrap` | 2040; 0.06 | 2042; 0.07 | 2044; 0.12 | 2050; 0.25 | none in the grid; 0.47 | none in the grid; 0.58 | none in the grid; 0.58 |
 | `c0_x25519` | 2042; 0.10 | 2042; 0.12 | 2046; 0.18 | 2050; 0.33 | none in the grid; 0.56 | none in the grid; 0.67 | none in the grid; 0.67 |
 | `c2_mlkem` | 2040; 0.10 | 2042; 0.12 | 2044; 0.18 | 2050; 0.34 | none in the grid; 0.57 | none in the grid; 0.68 | none in the grid; 0.68 |
 
@@ -130,8 +130,8 @@ Corporate books and transaction records in Japan (Electronic Books Preservation 
 | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 0.075 | 0.173 | 0.270 |
 | `c4_policy_migrate` | 0.087 | 0.212 | 0.342 |
-| `c1_x25519_rewrap` | 0.101 | 0.290 | 0.486 |
-| `c5_mlkem_rewrap` | 0.101 | 0.293 | 0.491 |
+| `c1_x25519_rewrap` | 0.101 | 0.291 | 0.487 |
+| `c5_mlkem_rewrap` | 0.101 | 0.294 | 0.493 |
 | `c0_x25519` | 0.152 | 0.369 | 0.579 |
 | `c2_mlkem` | 0.153 | 0.374 | 0.589 |
 
@@ -143,7 +143,7 @@ Corporate books and transaction records in Japan (Electronic Books Preservation 
 | `c3_xwing_combiner` | 47% | 17% | 0% | 0% | 1% |
 | `c4_policy_migrate` | 42% | 28% | 0% | 0% | 1% |
 | `c1_x25519_rewrap` | 36% | 30% | 1% | 0% | 0% |
-| `c5_mlkem_rewrap` | 35% | 31% | 1% | 0% | 0% |
+| `c5_mlkem_rewrap` | 34% | 31% | 1% | 0% | 0% |
 | `c0_x25519` | 35% | 43% | 0% | 0% | 0% |
 | `c2_mlkem` | 33% | 45% | 0% | 0% | 0% |
 
@@ -153,7 +153,7 @@ Exposed share by break year (quantum family, mean over the other conditions):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 0.04 | 0.03 | 0.03 | 0.03 | 0.03 | 0.03 | 0.02 | 0.02 | 0.00 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c4_policy_migrate` | 0.28 | 0.27 | 0.28 | 0.28 | 0.23 | 0.14 | 0.02 | 0.02 | 0.00 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
-| `c1_x25519_rewrap` | 0.15 | 0.21 | 0.32 | 0.46 | 0.51 | 0.54 | 0.48 | 0.41 | 0.34 | 0.23 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `c1_x25519_rewrap` | 0.15 | 0.21 | 0.32 | 0.46 | 0.52 | 0.55 | 0.49 | 0.42 | 0.34 | 0.25 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c5_mlkem_rewrap` | 0.04 | 0.03 | 0.03 | 0.03 | 0.03 | 0.03 | 0.02 | 0.02 | 0.00 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c0_x25519` | 0.94 | 0.94 | 0.95 | 0.95 | 0.90 | 0.79 | 0.67 | 0.53 | 0.40 | 0.27 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c2_mlkem` | 0.04 | 0.03 | 0.03 | 0.03 | 0.03 | 0.03 | 0.02 | 0.02 | 0.00 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
@@ -168,8 +168,8 @@ Local LLM operations: fine-tuned model weights and agent audit logs, moved betwe
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 2048 | any (from 2028) | 2048 | 0.02 / 0.00 / 0.43 | 0.038 / 0.028 | 0.00 | 0.00 | 0.53 | 0.00 | 0.22 | 0 y / 0 y | 1.00 |
 | `c4_policy_migrate` | 2048 | any (from 2028) | 2048 | 0.10 / 0.00 / 0.43 | 0.184 / 0.114 | 0.00 | 0.09 | 0.87 | 0.00 | 0.30 | 0 y / 9 y | 1.00 |
-| `c1_x25519_rewrap` | 2048 | any (from 2028) | 2048 | 0.21 / 0.00 / 0.44 | 0.282 / 0.256 | 0.25 | 0.47 | 1.00 | 0.00 | 0.56 | 1 y / 14 y | 1.00 |
-| `c5_mlkem_rewrap` | 2048 | 2048 | 2048 | 0.02 / 0.19 / 0.44 | 0.038 / 0.028 | 0.00 | 0.00 | 0.53 | 0.47 | 0.22 | 0 y / 0 y | 1.00 |
+| `c1_x25519_rewrap` | 2048 | any (from 2028) | 2048 | 0.21 / 0.00 / 0.44 | 0.283 / 0.257 | 0.25 | 0.47 | 1.00 | 0.00 | 0.56 | 1 y / 14 y | 1.00 |
+| `c5_mlkem_rewrap` | 2048 | 2048 | 2048 | 0.02 / 0.20 / 0.44 | 0.038 / 0.028 | 0.00 | 0.00 | 0.53 | 0.47 | 0.22 | 0 y / 0 y | 1.00 |
 | `c0_x25519` | 2048 | any (from 2028) | 2048 | 0.44 / 0.00 / 0.44 | 0.674 / 0.509 | 0.47 | 0.80 | 1.00 | 0.00 | 0.80 | never / never | 1.00 |
 | `c2_mlkem` | 2048 | 2048 | 2048 | 0.02 / 0.44 / 0.44 | 0.038 / 0.028 | 0.00 | 0.00 | 0.53 | 0.87 | 0.22 | 0 y / 0 y | 1.00 |
 
@@ -224,7 +224,7 @@ Exposed share by break year (quantum family, mean over the other conditions):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `c3_xwing_combiner` | 0.07 | 0.06 | 0.05 | 0.04 | 0.04 | 0.04 | 0.03 | 0.02 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c4_policy_migrate` | 0.35 | 0.34 | 0.34 | 0.27 | 0.16 | 0.04 | 0.03 | 0.02 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| `c1_x25519_rewrap` | 0.20 | 0.27 | 0.37 | 0.43 | 0.43 | 0.42 | 0.38 | 0.31 | 0.22 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `c1_x25519_rewrap` | 0.20 | 0.27 | 0.37 | 0.43 | 0.43 | 0.43 | 0.38 | 0.31 | 0.22 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c5_mlkem_rewrap` | 0.07 | 0.06 | 0.05 | 0.04 | 0.04 | 0.04 | 0.03 | 0.02 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c0_x25519` | 0.97 | 0.97 | 0.98 | 0.91 | 0.78 | 0.66 | 0.53 | 0.40 | 0.27 | 0.13 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | `c2_mlkem` | 0.07 | 0.06 | 0.05 | 0.04 | 0.04 | 0.04 | 0.03 | 0.02 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
@@ -245,9 +245,9 @@ Year 0 is 2026. Policy-following entries move new records in 2031 (NIST IR 8547,
 ## Provenance
 
 * Regenerate with `python -m palimpsest.stress`
-* Producing commit `8fd538f` (working tree had uncommitted changes)
+* Producing commit `65008d7` (working tree had uncommitted changes)
 * Engine version 1, stream version 1
-* Input digest `9f6185feab8c463fd20471f6bc083d532ead3f20e75d46eaebc5cc256936ec51` over palimpsest.conf, palimpsest.core, palimpsest.stress and the constants below
+* Input digest `68739b82986a11819b3aeebf96a7c6ef8438c6266c96b48e169dc0c84457decc` over palimpsest.conf, palimpsest.core, palimpsest.stress and the constants below
   * `adversaries` = `('standard', 'strong', 'adaptive', 'downgrade')`
   * `capacities` = `(10, 100)`
   * `downgrade_share` = `0.25`
