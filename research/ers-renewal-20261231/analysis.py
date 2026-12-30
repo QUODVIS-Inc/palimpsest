@@ -1,6 +1,5 @@
 import csv, json, math, pathlib, statistics, random, collections
 import numpy as np
-from scipy.optimize import least_squares
 ROOT=pathlib.Path(__file__).resolve().parent
 R=ROOT/'results'
 def read_csv(p):return list(csv.DictReader(p.open()))
@@ -36,6 +35,7 @@ def actual_stats(rows,summary):
         outs.append(result)
     return outs
 def fit(rows):
+    from scipy.optimize import least_squares
     a=[r for r in rows if r['corpus']=='govdocs-641' and r['implementation']=='bc']
     # Balance sizes so singleton prevalence cannot swamp the aggregate-cost fit. Primitive time positive.
     counts=collections.Counter(x['batch_size'] for x in a)
