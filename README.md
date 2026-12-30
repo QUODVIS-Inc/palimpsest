@@ -198,3 +198,8 @@ Archived on Zenodo. All versions: DOI [10.5281/zenodo.25158851](https://doi.org/
 ## License
 
 Apache-2.0 (code). Results files are CC BY 4.0.
+
+
+## ERS renewal granularity: real-corpus research extension (2026-12-31)
+
+The [ERS renewal corpus evaluation](research/ers-renewal-20261231/README.md) adds an executable RFC 4998 Bouncy Castle comparator, a custom Merkle/RFC 3161 control, verified real-file closure traces from 6,541 file instances, and separate scheduling-model baselines. See the [results and limitations](research/ers-renewal-20261231/REPORT.md) and [reproducibility archive](research/ers-renewal-20261231/reproducibility.zip). This is an experimental evaluation, not a standards certification or a claim of production post-quantum security.

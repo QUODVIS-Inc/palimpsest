@@ -1,0 +1,152 @@
+{
+  "fit": {
+    "beta_ms": [
+      2.978540355810979,
+      0.12457603577305001,
+      29.929378086011315
+    ],
+    "train_n": 2246,
+    "train_median_absolute_relative_error": 0.21695955881721507,
+    "per_corpus_error": {
+      "govdocs-641": {
+        "n": 2246,
+        "median_absolute_relative_error": 0.21695955881721507
+      },
+      "govdocs-638": {
+        "n": 2256,
+        "median_absolute_relative_error": 0.19893728478399764
+      },
+      "cpython-3.12.10": {
+        "n": 1288,
+        "median_absolute_relative_error": 0.2248352043319235
+      }
+    }
+  },
+  "actual_cases": 40,
+  "actual_object_executions": 68088,
+  "actual_bc_executions": 34044,
+  "transfer": [
+    {
+      "corpus": "govdocs-638",
+      "objective": "count",
+      "window": "early",
+      "train_batch": 16,
+      "policy": "SPT",
+      "heldout_batch": 16,
+      "heldout_score": 0.9508315344920664,
+      "heldout_best_static_retro": 0.9508937667477494
+    },
+    {
+      "corpus": "cpython-3.12.10",
+      "objective": "count",
+      "window": "early",
+      "train_batch": 16,
+      "policy": "SPT",
+      "heldout_batch": 16,
+      "heldout_score": 0.779562860642876,
+      "heldout_best_static_retro": 0.8791231393074479
+    },
+    {
+      "corpus": "govdocs-638",
+      "objective": "count",
+      "window": "mid",
+      "train_batch": 8,
+      "policy": "SPT",
+      "heldout_batch": 8,
+      "heldout_score": 0.9901845970360288,
+      "heldout_best_static_retro": 0.9901845970360288
+    },
+    {
+      "corpus": "cpython-3.12.10",
+      "objective": "count",
+      "window": "mid",
+      "train_batch": 8,
+      "policy": "SPT",
+      "heldout_batch": 8,
+      "heldout_score": 0.9018853457464959,
+      "heldout_best_static_retro": 0.9842937697914821
+    },
+    {
+      "corpus": "govdocs-638",
+      "objective": "count",
+      "window": "late",
+      "train_batch": 16,
+      "policy": "SPT",
+      "heldout_batch": 16,
+      "heldout_score": 0.9977436805140496,
+      "heldout_best_static_retro": 0.9986086081597528
+    },
+    {
+      "corpus": "cpython-3.12.10",
+      "objective": "count",
+      "window": "late",
+      "train_batch": 16,
+      "policy": "SPT",
+      "heldout_batch": 16,
+      "heldout_score": 0.9957212228407182,
+      "heldout_best_static_retro": 0.9984376454721405
+    },
+    {
+      "corpus": "govdocs-638",
+      "objective": "bytes",
+      "window": "early",
+      "train_batch": 1,
+      "policy": "ratio",
+      "heldout_batch": 1,
+      "heldout_score": 0.4897172932695051,
+      "heldout_best_static_retro": 0.4897172932695051
+    },
+    {
+      "corpus": "cpython-3.12.10",
+      "objective": "bytes",
+      "window": "early",
+      "train_batch": 1,
+      "policy": "ratio",
+      "heldout_batch": 1,
+      "heldout_score": 0.43126623377638035,
+      "heldout_best_static_retro": 0.5484002237980967
+    },
+    {
+      "corpus": "govdocs-638",
+      "objective": "bytes",
+      "window": "mid",
+      "train_batch": 8,
+      "policy": "ratio",
+      "heldout_batch": 8,
+      "heldout_score": 0.8620287743509166,
+      "heldout_best_static_retro": 0.8620287743509166
+    },
+    {
+      "corpus": "cpython-3.12.10",
+      "objective": "bytes",
+      "window": "mid",
+      "train_batch": 8,
+      "policy": "ratio",
+      "heldout_batch": 8,
+      "heldout_score": 0.8491177570674511,
+      "heldout_best_static_retro": 0.9080682510785679
+    },
+    {
+      "corpus": "govdocs-638",
+      "objective": "bytes",
+      "window": "late",
+      "train_batch": 32,
+      "policy": "ratio",
+      "heldout_batch": 32,
+      "heldout_score": 0.9915829063996651,
+      "heldout_best_static_retro": 0.9915829063996651
+    },
+    {
+      "corpus": "cpython-3.12.10",
+      "objective": "bytes",
+      "window": "late",
+      "train_batch": 32,
+      "policy": "ratio",
+      "heldout_batch": 32,
+      "heldout_score": 0.9928492576747295,
+      "heldout_best_static_retro": 0.9974690791542936
+    }
+  ],
+  "large_model_rows": 1782,
+  "small_exact_cases": 18
+}
